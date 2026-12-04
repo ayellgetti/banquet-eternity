@@ -333,7 +333,8 @@
 
 /* Staff sheets print on white even with "Background graphics" on. */
 @media print {
-  body:has(.banquet-checklist) {
+  body:has(.banquet-checklist),
+  body:has(.product-sheet) {
     background: #fff;
   }
 }

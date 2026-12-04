@@ -5,6 +5,7 @@ export const PROCUREMENT_DISPLAY_NAMES: Readonly<Record<string, string>> = {
   Curd: "Curd / Dahi (दही)",
   Paneer: "Paneer (पनीर)",
   Cheese: "Cheese / Cheez (चीज़)",
+  "Mozzarella Cheese": "Mozzarella Cheese (मोज़रेला चीज़)",
   Butter: "Butter / Makhan (मक्खन)",
   Ghee: "Ghee (घी)",
   Cream: "Cream / Malai (मलाई)",
@@ -225,6 +226,10 @@ export const PROCUREMENT_DISPLAY_NAMES: Readonly<Record<string, string>> = {
   "Frozen Corn": "Frozen Corn / Bhutta (फ्रोज़न कॉर्न)",
   "Frozen Snacks": "Frozen Snacks (फ्रोज़न स्नैक्स)",
   "Ready Mixes": "Ready Mixes (रेडी मिक्स)",
+  "Spring Roll Sheets": "Spring Roll Sheets / Patti (स्प्रिंग रोल पट्टी)",
+  Chicken: "Chicken (चिकन)",
+  "Black Olives": "Black Olives (ब्लैक ऑलिव)",
+  "Green Olives": "Green Olives (ग्रीन ऑलिव)",
   // Cooking Utensils
   Kadai: "Kadai (कढ़ाई)",
   Patila: "Patila (पतीला)",
@@ -242,6 +247,7 @@ export const PROCUREMENT_DISPLAY_NAMES: Readonly<Record<string, string>> = {
   Forks: "Forks / Kaante (काँटे)",
   Napkins: "Napkins (नैपकिन)",
   "Disposable Items": "Disposable Items / Use & Throw (डिस्पोज़ेबल सामान)",
+  Toothpick: "Toothpick (टूथपिक)",
   // Packaging Materials
   "Food Containers": "Food Containers / Dabbe (डिब्बे)",
   "Parcel Boxes": "Parcel Boxes (पार्सल बॉक्स)",
@@ -255,6 +261,7 @@ export const PROCUREMENT_DISPLAY_NAMES: Readonly<Record<string, string>> = {
   Sanitizer: "Sanitizer (सैनिटाइज़र)",
   Gloves: "Gloves / Dastane (दस्ताने)",
   "Hair Nets": "Hair Nets (हेयर नेट)",
+  "Topi (Cap) for Ghati & Waiter": "Topi / Cap for Ghati & Waiter (टोपी)",
   Aprons: "Aprons (एप्रन)",
   "Garbage Bags": "Garbage Bags / Kachra Thaile (कचरा थैले)",
   // Waste Management
@@ -290,7 +297,11 @@ export const PROCUREMENT_DISPLAY_NAMES: Readonly<Record<string, string>> = {
   "Red Chilli Sauce": "Red Chilli Sauce (रेड चिली सॉस)",
   "Tomato Sauce": "Tomato Sauce / Ketchup (टोमैटो सॉस)",
   "Soya Sauce": "Soya Sauce (सोया सॉस)",
+  "Chilli Flakes": "Chilli Flakes (चिल्ली फ्लेक्स)",
+  "Dried Oregano": "Dried Oregano (ओरिगैनो)",
   "Cooking Oil (Tel)": "Cooking Oil / Tel (तेल)",
   Eno: "Eno / Fruit Salt (ईनो)",
+  Bread: "Bread / Pav (ब्रेड)",
+  "Pizza Base": "Pizza Base (पिज़्ज़ा बेस)",
   "Nirma (Detergent Powder)": "Nirma / Detergent Powder (निरमा)",
 };

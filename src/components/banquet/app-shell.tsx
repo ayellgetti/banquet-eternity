@@ -4,6 +4,7 @@ import {
   ChevronLeft,
   ClipboardCheck,
   House,
+  ListChecks,
   Megaphone,
   MessageSquarePlus,
   Phone,
@@ -41,6 +42,14 @@ export const STAFF_TOOLS = [
     icon: Megaphone,
   },
   {
+    to: "/custom/products",
+    label: "Products",
+    title: "Product List",
+    description: "All order products, printable on 2 A4 pages",
+    icon: ListChecks,
+    inTabs: false,
+  },
+  {
     to: "/custom/contacts",
     label: "Contacts",
     title: "Contacts",
@@ -49,7 +58,11 @@ export const STAFF_TOOLS = [
   },
 ] as const;
 
-const TABS = [{ to: "/custom/index", label: "Home", icon: House }, ...STAFF_TOOLS] as const;
+// Six tabs fit a 320px phone; extra tools stay on the menu page only.
+const TABS = [
+  { to: "/custom/index", label: "Home", icon: House },
+  ...STAFF_TOOLS.filter((tool) => !("inTabs" in tool)),
+] as const;
 
 /** Mobile-app style frame for the staff tools: sticky top bar, bottom tab bar on phones. */
 export function AppShell({

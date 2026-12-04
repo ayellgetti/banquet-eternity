@@ -29,20 +29,28 @@ export function NativeSelect({
   "aria-label"?: string;
   disabled?: boolean;
 }) {
+  // Own chevron: the native arrow sits in the corner of rounded fields and differs per phone.
   return (
-    <select
-      id={id}
-      aria-label={ariaLabel}
-      disabled={disabled}
-      className={cn(
-        "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
-        className,
-      )}
-      value={value}
-      onChange={(event) => onChange(event.target.value)}
-    >
-      {children}
-    </select>
+    <div className="relative w-full min-w-0 print:contents">
+      <select
+        id={id}
+        aria-label={ariaLabel}
+        disabled={disabled}
+        className={cn(
+          "peer flex h-10 w-full appearance-none truncate rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+          className,
+          "pr-9",
+        )}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+      >
+        {children}
+      </select>
+      <ChevronDown
+        aria-hidden
+        className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground peer-disabled:hidden print:hidden"
+      />
+    </div>
   );
 }
 

@@ -67,7 +67,7 @@ export function AppShell({
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-5xl pb-[calc(4.5rem+env(safe-area-inset-bottom))] sm:px-3 sm:py-4 md:pb-8 print:max-w-none print:p-0">
+      <main className="mx-auto w-full max-w-5xl pb-[calc(4rem+env(safe-area-inset-bottom))] sm:px-3 sm:py-4 md:pb-8 print:max-w-none print:p-0">
         {children}
       </main>
 
@@ -97,7 +97,7 @@ export function AppShell({
 /** Page actions: pinned above the tab bar on phones, inline on larger screens. */
 export function ActionBar({ children }: { children: ReactNode }) {
   return (
-    <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 -mx-4 mt-4 flex gap-2 border-t border-amber-100 bg-white/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 md:static md:mx-0 md:justify-end md:border-0 md:bg-transparent md:px-0 md:py-0 md:backdrop-blur-none print:hidden [&>button]:h-11 [&>button]:flex-1 md:[&>button]:h-9 md:[&>button]:flex-none">
+    <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 -mx-4 mt-4 flex gap-2 border-t border-amber-100 bg-white/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 md:static md:mx-0 md:justify-end md:border-0 md:bg-transparent md:px-0 md:py-0 md:backdrop-blur-none print:hidden [&>button]:h-11 [&>button]:min-w-0 [&>button]:flex-1 [&>button]:px-2 md:[&>button]:h-9 md:[&>button]:flex-none md:[&>button]:px-5">
       {children}
     </div>
   );

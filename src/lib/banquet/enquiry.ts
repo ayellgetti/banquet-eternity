@@ -30,7 +30,41 @@ export const BANQUET_EVENT_TYPES = [
   "Other",
 ] as const;
 
-export const BANQUET_VENUES = ["Main Banquet Hall", "Lawn", "Poolside", "Conference room"] as const;
+export type BanquetVenueOption = {
+  /** Sent to the CRM and the WhatsApp message. */
+  value: string;
+  name: string;
+  seated: number;
+  maxGuests: number;
+  airConditioned: boolean;
+};
+
+export const BANQUET_VENUES: readonly BanquetVenueOption[] = [
+  {
+    value: "Eternity Banquet Charkop (Capacity 250 Seat upto 400)",
+    name: "Eternity Banquet Charkop",
+    seated: 250,
+    maxGuests: 400,
+    airConditioned: true,
+  },
+  {
+    value: "Eternity Banquet Borivali (Capacity 500 Seat upto 800)",
+    name: "Eternity Banquet Borivali",
+    seated: 500,
+    maxGuests: 800,
+    airConditioned: true,
+  },
+  {
+    value: "Eternity Banquet Lawn (Capacity 500 Seat upto 2000)",
+    name: "Eternity Banquet Lawn",
+    seated: 500,
+    maxGuests: 2000,
+    airConditioned: false,
+  },
+];
+
+/** Packages are priced for at least this many guests. */
+export const MENU_MIN_GUESTS = 100;
 
 export const BANQUET_BUDGETS = [
   "Under ₹1 lakh",
@@ -40,7 +74,64 @@ export const BANQUET_BUDGETS = [
   "₹10 lakh+",
 ] as const;
 
-export const BANQUET_MENUS = ["Broze", "Silver", "Gold", "Custom"] as const;
+export type BanquetMenuOption = {
+  /** Sent to the CRM and the WhatsApp message. */
+  value: string;
+  name: string;
+  badge: string;
+  price: string;
+  items: readonly string[];
+};
+
+export const BANQUET_MENUS: readonly BanquetMenuOption[] = [
+  {
+    value: "Bronze — ₹700 per plate",
+    name: "Bronze",
+    badge: "🥉",
+    price: "₹700",
+    items: [
+      "🥤1 Drink",
+      "🥟1 Starter",
+      "🍛1 Main Course",
+      "🫓Puri",
+      "🍚Rice",
+      "🥣Dal",
+      "🍨Gulab Jamun",
+    ],
+  },
+  {
+    value: "Silver — ₹850 per plate",
+    name: "Silver",
+    badge: "🥈",
+    price: "₹850",
+    items: [
+      "🥤1 Drink",
+      "🥟1 Starter",
+      "🍛2 Main Course",
+      "🫓Puri & Phulka",
+      "🍚Rice",
+      "🥣Dal",
+      "🥨Farsan",
+      "🍨Sweet/Ice Cream",
+    ],
+  },
+  {
+    value: "Gold — ₹1000 per plate",
+    name: "Gold",
+    badge: "🥇",
+    price: "₹1000",
+    items: [
+      "🥤2 Drinks",
+      "🥟2 Starters",
+      "🍛2 Main Course",
+      "🫓2 Breads",
+      "🍚Rice",
+      "🥣Dal",
+      "🥨Farsan",
+      "🍨1 Sweet + 1 Ice Cream (or 2 Sweets / 2 Ice Creams)",
+    ],
+  },
+];
 
 export const BANQUET_DECORATIONS = ["Floral", "Stage + entrance", "Minimal", "Custom"] as const;
 
@@ -64,3 +155,33 @@ export type PublicBanquetEnquiryInput = {
 };
 
 export type PublicEnquiryInput = PublicBanquetEnquiryInput;
+
+/** Plain WhatsApp enquiry summary: title, then one "Label: value" line per filled field. */
+export function buildWhatsAppEnquiryMessage(
+  fields: readonly (readonly [string, string])[],
+  venue: string,
+): string {
+  const lines = fields
+    .filter(([, value]) => value.trim())
+    .map(([label, value]) => `${label}: ${value.trim()}`);
+  return ["*Event Enquiry — Eternity Banquet*", lines.join("\n"), enquiryPackageIncludes(venue)]
+    .filter(Boolean)
+    .join("\n\n");
+}
+
+/** Appended to every enquiry WhatsApp message; the open lawn is not air-conditioned. */
+export function enquiryPackageIncludes(venue: string): string {
+  const lawn = BANQUET_VENUES.find((option) => option.value === venue)?.airConditioned === false;
+  return `━━━━━━━━━━━━━━
+🎁 Package Includes
+━━━━━━━━━━━━━━
+
+${lawn ? "✅ Lawn (Rent & Electricity Included)" : "✅ AC Banquet Hall (Hall Rent & Electricity Included)"}
+✅ Basic Stage Decoration, Lighting & Premium Sofa
+✅ Mic, Music & Sound System
+✅ Seating Arrangement
+✅ 2 Changing Rooms
+✅ 2 Complimentary Parking Spaces
+✅ Dedicated Elevator Access
+✅ Separate Dining Hall (100 Guests Capacity)`;
+}

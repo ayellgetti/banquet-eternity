@@ -158,7 +158,7 @@ function BanquetOrder() {
 
   return (
     <AppShell title="Product Order" className="banquet-checklist">
-      <div className="mx-auto w-full max-w-4xl rounded-2xl border border-amber-100 bg-white p-4 shadow-[0_16px_48px_-24px_rgba(120,90,40,0.35)] sm:p-6 print:max-w-none print:rounded-none print:border-black print:p-0 print:shadow-none max-sm:rounded-none max-sm:border-x-0 max-sm:shadow-none">
+      <div className="mx-auto w-full max-w-4xl rounded-2xl border border-amber-100 bg-white p-4 shadow-[0_16px_48px_-24px_rgba(120,90,40,0.35)] sm:p-6 print:max-w-none print:rounded-none print:border-black print:p-0 print:shadow-none max-sm:rounded-none max-sm:border-0 max-sm:pb-0 max-sm:shadow-none">
         <h1 className="font-display text-xl font-semibold tracking-tight text-amber-700 sm:text-2xl">
           Banquet Order
         </h1>
@@ -231,157 +231,161 @@ function BanquetOrder() {
           <h2 id="order-products-heading" className="sr-only">
             Products
           </h2>
-          <div className="overflow-x-auto print:overflow-visible">
-            <table className="print-grid w-full min-w-[44rem] m-cards border-collapse text-sm print:min-w-0">
-              <thead>
-                <tr>
-                  <th scope="col" className={`${headCellClass} w-10`}>
-                    #
-                  </th>
-                  <th scope="col" className={headCellClass}>
-                    Category
-                  </th>
-                  <th scope="col" className={headCellClass}>
-                    Product
-                  </th>
-                  <th scope="col" className={`${headCellClass} w-24`}>
-                    Qty
-                  </th>
-                  <th scope="col" className={`${headCellClass} w-16`}>
-                    Unit
-                  </th>
-                  <th scope="col" className={`${headCellClass} w-28 text-right`}>
-                    Price / unit (₹)
-                  </th>
-                  <th scope="col" className={`${headCellClass} w-24 text-right`}>
-                    Total (₹)
-                  </th>
-                  <th scope="col" className={headCellClass}>
-                    Remarks
-                  </th>
-                  <th scope="col" className={`${headCellClass} w-12 print:hidden`}>
-                    <span className="sr-only">Actions</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((row, index) => {
-                  const entry = procurementItemById(row.itemId);
-                  return (
-                    <tr key={row.id}>
-                      <td className={`${cellClass} m-cards-hide text-xs text-stone-600`}>
-                        {index + 1}
-                      </td>
-                      <td className={cellClass} data-label="Category">
-                        <span
-                          id={`order-${index + 1}-category`}
-                          aria-label={`Order row ${index + 1} category`}
-                          className="block text-xs text-stone-600"
-                        >
-                          {entry?.category ?? "Auto-filled"}
-                        </span>
-                      </td>
-                      <td className={cellClass} data-label="Product">
-                        <SearchableSelect
-                          id={`order-${index + 1}-item`}
-                          value={row.itemId}
-                          onChange={(value) =>
-                            updateRow(row.id, {
-                              itemId: value,
-                              category: procurementItemById(value)?.category ?? "",
-                            })
-                          }
-                          className={selectClass}
-                          aria-label={`Order row ${index + 1} product`}
-                          placeholder="Search product..."
-                          emptyLabel="No matching product"
-                          groups={productGroups()}
-                        />
-                        <PrintValue value={entry ? procurementDisplayName(entry) : ""} />
-                      </td>
-                      <td className={cellClass} data-label="Qty" data-half>
-                        <Input
-                          type="number"
-                          min={0}
-                          value={row.quantity}
-                          onChange={(event) => updateRow(row.id, { quantity: event.target.value })}
-                          placeholder="Qty"
-                          aria-label={`Order row ${index + 1} quantity`}
-                          className={`${rowInputClass} text-right`}
-                        />
-                        <PrintValue value={row.quantity} className="text-right" />
-                      </td>
-                      <td
-                        className={`${cellClass} text-xs text-stone-600`}
-                        data-label="Unit"
-                        data-half
-                      >
-                        {entry?.unit ?? ""}
-                      </td>
-                      <td className={cellClass} data-label="Price / unit (₹)" data-half>
-                        <Input
-                          type="number"
-                          min={0}
-                          value={row.price}
-                          onChange={(event) => updateRow(row.id, { price: event.target.value })}
-                          placeholder="Price"
-                          aria-label={`Order row ${index + 1} price per unit`}
-                          className={`${rowInputClass} text-right`}
-                        />
-                        <PrintValue value={row.price} className="text-right" />
-                      </td>
-                      <td
-                        className={`${cellClass} text-right text-xs text-stone-800`}
-                        data-label="Total (₹)"
-                        data-half
-                      >
-                        {rowTotal(row) || ""}
-                      </td>
-                      <td className={cellClass} data-label="Remarks">
-                        <Input
-                          value={row.remarks}
-                          onChange={(event) => updateRow(row.id, { remarks: event.target.value })}
-                          placeholder="Brand, delivery time..."
-                          aria-label={`Order row ${index + 1} remarks`}
-                          className={rowInputClass}
-                        />
-                        <PrintValue value={row.remarks} />
-                      </td>
-                      <td className={`${cellClass} m-cards-action print:hidden`}>
-                        {rows.length > 1 ? (
-                          <Button
-                            type="button"
-                            variant="ghost"
-                            size="sm"
-                            className="h-8 w-8 text-base text-red-700 hover:text-red-800 max-sm:h-10 max-sm:w-10 max-sm:text-xl"
-                            aria-label="Remove order"
-                            onClick={() => removeRow(row.id)}
+          <div>
+            <div className="overflow-x-auto print:overflow-visible">
+              <table className="print-grid w-full min-w-[44rem] m-cards border-collapse text-sm print:min-w-0">
+                <thead>
+                  <tr>
+                    <th scope="col" className={`${headCellClass} w-10`}>
+                      #
+                    </th>
+                    <th scope="col" className={headCellClass}>
+                      Category
+                    </th>
+                    <th scope="col" className={headCellClass}>
+                      Product
+                    </th>
+                    <th scope="col" className={`${headCellClass} w-24`}>
+                      Qty
+                    </th>
+                    <th scope="col" className={`${headCellClass} w-16`}>
+                      Unit
+                    </th>
+                    <th scope="col" className={`${headCellClass} w-28 text-right`}>
+                      Price / unit (₹)
+                    </th>
+                    <th scope="col" className={`${headCellClass} w-24 text-right`}>
+                      Total (₹)
+                    </th>
+                    <th scope="col" className={headCellClass}>
+                      Remarks
+                    </th>
+                    <th scope="col" className={`${headCellClass} w-12 print:hidden`}>
+                      <span className="sr-only">Actions</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((row, index) => {
+                    const entry = procurementItemById(row.itemId);
+                    return (
+                      <tr key={row.id}>
+                        <td className={`${cellClass} m-cards-hide text-xs text-stone-600`}>
+                          {index + 1}
+                        </td>
+                        <td className={cellClass} data-label="Category">
+                          <span
+                            id={`order-${index + 1}-category`}
+                            aria-label={`Order row ${index + 1} category`}
+                            className="block text-xs text-stone-600"
                           >
-                            ×
-                          </Button>
-                        ) : null}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-          {grandTotal > 0 ? (
-            <p className="mt-2 text-right text-sm font-semibold text-stone-800">
-              Total: ₹{Math.round(grandTotal * 100) / 100}
-            </p>
-          ) : null}
-          <div className={STICKY_ADD_CLASS}>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              className="h-8 rounded-full border-stone-200 px-3 text-xs bg-white shadow-md max-sm:h-11 max-sm:w-full max-sm:text-sm"
-              onClick={addRow}
-            >
-              + Add product
-            </Button>
+                            {entry?.category ?? "Auto-filled"}
+                          </span>
+                        </td>
+                        <td className={cellClass} data-label="Product">
+                          <SearchableSelect
+                            id={`order-${index + 1}-item`}
+                            value={row.itemId}
+                            onChange={(value) =>
+                              updateRow(row.id, {
+                                itemId: value,
+                                category: procurementItemById(value)?.category ?? "",
+                              })
+                            }
+                            className={selectClass}
+                            aria-label={`Order row ${index + 1} product`}
+                            placeholder="Search product..."
+                            emptyLabel="No matching product"
+                            groups={productGroups()}
+                          />
+                          <PrintValue value={entry ? procurementDisplayName(entry) : ""} />
+                        </td>
+                        <td className={cellClass} data-label="Qty" data-half>
+                          <Input
+                            type="number"
+                            min={0}
+                            value={row.quantity}
+                            onChange={(event) =>
+                              updateRow(row.id, { quantity: event.target.value })
+                            }
+                            placeholder="Qty"
+                            aria-label={`Order row ${index + 1} quantity`}
+                            className={`${rowInputClass} text-right`}
+                          />
+                          <PrintValue value={row.quantity} className="text-right" />
+                        </td>
+                        <td
+                          className={`${cellClass} text-xs text-stone-600`}
+                          data-label="Unit"
+                          data-half
+                        >
+                          {entry?.unit ?? ""}
+                        </td>
+                        <td className={cellClass} data-label="Price / unit (₹)" data-half>
+                          <Input
+                            type="number"
+                            min={0}
+                            value={row.price}
+                            onChange={(event) => updateRow(row.id, { price: event.target.value })}
+                            placeholder="Price"
+                            aria-label={`Order row ${index + 1} price per unit`}
+                            className={`${rowInputClass} text-right`}
+                          />
+                          <PrintValue value={row.price} className="text-right" />
+                        </td>
+                        <td
+                          className={`${cellClass} text-right text-xs text-stone-800`}
+                          data-label="Total (₹)"
+                          data-half
+                        >
+                          {rowTotal(row) || ""}
+                        </td>
+                        <td className={cellClass} data-label="Remarks">
+                          <Input
+                            value={row.remarks}
+                            onChange={(event) => updateRow(row.id, { remarks: event.target.value })}
+                            placeholder="Brand, delivery time..."
+                            aria-label={`Order row ${index + 1} remarks`}
+                            className={rowInputClass}
+                          />
+                          <PrintValue value={row.remarks} />
+                        </td>
+                        <td className={`${cellClass} m-cards-action print:hidden`}>
+                          {rows.length > 1 ? (
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="sm"
+                              className="h-8 w-8 text-base text-red-700 hover:text-red-800 max-sm:h-10 max-sm:w-10 max-sm:text-xl"
+                              aria-label="Remove order"
+                              onClick={() => removeRow(row.id)}
+                            >
+                              ×
+                            </Button>
+                          ) : null}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+            {grandTotal > 0 ? (
+              <p className="mt-2 text-right text-sm font-semibold text-stone-800">
+                Total: ₹{Math.round(grandTotal * 100) / 100}
+              </p>
+            ) : null}
+            <div className={STICKY_ADD_CLASS}>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="h-8 rounded-full border-stone-200 px-3 text-xs bg-white shadow-md max-sm:h-11 max-sm:w-full max-sm:text-sm"
+                onClick={addRow}
+              >
+                + Add product
+              </Button>
+            </div>
           </div>
         </section>
 
@@ -427,7 +431,7 @@ function BanquetOrder() {
             className="h-9 rounded-full bg-amber-400 px-6 text-sm font-semibold text-stone-900 hover:bg-amber-500"
             onClick={() => window.print()}
           >
-            Print order
+            Print<span className="max-sm:hidden"> order</span>
           </Button>
         </ActionBar>
       </div>

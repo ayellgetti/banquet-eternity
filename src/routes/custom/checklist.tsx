@@ -470,7 +470,7 @@ function BanquetChecklist() {
 
   return (
     <AppShell title="Event Checklist" className="banquet-checklist">
-      <div className="mx-auto w-full max-w-5xl rounded-2xl border border-amber-100 bg-white p-4 shadow-[0_16px_48px_-24px_rgba(120,90,40,0.35)] sm:p-6 print:max-w-none print:rounded-none print:border-black print:p-0 print:shadow-none max-sm:rounded-none max-sm:border-x-0 max-sm:shadow-none">
+      <div className="mx-auto w-full max-w-5xl rounded-2xl border border-amber-100 bg-white p-4 shadow-[0_16px_48px_-24px_rgba(120,90,40,0.35)] sm:p-6 print:max-w-none print:rounded-none print:border-black print:p-0 print:shadow-none max-sm:rounded-none max-sm:border-0 max-sm:pb-0 max-sm:shadow-none">
         <h1 className="font-display text-xl font-semibold tracking-tight text-amber-700 sm:text-2xl">
           Event Day Manager – Final Handover Checklist
         </h1>
@@ -521,7 +521,7 @@ function BanquetChecklist() {
           </Field>
         </div>
 
-        <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4 print:grid-cols-4">
+        <div className="mt-3 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-4 print:grid-cols-4">
           <Field id="event-type" label="Event Type" className="min-w-0">
             <NativeSelect
               id="event-type"
@@ -591,111 +591,113 @@ function BanquetChecklist() {
           <h2 id="menu-heading" className="font-display text-sm font-semibold text-amber-800">
             Menu Selection
           </h2>
-          <div className="mt-2 overflow-x-auto print:overflow-visible">
-            <table className="w-full min-w-[40rem] m-cards border-collapse text-sm print:min-w-0">
-              <thead>
-                <tr>
-                  <th scope="col" className={headCellClass}>
-                    Category
-                  </th>
-                  <th scope="col" className={headCellClass}>
-                    Item
-                  </th>
-                  <th scope="col" className={headCellClass}>
-                    Things Required
-                  </th>
-                  <th scope="col" className={`${headCellClass} w-12 print:hidden`}>
-                    <span className="sr-only">Actions</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((row, index) => {
-                  const category = row.categorySlug
-                    ? categoryBySlug.get(row.categorySlug)
-                    : undefined;
-                  const usedItems = new Set(
-                    rowsInCategory(row.categorySlug)
-                      .filter((other) => other.id !== row.id && other.item)
-                      .map((other) => other.item),
-                  );
-                  return (
-                    <tr key={row.id}>
-                      <td className={cellClass} data-label="Category">
-                        <NativeSelect
-                          id={`row-${index + 1}-category`}
-                          value={row.categorySlug}
-                          onChange={(value) => selectCategory(row.id, value)}
-                          className={selectClass}
-                          aria-label={`Row ${index + 1} category`}
-                        >
-                          <option value="">Select category...</option>
-                          {BANQUET_CHECKLIST_CATEGORIES.map((option) => (
-                            <option key={option.slug} value={option.slug}>
-                              {option.name}
-                            </option>
-                          ))}
-                        </NativeSelect>
-                        <PrintValue value={category?.name ?? ""} />
-                      </td>
-                      <td className={cellClass} data-label="Item">
-                        <SearchableSelect
-                          id={`row-${index + 1}-item`}
-                          value={row.item}
-                          onChange={(value) => updateRow(row.id, { item: value })}
-                          className={selectClass}
-                          aria-label={`Row ${index + 1} item`}
-                          disabled={!category}
-                          placeholder={category ? "Search item..." : "Select category first"}
-                          emptyLabel="No matching item"
-                          groups={category ? itemSearchGroups(category, usedItems) : []}
-                        />
-                        <PrintValue value={row.item} />
-                      </td>
-                      <td className={cellClass} data-label="Things Required">
-                        <Input
-                          id={`row-${index + 1}-req`}
-                          value={row.requirement}
-                          onChange={(event) =>
-                            updateRow(row.id, { requirement: event.target.value })
-                          }
-                          placeholder="Things required"
-                          aria-label={`Row ${index + 1} things required`}
-                          className={rowInputClass}
-                        />
-                        <PrintValue value={row.requirement} />
-                      </td>
-                      <td className={`${cellClass} m-cards-action print:hidden`}>
-                        {rows.length > 1 ? (
-                          <Button
-                            type="button"
-                            variant="ghost"
-                            size="sm"
-                            className="h-8 w-8 text-base text-red-700 hover:text-red-800 max-sm:h-10 max-sm:w-10 max-sm:text-xl"
-                            aria-label="Remove item"
-                            onClick={() => removeItem(row.id)}
+          <div>
+            <div className="mt-2 overflow-x-auto print:overflow-visible">
+              <table className="w-full min-w-[40rem] m-cards border-collapse text-sm print:min-w-0">
+                <thead>
+                  <tr>
+                    <th scope="col" className={headCellClass}>
+                      Category
+                    </th>
+                    <th scope="col" className={headCellClass}>
+                      Item
+                    </th>
+                    <th scope="col" className={headCellClass}>
+                      Things Required
+                    </th>
+                    <th scope="col" className={`${headCellClass} w-12 print:hidden`}>
+                      <span className="sr-only">Actions</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((row, index) => {
+                    const category = row.categorySlug
+                      ? categoryBySlug.get(row.categorySlug)
+                      : undefined;
+                    const usedItems = new Set(
+                      rowsInCategory(row.categorySlug)
+                        .filter((other) => other.id !== row.id && other.item)
+                        .map((other) => other.item),
+                    );
+                    return (
+                      <tr key={row.id}>
+                        <td className={cellClass} data-label="Category">
+                          <NativeSelect
+                            id={`row-${index + 1}-category`}
+                            value={row.categorySlug}
+                            onChange={(value) => selectCategory(row.id, value)}
+                            className={selectClass}
+                            aria-label={`Row ${index + 1} category`}
                           >
-                            ×
-                          </Button>
-                        ) : null}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+                            <option value="">Select category...</option>
+                            {BANQUET_CHECKLIST_CATEGORIES.map((option) => (
+                              <option key={option.slug} value={option.slug}>
+                                {option.name}
+                              </option>
+                            ))}
+                          </NativeSelect>
+                          <PrintValue value={category?.name ?? ""} />
+                        </td>
+                        <td className={cellClass} data-label="Item">
+                          <SearchableSelect
+                            id={`row-${index + 1}-item`}
+                            value={row.item}
+                            onChange={(value) => updateRow(row.id, { item: value })}
+                            className={selectClass}
+                            aria-label={`Row ${index + 1} item`}
+                            disabled={!category}
+                            placeholder={category ? "Search item..." : "Select category first"}
+                            emptyLabel="No matching item"
+                            groups={category ? itemSearchGroups(category, usedItems) : []}
+                          />
+                          <PrintValue value={row.item} />
+                        </td>
+                        <td className={cellClass} data-label="Things Required">
+                          <Input
+                            id={`row-${index + 1}-req`}
+                            value={row.requirement}
+                            onChange={(event) =>
+                              updateRow(row.id, { requirement: event.target.value })
+                            }
+                            placeholder="Things required"
+                            aria-label={`Row ${index + 1} things required`}
+                            className={rowInputClass}
+                          />
+                          <PrintValue value={row.requirement} />
+                        </td>
+                        <td className={`${cellClass} m-cards-action print:hidden`}>
+                          {rows.length > 1 ? (
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="sm"
+                              className="h-8 w-8 text-base text-red-700 hover:text-red-800 max-sm:h-10 max-sm:w-10 max-sm:text-xl"
+                              aria-label="Remove item"
+                              onClick={() => removeItem(row.id)}
+                            >
+                              ×
+                            </Button>
+                          ) : null}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
 
-          <div className={STICKY_ADD_CLASS}>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              className="h-8 rounded-full border-stone-200 px-3 text-xs bg-white shadow-md max-sm:h-11 max-sm:w-full max-sm:text-sm"
-              onClick={addItem}
-            >
-              + Add item
-            </Button>
+            <div className={STICKY_ADD_CLASS}>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="h-8 rounded-full border-stone-200 px-3 text-xs bg-white shadow-md max-sm:h-11 max-sm:w-full max-sm:text-sm"
+                onClick={addItem}
+              >
+                + Add item
+              </Button>
+            </div>
           </div>
         </section>
 
@@ -725,119 +727,125 @@ function BanquetChecklist() {
           <h2 id="payment-heading" className="font-display text-sm font-semibold text-amber-800">
             Payment
           </h2>
-          <div className="mt-2 overflow-x-auto print:overflow-visible">
-            <table className="w-full min-w-[40rem] m-cards border-collapse text-sm print:min-w-0">
-              <thead>
-                <tr>
-                  <th scope="col" className={headCellClass}>
-                    Particular
-                  </th>
-                  <th scope="col" className={`${headCellClass} w-28`}>
-                    Amount
-                  </th>
-                  <th scope="col" className={`${headCellClass} w-36`}>
-                    Mode
-                  </th>
-                  <th scope="col" className={headCellClass}>
-                    Remarks
-                  </th>
-                  <th scope="col" className={`${headCellClass} w-12 print:hidden`}>
-                    <span className="sr-only">Actions</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {payments.map((row, index) => (
-                  <tr key={row.id}>
-                    <td className={cellClass} data-label="Particular">
-                      <NativeSelect
-                        id={`pay-${index + 1}-particular`}
-                        value={row.particular}
-                        onChange={(value) => updatePayment(row.id, { particular: value })}
-                        className={selectClass}
-                        aria-label={`Payment row ${index + 1} particular`}
-                      >
-                        <option value="">Select particular...</option>
-                        {BANQUET_PAYMENT_PARTICULARS.map((option) => (
-                          <option key={option.slug} value={option.slug}>
-                            {option.name}
-                          </option>
-                        ))}
-                      </NativeSelect>
-                      <PrintValue
-                        value={paymentOptionName(BANQUET_PAYMENT_PARTICULARS, row.particular)}
-                      />
-                    </td>
-                    <td className={cellClass} data-label="Amount" data-half>
-                      <Input
-                        id={`pay-${index + 1}-amount`}
-                        type="number"
-                        min={0}
-                        value={row.amount}
-                        onChange={(event) => updatePayment(row.id, { amount: event.target.value })}
-                        placeholder="Amount"
-                        aria-label={`Payment row ${index + 1} amount`}
-                        className={`${rowInputClass} text-right`}
-                      />
-                      <PrintValue value={row.amount} className="text-right" />
-                    </td>
-                    <td className={cellClass} data-label="Mode" data-half>
-                      <NativeSelect
-                        id={`pay-${index + 1}-mode`}
-                        value={row.mode}
-                        onChange={(value) => updatePayment(row.id, { mode: value })}
-                        className={selectClass}
-                        aria-label={`Payment row ${index + 1} mode`}
-                      >
-                        <option value="">Select mode...</option>
-                        {BANQUET_PAYMENT_MODES.map((option) => (
-                          <option key={option.slug} value={option.slug}>
-                            {option.name}
-                          </option>
-                        ))}
-                      </NativeSelect>
-                      <PrintValue value={paymentOptionName(BANQUET_PAYMENT_MODES, row.mode)} />
-                    </td>
-                    <td className={cellClass} data-label="Remarks">
-                      <Input
-                        id={`pay-${index + 1}-remarks`}
-                        value={row.remarks}
-                        onChange={(event) => updatePayment(row.id, { remarks: event.target.value })}
-                        placeholder="Remarks"
-                        aria-label={`Payment row ${index + 1} remarks`}
-                        className={rowInputClass}
-                      />
-                      <PrintValue value={row.remarks} />
-                    </td>
-                    <td className={`${cellClass} m-cards-action print:hidden`}>
-                      {payments.length > 1 ? (
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="sm"
-                          className="h-8 w-8 text-base text-red-700 hover:text-red-800 max-sm:h-10 max-sm:w-10 max-sm:text-xl"
-                          aria-label="Remove payment"
-                          onClick={() => removePayment(row.id)}
-                        >
-                          ×
-                        </Button>
-                      ) : null}
-                    </td>
+          <div>
+            <div className="mt-2 overflow-x-auto print:overflow-visible">
+              <table className="w-full min-w-[40rem] m-cards border-collapse text-sm print:min-w-0">
+                <thead>
+                  <tr>
+                    <th scope="col" className={headCellClass}>
+                      Particular
+                    </th>
+                    <th scope="col" className={`${headCellClass} w-28`}>
+                      Amount
+                    </th>
+                    <th scope="col" className={`${headCellClass} w-36`}>
+                      Mode
+                    </th>
+                    <th scope="col" className={headCellClass}>
+                      Remarks
+                    </th>
+                    <th scope="col" className={`${headCellClass} w-12 print:hidden`}>
+                      <span className="sr-only">Actions</span>
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <div className={STICKY_ADD_CLASS}>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              className="h-8 rounded-full border-stone-200 px-3 text-xs bg-white shadow-md max-sm:h-11 max-sm:w-full max-sm:text-sm"
-              onClick={addPayment}
-            >
-              + Add payment
-            </Button>
+                </thead>
+                <tbody>
+                  {payments.map((row, index) => (
+                    <tr key={row.id}>
+                      <td className={cellClass} data-label="Particular">
+                        <NativeSelect
+                          id={`pay-${index + 1}-particular`}
+                          value={row.particular}
+                          onChange={(value) => updatePayment(row.id, { particular: value })}
+                          className={selectClass}
+                          aria-label={`Payment row ${index + 1} particular`}
+                        >
+                          <option value="">Select particular...</option>
+                          {BANQUET_PAYMENT_PARTICULARS.map((option) => (
+                            <option key={option.slug} value={option.slug}>
+                              {option.name}
+                            </option>
+                          ))}
+                        </NativeSelect>
+                        <PrintValue
+                          value={paymentOptionName(BANQUET_PAYMENT_PARTICULARS, row.particular)}
+                        />
+                      </td>
+                      <td className={cellClass} data-label="Amount" data-half>
+                        <Input
+                          id={`pay-${index + 1}-amount`}
+                          type="number"
+                          min={0}
+                          value={row.amount}
+                          onChange={(event) =>
+                            updatePayment(row.id, { amount: event.target.value })
+                          }
+                          placeholder="Amount"
+                          aria-label={`Payment row ${index + 1} amount`}
+                          className={`${rowInputClass} text-right`}
+                        />
+                        <PrintValue value={row.amount} className="text-right" />
+                      </td>
+                      <td className={cellClass} data-label="Mode" data-half>
+                        <NativeSelect
+                          id={`pay-${index + 1}-mode`}
+                          value={row.mode}
+                          onChange={(value) => updatePayment(row.id, { mode: value })}
+                          className={selectClass}
+                          aria-label={`Payment row ${index + 1} mode`}
+                        >
+                          <option value="">Select mode...</option>
+                          {BANQUET_PAYMENT_MODES.map((option) => (
+                            <option key={option.slug} value={option.slug}>
+                              {option.name}
+                            </option>
+                          ))}
+                        </NativeSelect>
+                        <PrintValue value={paymentOptionName(BANQUET_PAYMENT_MODES, row.mode)} />
+                      </td>
+                      <td className={cellClass} data-label="Remarks">
+                        <Input
+                          id={`pay-${index + 1}-remarks`}
+                          value={row.remarks}
+                          onChange={(event) =>
+                            updatePayment(row.id, { remarks: event.target.value })
+                          }
+                          placeholder="Remarks"
+                          aria-label={`Payment row ${index + 1} remarks`}
+                          className={rowInputClass}
+                        />
+                        <PrintValue value={row.remarks} />
+                      </td>
+                      <td className={`${cellClass} m-cards-action print:hidden`}>
+                        {payments.length > 1 ? (
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="sm"
+                            className="h-8 w-8 text-base text-red-700 hover:text-red-800 max-sm:h-10 max-sm:w-10 max-sm:text-xl"
+                            aria-label="Remove payment"
+                            onClick={() => removePayment(row.id)}
+                          >
+                            ×
+                          </Button>
+                        ) : null}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className={STICKY_ADD_CLASS}>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="h-8 rounded-full border-stone-200 px-3 text-xs bg-white shadow-md max-sm:h-11 max-sm:w-full max-sm:text-sm"
+                onClick={addPayment}
+              >
+                + Add payment
+              </Button>
+            </div>
           </div>
         </section>
 
@@ -868,7 +876,7 @@ function BanquetChecklist() {
                   const row = staff[role.slug] ?? { quantity: "", names: "" };
                   return (
                     <tr key={role.slug}>
-                      <td className={cellClass} data-label="Role" data-half>
+                      <td className={cellClass} data-label="Role">
                         <NativeSelect
                           id={`staff-${index + 1}-role`}
                           value={role.slug}
@@ -900,7 +908,7 @@ function BanquetChecklist() {
                         />
                         <PrintValue value={row.quantity} className="text-center" />
                       </td>
-                      <td className={cellClass} data-label="Names">
+                      <td className={cellClass} data-label="Names" data-half>
                         <Input
                           id={`${role.slug}-names`}
                           value={row.names}
@@ -928,125 +936,129 @@ function BanquetChecklist() {
           <h2 id="order-heading" className="font-display text-sm font-semibold text-amber-800">
             Order Products
           </h2>
-          <div className="mt-2 overflow-x-auto print:overflow-visible">
-            <table className="w-full min-w-[40rem] m-cards border-collapse text-sm print:min-w-0">
-              <thead>
-                <tr>
-                  <th scope="col" className={headCellClass}>
-                    Category
-                  </th>
-                  <th scope="col" className={headCellClass}>
-                    Product
-                  </th>
-                  <th scope="col" className={`${headCellClass} w-28`}>
-                    Qty
-                  </th>
-                  <th scope="col" className={`${headCellClass} w-16`}>
-                    Unit
-                  </th>
-                  <th scope="col" className={headCellClass}>
-                    Remarks
-                  </th>
-                  <th scope="col" className={`${headCellClass} w-12 print:hidden`}>
-                    <span className="sr-only">Actions</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {orders.map((row, index) => {
-                  const entry = procurementItemById(row.itemId);
-                  return (
-                    <tr key={row.id}>
-                      <td className={cellClass} data-label="Category">
-                        <span
-                          id={`order-${index + 1}-category`}
-                          aria-label={`Order row ${index + 1} category`}
-                          className="block text-xs text-stone-600"
-                        >
-                          {entry?.category ?? "Auto-filled"}
-                        </span>
-                      </td>
-                      <td className={cellClass} data-label="Product">
-                        <SearchableSelect
-                          id={`order-${index + 1}-item`}
-                          value={row.itemId}
-                          onChange={(value) =>
-                            updateOrder(row.id, {
-                              itemId: value,
-                              category: procurementItemById(value)?.category ?? "",
-                            })
-                          }
-                          className={selectClass}
-                          aria-label={`Order row ${index + 1} product`}
-                          placeholder="Search product..."
-                          emptyLabel="No matching product"
-                          groups={orderItemGroups()}
-                        />
-                        <PrintValue value={entry ? procurementDisplayName(entry) : ""} />
-                      </td>
-                      <td className={cellClass} data-label="Qty" data-half>
-                        <Input
-                          id={`order-${index + 1}-quantity`}
-                          type="number"
-                          min={0}
-                          value={row.quantity}
-                          onChange={(event) =>
-                            updateOrder(row.id, { quantity: event.target.value })
-                          }
-                          placeholder="Qty"
-                          aria-label={`Order row ${index + 1} quantity`}
-                          className={`${rowInputClass} text-right`}
-                        />
-                        <PrintValue value={row.quantity} className="text-right" />
-                      </td>
-                      <td
-                        className={`${cellClass} text-xs text-stone-600`}
-                        data-label="Unit"
-                        data-half
-                      >
-                        {entry?.unit ?? ""}
-                      </td>
-                      <td className={cellClass} data-label="Remarks">
-                        <Input
-                          id={`order-${index + 1}-remarks`}
-                          value={row.remarks}
-                          onChange={(event) => updateOrder(row.id, { remarks: event.target.value })}
-                          placeholder="Brand, delivery time..."
-                          aria-label={`Order row ${index + 1} remarks`}
-                          className={rowInputClass}
-                        />
-                        <PrintValue value={row.remarks} />
-                      </td>
-                      <td className={`${cellClass} m-cards-action print:hidden`}>
-                        {orders.length > 1 ? (
-                          <Button
-                            type="button"
-                            variant="ghost"
-                            size="sm"
-                            className="h-8 w-8 text-base text-red-700 hover:text-red-800 max-sm:h-10 max-sm:w-10 max-sm:text-xl"
-                            aria-label="Remove order"
-                            onClick={() => removeOrder(row.id)}
+          <div>
+            <div className="mt-2 overflow-x-auto print:overflow-visible">
+              <table className="w-full min-w-[40rem] m-cards border-collapse text-sm print:min-w-0">
+                <thead>
+                  <tr>
+                    <th scope="col" className={headCellClass}>
+                      Category
+                    </th>
+                    <th scope="col" className={headCellClass}>
+                      Product
+                    </th>
+                    <th scope="col" className={`${headCellClass} w-28`}>
+                      Qty
+                    </th>
+                    <th scope="col" className={`${headCellClass} w-16`}>
+                      Unit
+                    </th>
+                    <th scope="col" className={headCellClass}>
+                      Remarks
+                    </th>
+                    <th scope="col" className={`${headCellClass} w-12 print:hidden`}>
+                      <span className="sr-only">Actions</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {orders.map((row, index) => {
+                    const entry = procurementItemById(row.itemId);
+                    return (
+                      <tr key={row.id}>
+                        <td className={cellClass} data-label="Category">
+                          <span
+                            id={`order-${index + 1}-category`}
+                            aria-label={`Order row ${index + 1} category`}
+                            className="block text-xs text-stone-600"
                           >
-                            ×
-                          </Button>
-                        ) : null}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-          <div className={STICKY_ADD_CLASS}>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              className="h-8 rounded-full border-stone-200 px-3 text-xs bg-white shadow-md max-sm:h-11 max-sm:w-full max-sm:text-sm"
-              onClick={addOrder}
-            >
-              + Add product
-            </Button>
+                            {entry?.category ?? "Auto-filled"}
+                          </span>
+                        </td>
+                        <td className={cellClass} data-label="Product">
+                          <SearchableSelect
+                            id={`order-${index + 1}-item`}
+                            value={row.itemId}
+                            onChange={(value) =>
+                              updateOrder(row.id, {
+                                itemId: value,
+                                category: procurementItemById(value)?.category ?? "",
+                              })
+                            }
+                            className={selectClass}
+                            aria-label={`Order row ${index + 1} product`}
+                            placeholder="Search product..."
+                            emptyLabel="No matching product"
+                            groups={orderItemGroups()}
+                          />
+                          <PrintValue value={entry ? procurementDisplayName(entry) : ""} />
+                        </td>
+                        <td className={cellClass} data-label="Qty" data-half>
+                          <Input
+                            id={`order-${index + 1}-quantity`}
+                            type="number"
+                            min={0}
+                            value={row.quantity}
+                            onChange={(event) =>
+                              updateOrder(row.id, { quantity: event.target.value })
+                            }
+                            placeholder="Qty"
+                            aria-label={`Order row ${index + 1} quantity`}
+                            className={`${rowInputClass} text-right`}
+                          />
+                          <PrintValue value={row.quantity} className="text-right" />
+                        </td>
+                        <td
+                          className={`${cellClass} text-xs text-stone-600`}
+                          data-label="Unit"
+                          data-half
+                        >
+                          {entry?.unit ?? ""}
+                        </td>
+                        <td className={cellClass} data-label="Remarks">
+                          <Input
+                            id={`order-${index + 1}-remarks`}
+                            value={row.remarks}
+                            onChange={(event) =>
+                              updateOrder(row.id, { remarks: event.target.value })
+                            }
+                            placeholder="Brand, delivery time..."
+                            aria-label={`Order row ${index + 1} remarks`}
+                            className={rowInputClass}
+                          />
+                          <PrintValue value={row.remarks} />
+                        </td>
+                        <td className={`${cellClass} m-cards-action print:hidden`}>
+                          {orders.length > 1 ? (
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="sm"
+                              className="h-8 w-8 text-base text-red-700 hover:text-red-800 max-sm:h-10 max-sm:w-10 max-sm:text-xl"
+                              aria-label="Remove order"
+                              onClick={() => removeOrder(row.id)}
+                            >
+                              ×
+                            </Button>
+                          ) : null}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+            <div className={STICKY_ADD_CLASS}>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="h-8 rounded-full border-stone-200 px-3 text-xs bg-white shadow-md max-sm:h-11 max-sm:w-full max-sm:text-sm"
+                onClick={addOrder}
+              >
+                + Add product
+              </Button>
+            </div>
           </div>
         </section>
 
@@ -1098,7 +1110,7 @@ function BanquetChecklist() {
             className="h-9 rounded-full bg-amber-400 px-6 text-sm font-semibold text-stone-900 hover:bg-amber-500"
             onClick={() => window.print()}
           >
-            Print checklist
+            Print<span className="max-sm:hidden"> checklist</span>
           </Button>
         </ActionBar>
       </div>

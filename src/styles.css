@@ -312,6 +312,14 @@
   .banquet-app table.m-cards td.m-cards-action:empty {
     display: none;
   }
+  .banquet-app table.m-cards input,
+  .banquet-app table.m-cards select {
+    height: 2.75rem;
+  }
+  .banquet-app table.m-cards td[data-label]:empty::after {
+    content: "—";
+    color: #a8a29e;
+  }
   .banquet-app table.m-cards input.text-right {
     text-align: left;
   }
@@ -320,5 +328,12 @@
   .banquet-app table.m-cards tr:has(> td.m-cards-action:not(:empty)) > td:first-child,
   .banquet-app table.m-cards tr:has(> td.m-cards-action:not(:empty)) > td.m-cards-hide + td {
     padding-right: 2.75rem;
+  }
+}
+
+/* Staff sheets print on white even with "Background graphics" on. */
+@media print {
+  body:has(.banquet-checklist) {
+    background: #fff;
   }
 }

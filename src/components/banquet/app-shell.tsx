@@ -45,7 +45,7 @@ export const STAFF_TOOLS = [
     to: "/custom/products",
     label: "Products",
     title: "Product List",
-    description: "All order products, printable on 2 A4 pages",
+    description: "All product list",
     icon: ListChecks,
     inTabs: false,
   },

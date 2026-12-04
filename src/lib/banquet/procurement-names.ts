@@ -4,6 +4,7 @@ export const PROCUREMENT_DISPLAY_NAMES: Readonly<Record<string, string>> = {
   Milk: "Milk / Doodh (दूध)",
   Curd: "Curd / Dahi (दही)",
   Paneer: "Paneer (पनीर)",
+  "Malai Paneer": "Malai Paneer (मलाई पनीर)",
   Cheese: "Cheese / Cheez (चीज़)",
   "Mozzarella Cheese": "Mozzarella Cheese (मोज़रेला चीज़)",
   Butter: "Butter / Makhan (मक्खन)",
@@ -304,4 +305,5 @@ export const PROCUREMENT_DISPLAY_NAMES: Readonly<Record<string, string>> = {
   Bread: "Bread / Pav (ब्रेड)",
   "Pizza Base": "Pizza Base (पिज़्ज़ा बेस)",
   "Nirma (Detergent Powder)": "Nirma / Detergent Powder (निरमा)",
+  Mukhwas: "Mukhwas / Mouth Freshener (मुखवास)",
 };

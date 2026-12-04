@@ -51,6 +51,7 @@ export const PROCUREMENT_ITEMS: ProcurementItem[] = [
     ["Milk", "ltr"],
     ["Curd", "kg"],
     ["Paneer", "kg"],
+    ["Malai Paneer", "kg"],
     ["Cheese", "kg"],
     ["Mozzarella Cheese", "kg"],
     ["Butter", "kg"],
@@ -367,6 +368,7 @@ export const PROCUREMENT_ITEMS: ProcurementItem[] = [
     ["Candles", "pack"],
     ["Tissue Papers", "pack"],
     ["Table Covers", "pcs"],
+    ["Mukhwas", "kg"],
   ]),
 ];
 

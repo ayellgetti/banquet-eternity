@@ -21,6 +21,7 @@ import { Route as BanquetHallCharkopRouteImport } from './routes/banquet-hall-ch
 import { Route as BanquetHallBorivaliRouteImport } from './routes/banquet-hall-borivali'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CustomChar91indexChar93RouteImport } from './routes/custom/[index]'
 import { Route as CustomOrderRouteImport } from './routes/custom/order'
 import { Route as CustomEnquiryRouteImport } from './routes/custom/enquiry'
 import { Route as CustomChecklistRouteImport } from './routes/custom/checklist'
@@ -85,6 +86,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CustomChar91indexChar93Route = CustomChar91indexChar93RouteImport.update({
+  id: '/custom/index',
+  path: '/custom/index',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CustomOrderRoute = CustomOrderRouteImport.update({
   id: '/custom/order',
   path: '/custom/order',
@@ -116,6 +122,7 @@ export interface FileRoutesByFullPath {
   '/testimonials': typeof TestimonialsRoute
   '/custom/checklist': typeof CustomChecklistRoute
   '/custom/enquiry': typeof CustomEnquiryRoute
+  '/custom/index': typeof CustomChar91indexChar93Route
   '/custom/order': typeof CustomOrderRoute
 }
 export interface FileRoutesByTo {
@@ -133,6 +140,7 @@ export interface FileRoutesByTo {
   '/testimonials': typeof TestimonialsRoute
   '/custom/checklist': typeof CustomChecklistRoute
   '/custom/enquiry': typeof CustomEnquiryRoute
+  '/custom/index': typeof CustomChar91indexChar93Route
   '/custom/order': typeof CustomOrderRoute
 }
 export interface FileRoutesById {
@@ -151,6 +159,7 @@ export interface FileRoutesById {
   '/testimonials': typeof TestimonialsRoute
   '/custom/checklist': typeof CustomChecklistRoute
   '/custom/enquiry': typeof CustomEnquiryRoute
+  '/custom/index': typeof CustomChar91indexChar93Route
   '/custom/order': typeof CustomOrderRoute
 }
 export interface FileRouteTypes {
@@ -170,6 +179,7 @@ export interface FileRouteTypes {
     | '/testimonials'
     | '/custom/checklist'
     | '/custom/enquiry'
+    | '/custom/index'
     | '/custom/order'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -187,6 +197,7 @@ export interface FileRouteTypes {
     | '/testimonials'
     | '/custom/checklist'
     | '/custom/enquiry'
+    | '/custom/index'
     | '/custom/order'
   id:
     | '__root__'
@@ -204,6 +215,7 @@ export interface FileRouteTypes {
     | '/testimonials'
     | '/custom/checklist'
     | '/custom/enquiry'
+    | '/custom/index'
     | '/custom/order'
   fileRoutesById: FileRoutesById
 }
@@ -222,6 +234,7 @@ export interface RootRouteChildren {
   TestimonialsRoute: typeof TestimonialsRoute
   CustomChecklistRoute: typeof CustomChecklistRoute
   CustomEnquiryRoute: typeof CustomEnquiryRoute
+  CustomChar91indexChar93Route: typeof CustomChar91indexChar93Route
   CustomOrderRoute: typeof CustomOrderRoute
 }
 
@@ -311,6 +324,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/custom/index': {
+      id: '/custom/index'
+      path: '/custom/index'
+      fullPath: '/custom/index'
+      preLoaderRoute: typeof CustomChar91indexChar93RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/custom/order': {
       id: '/custom/order'
       path: '/custom/order'
@@ -350,6 +370,7 @@ const rootRouteChildren: RootRouteChildren = {
   TestimonialsRoute: TestimonialsRoute,
   CustomChecklistRoute: CustomChecklistRoute,
   CustomEnquiryRoute: CustomEnquiryRoute,
+  CustomChar91indexChar93Route: CustomChar91indexChar93Route,
   CustomOrderRoute: CustomOrderRoute,
 }
 export const routeTree = rootRouteImport

@@ -1,0 +1,111 @@
+import { Link } from "@tanstack/react-router";
+import type { ReactNode } from "react";
+import { ChevronLeft, ClipboardCheck, House, MessageSquarePlus, ShoppingCart } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+export const STAFF_TOOLS = [
+  {
+    to: "/custom/enquiry",
+    label: "Enquiry",
+    title: "Enquiry",
+    description: "Add a new customer event enquiry",
+    icon: MessageSquarePlus,
+  },
+  {
+    to: "/custom/checklist",
+    label: "Checklist",
+    title: "Event Checklist",
+    description: "Event day manager handover checklist",
+    icon: ClipboardCheck,
+  },
+  {
+    to: "/custom/order",
+    label: "Order",
+    title: "Product Order",
+    description: "Product order list for suppliers",
+    icon: ShoppingCart,
+  },
+] as const;
+
+const TABS = [{ to: "/custom/index", label: "Home", icon: House }, ...STAFF_TOOLS] as const;
+
+/** Mobile-app style frame for the staff tools: sticky top bar, bottom tab bar on phones. */
+export function AppShell({
+  title,
+  showBack = true,
+  className,
+  children,
+}: {
+  title: string;
+  showBack?: boolean;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div
+      className={cn(
+        "banquet-app min-h-dvh bg-[#fbf8f3] text-stone-800 print:min-h-0 print:bg-white",
+        className,
+      )}
+    >
+      <header className="sticky top-0 z-30 border-b border-amber-100 bg-white/95 pt-[env(safe-area-inset-top)] backdrop-blur print:hidden">
+        <div className="mx-auto flex h-14 w-full max-w-5xl items-center gap-1 px-2">
+          {showBack ? (
+            <Link
+              to="/custom/index"
+              aria-label="Back to menu"
+              className="grid h-11 w-11 place-items-center rounded-full text-amber-700 hover:bg-amber-50"
+            >
+              <ChevronLeft className="h-6 w-6" />
+            </Link>
+          ) : (
+            <span className="w-3" />
+          )}
+          <span className="truncate font-display text-lg font-semibold text-amber-700">
+            {title}
+          </span>
+        </div>
+      </header>
+
+      <main className="mx-auto w-full max-w-5xl pb-[calc(4.5rem+env(safe-area-inset-bottom))] sm:px-3 sm:py-4 md:pb-8 print:max-w-none print:p-0">
+        {children}
+      </main>
+
+      <nav
+        aria-label="Staff tools"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-amber-100 bg-white pb-[env(safe-area-inset-bottom)] md:hidden print:hidden"
+      >
+        <ul className="grid h-16 grid-cols-4">
+          {TABS.map(({ to, label, icon: Icon }) => (
+            <li key={to}>
+              <Link
+                to={to}
+                className="flex h-full flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-stone-500"
+                activeProps={{ className: "text-amber-700", "aria-current": "page" }}
+              >
+                <Icon className="h-5 w-5" />
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  );
+}
+
+/** Page actions: pinned above the tab bar on phones, inline on larger screens. */
+export function ActionBar({ children }: { children: ReactNode }) {
+  return (
+    <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 -mx-4 mt-4 flex gap-2 border-t border-amber-100 bg-white/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 md:static md:mx-0 md:justify-end md:border-0 md:bg-transparent md:px-0 md:py-0 md:backdrop-blur-none print:hidden [&>button]:h-11 [&>button]:flex-1 md:[&>button]:h-9 md:[&>button]:flex-none">
+      {children}
+    </div>
+  );
+}
+
+/**
+ * "+ Add" row of a section: sticks just above the ActionBar while that section is on screen.
+ * Offset = tab bar (4rem) + ActionBar (h-11 + py-3 + 1px border) + 0.5rem gap.
+ */
+export const STICKY_ADD_CLASS =
+  "sticky bottom-[calc(8.75rem+1px+env(safe-area-inset-bottom))] z-10 mt-2 flex justify-end md:bottom-3 print:hidden";

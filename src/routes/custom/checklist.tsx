@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { ActionBar, AppShell, STICKY_ADD_CLASS } from "@/components/banquet/app-shell";
 import {
   Dialog,
   DialogContent,
@@ -468,8 +469,8 @@ function BanquetChecklist() {
   };
 
   return (
-    <div className="banquet-checklist min-h-screen bg-[#fbf8f3] px-3 py-4 text-stone-800 print:bg-white print:px-0 print:py-0">
-      <div className="mx-auto w-full max-w-5xl rounded-2xl border border-amber-100 bg-white p-4 shadow-[0_16px_48px_-24px_rgba(120,90,40,0.35)] sm:p-6 print:max-w-none print:rounded-none print:border-black print:p-0 print:shadow-none">
+    <AppShell title="Event Checklist" className="banquet-checklist">
+      <div className="mx-auto w-full max-w-5xl rounded-2xl border border-amber-100 bg-white p-4 shadow-[0_16px_48px_-24px_rgba(120,90,40,0.35)] sm:p-6 print:max-w-none print:rounded-none print:border-black print:p-0 print:shadow-none max-sm:rounded-none max-sm:border-x-0 max-sm:shadow-none">
         <h1 className="font-display text-xl font-semibold tracking-tight text-amber-700 sm:text-2xl">
           Event Day Manager – Final Handover Checklist
         </h1>
@@ -591,7 +592,7 @@ function BanquetChecklist() {
             Menu Selection
           </h2>
           <div className="mt-2 overflow-x-auto print:overflow-visible">
-            <table className="w-full min-w-[40rem] border-collapse text-sm print:min-w-0">
+            <table className="w-full min-w-[40rem] m-cards border-collapse text-sm print:min-w-0">
               <thead>
                 <tr>
                   <th scope="col" className={headCellClass}>
@@ -620,7 +621,7 @@ function BanquetChecklist() {
                   );
                   return (
                     <tr key={row.id}>
-                      <td className={cellClass}>
+                      <td className={cellClass} data-label="Category">
                         <NativeSelect
                           id={`row-${index + 1}-category`}
                           value={row.categorySlug}
@@ -637,7 +638,7 @@ function BanquetChecklist() {
                         </NativeSelect>
                         <PrintValue value={category?.name ?? ""} />
                       </td>
-                      <td className={cellClass}>
+                      <td className={cellClass} data-label="Item">
                         <SearchableSelect
                           id={`row-${index + 1}-item`}
                           value={row.item}
@@ -651,7 +652,7 @@ function BanquetChecklist() {
                         />
                         <PrintValue value={row.item} />
                       </td>
-                      <td className={cellClass}>
+                      <td className={cellClass} data-label="Things Required">
                         <Input
                           id={`row-${index + 1}-req`}
                           value={row.requirement}
@@ -664,13 +665,13 @@ function BanquetChecklist() {
                         />
                         <PrintValue value={row.requirement} />
                       </td>
-                      <td className={`${cellClass} print:hidden`}>
+                      <td className={`${cellClass} m-cards-action print:hidden`}>
                         {rows.length > 1 ? (
                           <Button
                             type="button"
                             variant="ghost"
                             size="sm"
-                            className="h-8 w-8 text-base text-red-700 hover:text-red-800"
+                            className="h-8 w-8 text-base text-red-700 hover:text-red-800 max-sm:h-10 max-sm:w-10 max-sm:text-xl"
                             aria-label="Remove item"
                             onClick={() => removeItem(row.id)}
                           >
@@ -685,12 +686,12 @@ function BanquetChecklist() {
             </table>
           </div>
 
-          <div className="mt-2 flex flex-wrap items-center justify-end gap-1 print:hidden">
+          <div className={STICKY_ADD_CLASS}>
             <Button
               type="button"
               variant="outline"
               size="sm"
-              className="h-8 rounded-full border-stone-200 px-3 text-xs"
+              className="h-8 rounded-full border-stone-200 px-3 text-xs bg-white shadow-md max-sm:h-11 max-sm:w-full max-sm:text-sm"
               onClick={addItem}
             >
               + Add item
@@ -725,7 +726,7 @@ function BanquetChecklist() {
             Payment
           </h2>
           <div className="mt-2 overflow-x-auto print:overflow-visible">
-            <table className="w-full min-w-[40rem] border-collapse text-sm print:min-w-0">
+            <table className="w-full min-w-[40rem] m-cards border-collapse text-sm print:min-w-0">
               <thead>
                 <tr>
                   <th scope="col" className={headCellClass}>
@@ -748,7 +749,7 @@ function BanquetChecklist() {
               <tbody>
                 {payments.map((row, index) => (
                   <tr key={row.id}>
-                    <td className={cellClass}>
+                    <td className={cellClass} data-label="Particular">
                       <NativeSelect
                         id={`pay-${index + 1}-particular`}
                         value={row.particular}
@@ -767,7 +768,7 @@ function BanquetChecklist() {
                         value={paymentOptionName(BANQUET_PAYMENT_PARTICULARS, row.particular)}
                       />
                     </td>
-                    <td className={cellClass}>
+                    <td className={cellClass} data-label="Amount" data-half>
                       <Input
                         id={`pay-${index + 1}-amount`}
                         type="number"
@@ -780,7 +781,7 @@ function BanquetChecklist() {
                       />
                       <PrintValue value={row.amount} className="text-right" />
                     </td>
-                    <td className={cellClass}>
+                    <td className={cellClass} data-label="Mode" data-half>
                       <NativeSelect
                         id={`pay-${index + 1}-mode`}
                         value={row.mode}
@@ -797,7 +798,7 @@ function BanquetChecklist() {
                       </NativeSelect>
                       <PrintValue value={paymentOptionName(BANQUET_PAYMENT_MODES, row.mode)} />
                     </td>
-                    <td className={cellClass}>
+                    <td className={cellClass} data-label="Remarks">
                       <Input
                         id={`pay-${index + 1}-remarks`}
                         value={row.remarks}
@@ -808,13 +809,13 @@ function BanquetChecklist() {
                       />
                       <PrintValue value={row.remarks} />
                     </td>
-                    <td className={`${cellClass} print:hidden`}>
+                    <td className={`${cellClass} m-cards-action print:hidden`}>
                       {payments.length > 1 ? (
                         <Button
                           type="button"
                           variant="ghost"
                           size="sm"
-                          className="h-8 w-8 text-base text-red-700 hover:text-red-800"
+                          className="h-8 w-8 text-base text-red-700 hover:text-red-800 max-sm:h-10 max-sm:w-10 max-sm:text-xl"
                           aria-label="Remove payment"
                           onClick={() => removePayment(row.id)}
                         >
@@ -827,12 +828,12 @@ function BanquetChecklist() {
               </tbody>
             </table>
           </div>
-          <div className="mt-2 flex flex-wrap items-center justify-end gap-1 print:hidden">
+          <div className={STICKY_ADD_CLASS}>
             <Button
               type="button"
               variant="outline"
               size="sm"
-              className="h-8 rounded-full border-stone-200 px-3 text-xs"
+              className="h-8 rounded-full border-stone-200 px-3 text-xs bg-white shadow-md max-sm:h-11 max-sm:w-full max-sm:text-sm"
               onClick={addPayment}
             >
               + Add payment
@@ -848,7 +849,7 @@ function BanquetChecklist() {
             Staff
           </h2>
           <div className="mt-2 overflow-x-auto print:overflow-visible">
-            <table className="w-full min-w-[40rem] border-collapse text-sm print:min-w-0">
+            <table className="w-full min-w-[40rem] m-cards border-collapse text-sm print:min-w-0">
               <thead>
                 <tr>
                   <th scope="col" className={headCellClass}>
@@ -867,7 +868,7 @@ function BanquetChecklist() {
                   const row = staff[role.slug] ?? { quantity: "", names: "" };
                   return (
                     <tr key={role.slug}>
-                      <td className={cellClass}>
+                      <td className={cellClass} data-label="Role" data-half>
                         <NativeSelect
                           id={`staff-${index + 1}-role`}
                           value={role.slug}
@@ -884,7 +885,7 @@ function BanquetChecklist() {
                         </NativeSelect>
                         <PrintValue value={role.name} />
                       </td>
-                      <td className={cellClass}>
+                      <td className={cellClass} data-label="Qty" data-half>
                         <Input
                           id={`${role.slug}-quantity`}
                           type="number"
@@ -899,7 +900,7 @@ function BanquetChecklist() {
                         />
                         <PrintValue value={row.quantity} className="text-center" />
                       </td>
-                      <td className={cellClass}>
+                      <td className={cellClass} data-label="Names">
                         <Input
                           id={`${role.slug}-names`}
                           value={row.names}
@@ -928,7 +929,7 @@ function BanquetChecklist() {
             Order Products
           </h2>
           <div className="mt-2 overflow-x-auto print:overflow-visible">
-            <table className="w-full min-w-[40rem] border-collapse text-sm print:min-w-0">
+            <table className="w-full min-w-[40rem] m-cards border-collapse text-sm print:min-w-0">
               <thead>
                 <tr>
                   <th scope="col" className={headCellClass}>
@@ -956,7 +957,7 @@ function BanquetChecklist() {
                   const entry = procurementItemById(row.itemId);
                   return (
                     <tr key={row.id}>
-                      <td className={cellClass}>
+                      <td className={cellClass} data-label="Category">
                         <span
                           id={`order-${index + 1}-category`}
                           aria-label={`Order row ${index + 1} category`}
@@ -965,7 +966,7 @@ function BanquetChecklist() {
                           {entry?.category ?? "Auto-filled"}
                         </span>
                       </td>
-                      <td className={cellClass}>
+                      <td className={cellClass} data-label="Product">
                         <SearchableSelect
                           id={`order-${index + 1}-item`}
                           value={row.itemId}
@@ -983,7 +984,7 @@ function BanquetChecklist() {
                         />
                         <PrintValue value={entry ? procurementDisplayName(entry) : ""} />
                       </td>
-                      <td className={cellClass}>
+                      <td className={cellClass} data-label="Qty" data-half>
                         <Input
                           id={`order-${index + 1}-quantity`}
                           type="number"
@@ -998,8 +999,14 @@ function BanquetChecklist() {
                         />
                         <PrintValue value={row.quantity} className="text-right" />
                       </td>
-                      <td className={`${cellClass} text-xs text-stone-600`}>{entry?.unit ?? ""}</td>
-                      <td className={cellClass}>
+                      <td
+                        className={`${cellClass} text-xs text-stone-600`}
+                        data-label="Unit"
+                        data-half
+                      >
+                        {entry?.unit ?? ""}
+                      </td>
+                      <td className={cellClass} data-label="Remarks">
                         <Input
                           id={`order-${index + 1}-remarks`}
                           value={row.remarks}
@@ -1010,13 +1017,13 @@ function BanquetChecklist() {
                         />
                         <PrintValue value={row.remarks} />
                       </td>
-                      <td className={`${cellClass} print:hidden`}>
+                      <td className={`${cellClass} m-cards-action print:hidden`}>
                         {orders.length > 1 ? (
                           <Button
                             type="button"
                             variant="ghost"
                             size="sm"
-                            className="h-8 w-8 text-base text-red-700 hover:text-red-800"
+                            className="h-8 w-8 text-base text-red-700 hover:text-red-800 max-sm:h-10 max-sm:w-10 max-sm:text-xl"
                             aria-label="Remove order"
                             onClick={() => removeOrder(row.id)}
                           >
@@ -1030,12 +1037,12 @@ function BanquetChecklist() {
               </tbody>
             </table>
           </div>
-          <div className="mt-2 flex flex-wrap items-center justify-end gap-1 print:hidden">
+          <div className={STICKY_ADD_CLASS}>
             <Button
               type="button"
               variant="outline"
               size="sm"
-              className="h-8 rounded-full border-stone-200 px-3 text-xs"
+              className="h-8 rounded-full border-stone-200 px-3 text-xs bg-white shadow-md max-sm:h-11 max-sm:w-full max-sm:text-sm"
               onClick={addOrder}
             >
               + Add product
@@ -1069,7 +1076,7 @@ function BanquetChecklist() {
           </Field>
         </div>
 
-        <div className="mt-3 flex flex-wrap justify-end gap-2 print:hidden">
+        <ActionBar>
           <Button
             type="button"
             variant="outline"
@@ -1084,7 +1091,7 @@ function BanquetChecklist() {
             className="h-9 rounded-full border-stone-200 px-5 text-sm"
             onClick={openWhatsAppMessage}
           >
-            WhatsApp message
+            WhatsApp
           </Button>
           <Button
             type="button"
@@ -1093,7 +1100,7 @@ function BanquetChecklist() {
           >
             Print checklist
           </Button>
-        </div>
+        </ActionBar>
       </div>
 
       <Dialog open={whatsAppOpen} onOpenChange={setWhatsAppOpen}>
@@ -1130,6 +1137,6 @@ function BanquetChecklist() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </div>
+    </AppShell>
   );
 }

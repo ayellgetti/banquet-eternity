@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { ActionBar, AppShell, STICKY_ADD_CLASS } from "@/components/banquet/app-shell";
 import {
   Dialog,
   DialogContent,
@@ -95,6 +96,7 @@ function PrintValue({ value, className = "" }: { value: string; className?: stri
 
 function BanquetOrder() {
   const [title, setTitle] = useState("");
+  const [mobileNo, setMobileNo] = useState("");
   const [eventDate, setEventDate] = useState("");
   const [deliverTo, setDeliverTo] = useState("");
   const [notes, setNotes] = useState("");
@@ -113,6 +115,7 @@ function BanquetOrder() {
   const buildMessage = () =>
     buildWhatsAppOrderMessage({
       title,
+      mobileNo,
       eventDate: eventDate ? formatDate(eventDate) : "",
       deliverTo,
       notes,
@@ -141,6 +144,7 @@ function BanquetOrder() {
         label: "Reset",
         onClick: () => {
           setTitle("");
+          setMobileNo("");
           setEventDate("");
           setDeliverTo("");
           setNotes("");
@@ -153,8 +157,8 @@ function BanquetOrder() {
   };
 
   return (
-    <div className="banquet-checklist min-h-screen bg-[#fbf8f3] px-3 py-4 text-stone-800 print:bg-white print:px-0 print:py-0">
-      <div className="mx-auto w-full max-w-4xl rounded-2xl border border-amber-100 bg-white p-4 shadow-[0_16px_48px_-24px_rgba(120,90,40,0.35)] sm:p-6 print:max-w-none print:rounded-none print:border-black print:p-0 print:shadow-none">
+    <AppShell title="Product Order" className="banquet-checklist">
+      <div className="mx-auto w-full max-w-4xl rounded-2xl border border-amber-100 bg-white p-4 shadow-[0_16px_48px_-24px_rgba(120,90,40,0.35)] sm:p-6 print:max-w-none print:rounded-none print:border-black print:p-0 print:shadow-none max-sm:rounded-none max-sm:border-x-0 max-sm:shadow-none">
         <h1 className="font-display text-xl font-semibold tracking-tight text-amber-700 sm:text-2xl">
           Banquet Order
         </h1>
@@ -162,7 +166,7 @@ function BanquetOrder() {
           Products to order — print it or send on WhatsApp
         </p>
 
-        <div className="mt-4 grid gap-3 sm:grid-cols-3 print:grid-cols-3">
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 print:grid-cols-4">
           <div>
             <Label htmlFor="order-title" className="text-xs font-medium text-stone-700">
               Order for
@@ -175,6 +179,22 @@ function BanquetOrder() {
               className={`mt-1.5 ${inputClass}`}
             />
             <PrintValue value={title} className="border-b border-stone-400 pb-0.5" />
+          </div>
+          <div>
+            <Label htmlFor="order-mobile" className="text-xs font-medium text-stone-700">
+              Mobile No.
+            </Label>
+            <Input
+              id="order-mobile"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              value={mobileNo}
+              onChange={(event) => setMobileNo(event.target.value)}
+              placeholder="Mobile no."
+              className={`mt-1.5 ${inputClass}`}
+            />
+            <PrintValue value={mobileNo} className="border-b border-stone-400 pb-0.5" />
           </div>
           <div>
             <Label htmlFor="order-date" className="text-xs font-medium text-stone-700">
@@ -212,7 +232,7 @@ function BanquetOrder() {
             Products
           </h2>
           <div className="overflow-x-auto print:overflow-visible">
-            <table className="print-grid w-full min-w-[44rem] border-collapse text-sm print:min-w-0">
+            <table className="print-grid w-full min-w-[44rem] m-cards border-collapse text-sm print:min-w-0">
               <thead>
                 <tr>
                   <th scope="col" className={`${headCellClass} w-10`}>
@@ -249,8 +269,10 @@ function BanquetOrder() {
                   const entry = procurementItemById(row.itemId);
                   return (
                     <tr key={row.id}>
-                      <td className={`${cellClass} text-xs text-stone-600`}>{index + 1}</td>
-                      <td className={cellClass}>
+                      <td className={`${cellClass} m-cards-hide text-xs text-stone-600`}>
+                        {index + 1}
+                      </td>
+                      <td className={cellClass} data-label="Category">
                         <span
                           id={`order-${index + 1}-category`}
                           aria-label={`Order row ${index + 1} category`}
@@ -259,7 +281,7 @@ function BanquetOrder() {
                           {entry?.category ?? "Auto-filled"}
                         </span>
                       </td>
-                      <td className={cellClass}>
+                      <td className={cellClass} data-label="Product">
                         <SearchableSelect
                           id={`order-${index + 1}-item`}
                           value={row.itemId}
@@ -277,7 +299,7 @@ function BanquetOrder() {
                         />
                         <PrintValue value={entry ? procurementDisplayName(entry) : ""} />
                       </td>
-                      <td className={cellClass}>
+                      <td className={cellClass} data-label="Qty" data-half>
                         <Input
                           type="number"
                           min={0}
@@ -289,8 +311,14 @@ function BanquetOrder() {
                         />
                         <PrintValue value={row.quantity} className="text-right" />
                       </td>
-                      <td className={`${cellClass} text-xs text-stone-600`}>{entry?.unit ?? ""}</td>
-                      <td className={cellClass}>
+                      <td
+                        className={`${cellClass} text-xs text-stone-600`}
+                        data-label="Unit"
+                        data-half
+                      >
+                        {entry?.unit ?? ""}
+                      </td>
+                      <td className={cellClass} data-label="Price / unit (₹)" data-half>
                         <Input
                           type="number"
                           min={0}
@@ -302,10 +330,14 @@ function BanquetOrder() {
                         />
                         <PrintValue value={row.price} className="text-right" />
                       </td>
-                      <td className={`${cellClass} text-right text-xs text-stone-800`}>
+                      <td
+                        className={`${cellClass} text-right text-xs text-stone-800`}
+                        data-label="Total (₹)"
+                        data-half
+                      >
                         {rowTotal(row) || ""}
                       </td>
-                      <td className={cellClass}>
+                      <td className={cellClass} data-label="Remarks">
                         <Input
                           value={row.remarks}
                           onChange={(event) => updateRow(row.id, { remarks: event.target.value })}
@@ -315,13 +347,13 @@ function BanquetOrder() {
                         />
                         <PrintValue value={row.remarks} />
                       </td>
-                      <td className={`${cellClass} print:hidden`}>
+                      <td className={`${cellClass} m-cards-action print:hidden`}>
                         {rows.length > 1 ? (
                           <Button
                             type="button"
                             variant="ghost"
                             size="sm"
-                            className="h-8 w-8 text-base text-red-700 hover:text-red-800"
+                            className="h-8 w-8 text-base text-red-700 hover:text-red-800 max-sm:h-10 max-sm:w-10 max-sm:text-xl"
                             aria-label="Remove order"
                             onClick={() => removeRow(row.id)}
                           >
@@ -340,12 +372,12 @@ function BanquetOrder() {
               Total: ₹{Math.round(grandTotal * 100) / 100}
             </p>
           ) : null}
-          <div className="mt-2 flex justify-end print:hidden">
+          <div className={STICKY_ADD_CLASS}>
             <Button
               type="button"
               variant="outline"
               size="sm"
-              className="h-8 rounded-full border-stone-200 px-3 text-xs"
+              className="h-8 rounded-full border-stone-200 px-3 text-xs bg-white shadow-md max-sm:h-11 max-sm:w-full max-sm:text-sm"
               onClick={addRow}
             >
               + Add product
@@ -370,7 +402,7 @@ function BanquetOrder() {
           />
         </div>
 
-        <div className="mt-3 flex flex-wrap justify-end gap-2 print:hidden">
+        <ActionBar>
           <Button
             type="button"
             variant="outline"
@@ -388,7 +420,7 @@ function BanquetOrder() {
               setWhatsAppOpen(true);
             }}
           >
-            WhatsApp message
+            WhatsApp
           </Button>
           <Button
             type="button"
@@ -397,7 +429,7 @@ function BanquetOrder() {
           >
             Print order
           </Button>
-        </div>
+        </ActionBar>
       </div>
 
       <Dialog open={whatsAppOpen} onOpenChange={setWhatsAppOpen}>
@@ -426,7 +458,11 @@ function BanquetOrder() {
               type="button"
               className="h-9 w-full rounded-full bg-amber-400 font-semibold text-stone-900 hover:bg-amber-500 sm:w-auto"
               onClick={() =>
-                window.open(whatsAppHandoverUrl("", whatsAppDraft), "_blank", "noopener,noreferrer")
+                window.open(
+                  whatsAppHandoverUrl(mobileNo, whatsAppDraft),
+                  "_blank",
+                  "noopener,noreferrer",
+                )
               }
             >
               Open WhatsApp
@@ -434,6 +470,6 @@ function BanquetOrder() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </div>
+    </AppShell>
   );
 }

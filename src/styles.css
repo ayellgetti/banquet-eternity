@@ -248,3 +248,77 @@
     break-inside: auto;
   }
 }
+
+/* Staff tools on phones: 16px fields stop iOS zoom-on-focus; wide tables become stacked cards. Screen only, so print keeps the table. */
+@media screen and (max-width: 639.98px) {
+  .banquet-app input,
+  .banquet-app select,
+  .banquet-app textarea {
+    font-size: 16px;
+  }
+
+  .banquet-app table.m-cards,
+  .banquet-app table.m-cards tbody,
+  .banquet-app table.m-cards tr,
+  .banquet-app table.m-cards td {
+    display: block;
+    width: 100%;
+  }
+  .banquet-app table.m-cards {
+    min-width: 0;
+  }
+  .banquet-app table.m-cards thead {
+    display: none;
+  }
+  .banquet-app table.m-cards tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 0.75rem;
+    position: relative;
+    margin-bottom: 0.75rem;
+    padding: 0.75rem;
+    border: 1px solid #fde68a;
+    border-radius: 1rem;
+    background: #fff;
+  }
+  .banquet-app table.m-cards td {
+    grid-column: 1 / -1;
+    min-width: 0;
+    border: 0;
+    padding: 0.3rem 0;
+    text-align: left;
+  }
+  .banquet-app table.m-cards td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #92400e;
+  }
+  .banquet-app table.m-cards td[data-half] {
+    grid-column: auto;
+  }
+  .banquet-app table.m-cards td.m-cards-hide {
+    display: none;
+  }
+  .banquet-app table.m-cards td.m-cards-action {
+    position: absolute;
+    top: 0.25rem;
+    right: 0.25rem;
+    width: auto;
+    padding: 0;
+  }
+  .banquet-app table.m-cards td.m-cards-action:empty {
+    display: none;
+  }
+  .banquet-app table.m-cards input.text-right {
+    text-align: left;
+  }
+}
+@media screen and (max-width: 639.98px) {
+  .banquet-app table.m-cards tr:has(> td.m-cards-action:not(:empty)) > td:first-child,
+  .banquet-app table.m-cards tr:has(> td.m-cards-action:not(:empty)) > td.m-cards-hide + td {
+    padding-right: 2.75rem;
+  }
+}

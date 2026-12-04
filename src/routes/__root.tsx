@@ -124,12 +124,12 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 /** Staff tools and the CRM intake form are standalone pages without the marketing chrome. */
-const STANDALONE_PATHS = ["/custom/checklist", "/custom/order", "/custom/enquiry"];
+const STANDALONE_PATH = /^\/custom(\/|$)/;
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  if (STANDALONE_PATHS.includes(pathname.replace(/\/$/, ""))) {
+  if (STANDALONE_PATH.test(pathname)) {
     return (
       <QueryClientProvider client={queryClient}>
         <Outlet />

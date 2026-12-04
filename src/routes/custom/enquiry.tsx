@@ -3,6 +3,7 @@ import { FormEvent, useState, type ReactNode } from "react";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { ActionBar, AppShell } from "@/components/banquet/app-shell";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -155,8 +156,8 @@ function BanquetEnquiry() {
   };
 
   return (
-    <div className="min-h-screen bg-[#fbf8f3] px-4 py-10 text-stone-800">
-      <div className="mx-auto w-full max-w-5xl rounded-[2rem] border border-amber-100 bg-white p-6 shadow-[0_16px_48px_-24px_rgba(120,90,40,0.35)] sm:p-10">
+    <AppShell title="Enquiry">
+      <div className="mx-auto w-full max-w-5xl rounded-[2rem] border border-amber-100 bg-white p-4 shadow-[0_16px_48px_-24px_rgba(120,90,40,0.35)] sm:p-6 md:p-10 max-sm:rounded-none max-sm:border-x-0 max-sm:shadow-none">
         <h1 className="font-display text-2xl font-semibold tracking-tight text-amber-700 sm:text-3xl">
           Quick Event Enquiry<span className="text-amber-600">*</span>
         </h1>
@@ -334,7 +335,7 @@ function BanquetEnquiry() {
             />
           </Field>
 
-          <div className="flex justify-end">
+          <ActionBar>
             <Button
               type="submit"
               disabled={busy}
@@ -343,9 +344,9 @@ function BanquetEnquiry() {
               {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
               Submit enquiry
             </Button>
-          </div>
+          </ActionBar>
         </form>
       </div>
-    </div>
+    </AppShell>
   );
 }

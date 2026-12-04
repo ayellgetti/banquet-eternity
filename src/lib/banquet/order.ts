@@ -7,6 +7,7 @@ export type OrderMessageLine = {
 
 export type OrderMessageDraft = {
   title: string;
+  mobileNo: string;
   eventDate: string;
   deliverTo: string;
   lines: readonly OrderMessageLine[];
@@ -17,6 +18,7 @@ export type OrderMessageDraft = {
 export function buildWhatsAppOrderMessage(draft: OrderMessageDraft): string {
   const header = [
     draft.title.trim() ? `*${draft.title.trim()}*` : "*Order*",
+    draft.mobileNo.trim() ? `Mobile: ${draft.mobileNo.trim()}` : "",
     draft.eventDate.trim() ? `Required on: ${draft.eventDate.trim()}` : "",
     draft.deliverTo.trim() ? `Deliver to: ${draft.deliverTo.trim()}` : "",
   ].filter(Boolean);

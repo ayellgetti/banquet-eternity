@@ -1141,6 +1141,16 @@ function BanquetChecklist() {
             </Button>
             <Button
               type="button"
+              variant="outline"
+              className="h-9 w-full rounded-full sm:w-auto"
+              onClick={() =>
+                window.open(whatsAppHandoverUrl("", whatsAppDraft), "_blank", "noopener,noreferrer")
+              }
+            >
+              Forward to anyone
+            </Button>
+            <Button
+              type="button"
               className="h-9 w-full rounded-full bg-amber-400 font-semibold text-stone-900 hover:bg-amber-500 sm:w-auto"
               onClick={sendWhatsAppMessage}
             >

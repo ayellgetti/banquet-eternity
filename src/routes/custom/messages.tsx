@@ -34,7 +34,7 @@ function ReadyMessages() {
           <p className="mt-1 text-sm text-stone-500">Copy and paste into WhatsApp.</p>
         </div>
 
-        <div className="grid items-start gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2">
           {READY_MESSAGES.map((message) => (
             <section
               key={message.id}

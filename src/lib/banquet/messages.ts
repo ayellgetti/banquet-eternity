@@ -64,4 +64,20 @@ Book early before your preferred date gets reserved!
 
 📞 CALL NOW: 9930413300 📍 Visit Our Banquet Today!`,
   },
+  {
+    id: "optional-extras",
+    title: "Optional Decorations & Entertainment",
+    text: `━━━━━━━━━━━━━━━━━━━━
+🎉 Optional Decorations & Entertainment
+━━━━━━━━━━━━━━━━━━━━
+
+🌸 Theme Decoration – ₹15,000
+🎧 DJ & Sound System – ₹6,000
+🎤 Professional Anchor – ₹3,500
+🎩 Magic Show – ₹3,500
+❄️ Dry Ice Matka Entry (6 Pieces) – ₹3,600
+🎆 Pyro Sparkles (10 Pieces) – ₹4,000
+🫧 Smoke Bubble Entry – ₹3,000
+🌫️ Smoke Machine Entry – ₹4,000`,
+  },
 ];

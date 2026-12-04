@@ -26,6 +26,7 @@ import { Route as CustomIndexRouteImport } from './routes/custom/index'
 import { Route as CustomOrderRouteImport } from './routes/custom/order'
 import { Route as CustomMessagesRouteImport } from './routes/custom/messages'
 import { Route as CustomEnquiryRouteImport } from './routes/custom/enquiry'
+import { Route as CustomContactsRouteImport } from './routes/custom/contacts'
 import { Route as CustomChecklistRouteImport } from './routes/custom/checklist'
 
 const TestimonialsRoute = TestimonialsRouteImport.update({
@@ -113,6 +114,11 @@ const CustomEnquiryRoute = CustomEnquiryRouteImport.update({
   path: '/custom/enquiry',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CustomContactsRoute = CustomContactsRouteImport.update({
+  id: '/custom/contacts',
+  path: '/custom/contacts',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CustomChecklistRoute = CustomChecklistRouteImport.update({
   id: '/custom/checklist',
   path: '/custom/checklist',
@@ -133,6 +139,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/testimonials': typeof TestimonialsRoute
   '/custom/checklist': typeof CustomChecklistRoute
+  '/custom/contacts': typeof CustomContactsRoute
   '/custom/enquiry': typeof CustomEnquiryRoute
   '/custom/index': typeof CustomChar91indexChar93Route
   '/custom/messages': typeof CustomMessagesRoute
@@ -153,6 +160,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/testimonials': typeof TestimonialsRoute
   '/custom/checklist': typeof CustomChecklistRoute
+  '/custom/contacts': typeof CustomContactsRoute
   '/custom/enquiry': typeof CustomEnquiryRoute
   '/custom/index': typeof CustomChar91indexChar93Route
   '/custom/messages': typeof CustomMessagesRoute
@@ -174,6 +182,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/testimonials': typeof TestimonialsRoute
   '/custom/checklist': typeof CustomChecklistRoute
+  '/custom/contacts': typeof CustomContactsRoute
   '/custom/enquiry': typeof CustomEnquiryRoute
   '/custom/index': typeof CustomChar91indexChar93Route
   '/custom/messages': typeof CustomMessagesRoute
@@ -196,6 +205,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/testimonials'
     | '/custom/checklist'
+    | '/custom/contacts'
     | '/custom/enquiry'
     | '/custom/index'
     | '/custom/messages'
@@ -216,6 +226,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/testimonials'
     | '/custom/checklist'
+    | '/custom/contacts'
     | '/custom/enquiry'
     | '/custom/index'
     | '/custom/messages'
@@ -236,6 +247,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/testimonials'
     | '/custom/checklist'
+    | '/custom/contacts'
     | '/custom/enquiry'
     | '/custom/index'
     | '/custom/messages'
@@ -257,6 +269,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TestimonialsRoute: typeof TestimonialsRoute
   CustomChecklistRoute: typeof CustomChecklistRoute
+  CustomContactsRoute: typeof CustomContactsRoute
   CustomEnquiryRoute: typeof CustomEnquiryRoute
   CustomChar91indexChar93Route: typeof CustomChar91indexChar93Route
   CustomMessagesRoute: typeof CustomMessagesRoute
@@ -385,6 +398,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CustomEnquiryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/custom/contacts': {
+      id: '/custom/contacts'
+      path: '/custom/contacts'
+      fullPath: '/custom/contacts'
+      preLoaderRoute: typeof CustomContactsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/custom/checklist': {
       id: '/custom/checklist'
       path: '/custom/checklist'
@@ -409,6 +429,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TestimonialsRoute: TestimonialsRoute,
   CustomChecklistRoute: CustomChecklistRoute,
+  CustomContactsRoute: CustomContactsRoute,
   CustomEnquiryRoute: CustomEnquiryRoute,
   CustomChar91indexChar93Route: CustomChar91indexChar93Route,
   CustomMessagesRoute: CustomMessagesRoute,

@@ -6,6 +6,7 @@ import {
   House,
   Megaphone,
   MessageSquarePlus,
+  Phone,
   ShoppingCart,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -38,6 +39,13 @@ export const STAFF_TOOLS = [
     title: "Ready Messages",
     description: "Offers and texts to copy for WhatsApp",
     icon: Megaphone,
+  },
+  {
+    to: "/custom/contacts",
+    label: "Contacts",
+    title: "Contacts",
+    description: "Call or WhatsApp staff and vendors",
+    icon: Phone,
   },
 ] as const;
 
@@ -89,12 +97,15 @@ export function AppShell({
         aria-label="Staff tools"
         className="fixed inset-x-0 bottom-0 z-30 border-t border-amber-100 bg-white pb-[env(safe-area-inset-bottom)] md:hidden print:hidden"
       >
-        <ul className="grid h-16 grid-cols-5">
+        <ul
+          className="grid h-16"
+          style={{ gridTemplateColumns: `repeat(${TABS.length}, minmax(0, 1fr))` }}
+        >
           {TABS.map(({ to, label, icon: Icon }) => (
             <li key={to}>
               <Link
                 to={to}
-                className="flex h-full flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-stone-500"
+                className="flex h-full flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-stone-500"
                 activeProps={{ className: "text-amber-700", "aria-current": "page" }}
               >
                 <Icon className="h-5 w-5" />

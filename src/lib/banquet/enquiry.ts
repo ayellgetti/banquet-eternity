@@ -169,16 +169,15 @@ export function buildWhatsAppEnquiryMessage(
     .join("\n\n");
 }
 
-/** Appended to every enquiry WhatsApp message; the open lawn is not air-conditioned. */
+/** Package inclusions, shared by the enquiry WhatsApp message and Ready Messages; the open lawn is not air-conditioned. */
 export function enquiryPackageIncludes(venue: string): string {
   const lawn = BANQUET_VENUES.find((option) => option.value === venue)?.airConditioned === false;
   return `━━━━━━━━━━━━━━
 🎁 Package Includes
 ━━━━━━━━━━━━━━
-
 ${lawn ? "✅ Lawn (Rent & Electricity Included)" : "✅ AC Banquet Hall (Hall Rent & Electricity Included)"}
 ✅ Basic Stage Decoration, Lighting & Premium Sofa
-✅ Mic, Music & Sound System
+✅ NO Mic, NO Music & Sound System
 ✅ Seating Arrangement
 ✅ 2 Changing Rooms
 ✅ 2 Complimentary Parking Spaces

@@ -1,6 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { ChevronLeft, ClipboardCheck, House, MessageSquarePlus, ShoppingCart } from "lucide-react";
+import {
+  ChevronLeft,
+  ClipboardCheck,
+  House,
+  Megaphone,
+  MessageSquarePlus,
+  ShoppingCart,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export const STAFF_TOOLS = [
@@ -24,6 +31,13 @@ export const STAFF_TOOLS = [
     title: "Product Order",
     description: "Product order list for suppliers",
     icon: ShoppingCart,
+  },
+  {
+    to: "/custom/messages",
+    label: "Messages",
+    title: "Ready Messages",
+    description: "Offers and texts to copy for WhatsApp",
+    icon: Megaphone,
   },
 ] as const;
 
@@ -75,7 +89,7 @@ export function AppShell({
         aria-label="Staff tools"
         className="fixed inset-x-0 bottom-0 z-30 border-t border-amber-100 bg-white pb-[env(safe-area-inset-bottom)] md:hidden print:hidden"
       >
-        <ul className="grid h-16 grid-cols-4">
+        <ul className="grid h-16 grid-cols-5">
           {TABS.map(({ to, label, icon: Icon }) => (
             <li key={to}>
               <Link

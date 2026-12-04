@@ -23,7 +23,7 @@ function StaffHome() {
         </h1>
         <p className="mt-1 text-sm text-stone-500">Choose a tool to get started.</p>
 
-        <ul className="mt-6 grid gap-3 sm:grid-cols-3">
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {STAFF_TOOLS.map(({ to, title, description, icon: Icon }) => (
             <li key={to}>
               <Link

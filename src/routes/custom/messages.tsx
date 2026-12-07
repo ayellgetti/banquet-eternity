@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Copy } from "lucide-react";
+import { Copy, FileText, Link2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { AppShell } from "@/components/banquet/app-shell";
@@ -18,10 +18,40 @@ export const Route = createFileRoute("/custom/messages")({
   component: ReadyMessages,
 });
 
+const MENU_PDF_PATH = "/Eternity-Menu.pdf";
+const MENU_PDF_NAME = "Eternity Banquet Menu.pdf";
+
+/** Sends the PDF file itself through the phone's share sheet (pick WhatsApp); falls back to a link. */
+async function shareMenuPdf() {
+  const url = new URL(MENU_PDF_PATH, window.location.origin).href;
+  try {
+    const blob = await (await fetch(MENU_PDF_PATH)).blob();
+    const file = new File([blob], MENU_PDF_NAME, { type: "application/pdf" });
+    if (navigator.canShare?.({ files: [file] })) {
+      await navigator.share({ files: [file], title: "Eternity Banquet Menu" });
+      return;
+    }
+  } catch (error) {
+    if ((error as Error).name === "AbortError") return; // user closed the share sheet
+  }
+  // Desktop browsers cannot attach files to WhatsApp: send the link instead.
+  window.open(
+    `https://wa.me/?text=${encodeURIComponent(`Eternity Banquet Menu: ${url}`)}`,
+    "_blank",
+    "noopener,noreferrer",
+  );
+}
+
 function ReadyMessages() {
   const copy = async (text: string) => {
     if (await copyToClipboard(text)) toast.success("Message copied");
     else toast.error("Unable to copy message");
+  };
+
+  const copyMenuLink = async () => {
+    const url = new URL(MENU_PDF_PATH, window.location.origin).href;
+    if (await copyToClipboard(url)) toast.success("Menu link copied");
+    else toast.error("Unable to copy link");
   };
 
   return (
@@ -33,6 +63,47 @@ function ReadyMessages() {
           </h1>
           <p className="mt-1 text-sm text-stone-500">Copy and paste into WhatsApp.</p>
         </div>
+
+        <section
+          aria-labelledby="menu-pdf-title"
+          className="flex flex-col gap-3 rounded-2xl border border-amber-200 bg-amber-50/60 p-4 sm:flex-row sm:items-center"
+        >
+          <a
+            href={MENU_PDF_PATH}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex min-w-0 flex-1 items-center gap-3"
+          >
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-amber-700">
+              <FileText className="h-5 w-5" />
+            </span>
+            <span className="min-w-0">
+              <span id="menu-pdf-title" className="block font-semibold text-amber-800">
+                Menu PDF
+              </span>
+              <span className="block text-sm text-stone-500">Tap to view · 2 pages</span>
+            </span>
+          </a>
+          <div className="flex gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              className="h-11 flex-1 rounded-full border-amber-200 px-4 sm:flex-none"
+              onClick={() => void copyMenuLink()}
+            >
+              <Link2 className="h-4 w-4" />
+              Copy link
+            </Button>
+            <Button
+              type="button"
+              className="h-11 flex-1 rounded-full bg-amber-400 px-4 font-semibold text-stone-900 hover:bg-amber-500 sm:flex-none"
+              onClick={() => void shareMenuPdf()}
+            >
+              <FileText className="h-4 w-4" />
+              Send PDF
+            </Button>
+          </div>
+        </section>
 
         <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2">
           {READY_MESSAGES.map((message) => (

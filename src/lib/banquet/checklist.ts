@@ -1,3 +1,5 @@
+import { messageTranslator, type MsgLang } from "./i18n";
+
 /** A menu subcategory. Its items are listed directly under the category. */
 export type ChecklistItemGroup = {
   name: string;
@@ -136,9 +138,11 @@ function trimmed(value: string): string {
   return value.trim();
 }
 
-function labelled(label: string, value: string): string | undefined {
+type Tr = (text: string) => string;
+
+function labelled(label: string, value: string, tr: Tr): string | undefined {
   const text = trimmed(value);
-  return text ? `${label}: ${text}` : undefined;
+  return text ? `${tr(label)}: ${text}` : undefined;
 }
 
 function rupees(amount: string): string {
@@ -147,15 +151,15 @@ function rupees(amount: string): string {
   return text.startsWith("₹") ? text : `₹${text}`;
 }
 
-function menuLines(menu: readonly WhatsAppMenuLine[]): string[] {
+function menuLines(menu: readonly WhatsAppMenuLine[], tr: Tr): string[] {
   const order: string[] = [];
   const byCategory = new Map<string, string[]>();
 
   for (const row of menu) {
-    const item = trimmed(row.item);
+    const item = tr(trimmed(row.item));
     const requirement = trimmed(row.requirement);
     if (!item && !requirement) continue;
-    const category = trimmed(row.category) || "Menu";
+    const category = tr(trimmed(row.category) || "Menu");
     const detail = item && requirement ? `${item} — ${requirement}` : item || requirement;
     const current = byCategory.get(category);
     if (current) {
@@ -172,12 +176,12 @@ function menuLines(menu: readonly WhatsAppMenuLine[]): string[] {
   });
 }
 
-function paymentLines(payments: readonly WhatsAppPaymentLine[]): string[] {
+function paymentLines(payments: readonly WhatsAppPaymentLine[], tr: Tr): string[] {
   const lines: string[] = [];
   for (const row of payments) {
-    const particular = trimmed(row.particular) || "Payment";
+    const particular = tr(trimmed(row.particular) || "Payment");
     const amount = rupees(row.amount);
-    const mode = trimmed(row.mode);
+    const mode = tr(trimmed(row.mode));
     const remarks = trimmed(row.remarks);
     if (!amount && !mode && !remarks && !trimmed(row.particular)) continue;
     const bits = [amount, mode ? `(${mode})` : ""].filter(Boolean).join(" ");
@@ -187,26 +191,26 @@ function paymentLines(payments: readonly WhatsAppPaymentLine[]): string[] {
   return lines;
 }
 
-function staffLines(staff: readonly WhatsAppStaffLine[]): string[] {
+function staffLines(staff: readonly WhatsAppStaffLine[], tr: Tr): string[] {
   const lines: string[] = [];
   for (const row of staff) {
     const quantity = trimmed(row.quantity);
     const names = trimmed(row.names);
     if (!quantity && !names) continue;
     const assigned = names ? ` (${names})` : "";
-    lines.push(`• ${row.role}: ${quantity || "—"}${assigned}`);
+    lines.push(`• ${tr(row.role)}: ${quantity || "—"}${assigned}`);
   }
   return lines;
 }
 
-function orderLines(orders: readonly WhatsAppOrderLine[]): string[] {
+function orderLines(orders: readonly WhatsAppOrderLine[], tr: Tr): string[] {
   const lines: string[] = [];
   for (const row of orders) {
-    const item = trimmed(row.item);
+    const item = tr(trimmed(row.item));
     if (!item) continue;
     const quantity = trimmed(row.quantity);
     const amount = quantity
-      ? ` — ${quantity}${trimmed(row.unit) ? ` ${trimmed(row.unit)}` : ""}`
+      ? ` — ${quantity}${trimmed(row.unit) ? ` ${tr(trimmed(row.unit))}` : ""}`
       : "";
     const remarks = trimmed(row.remarks);
     const price =
@@ -216,33 +220,37 @@ function orderLines(orders: readonly WhatsAppOrderLine[]): string[] {
   return lines;
 }
 
-function section(title: string, body: string | readonly string[]): string | undefined {
+function section(title: string, body: string | readonly string[], tr: Tr): string | undefined {
   const lines = typeof body === "string" ? (trimmed(body) ? [trimmed(body)] : []) : [...body];
   if (lines.length === 0) return undefined;
-  return [`*${title}*`, ...lines].join("\n");
+  return [`*${tr(title)}*`, ...lines].join("\n");
 }
 
-/** Compact WhatsApp handover from the filled checklist. */
-export function buildWhatsAppHandoverMessage(draft: WhatsAppHandoverDraft): string {
+/** Compact WhatsApp handover from the filled checklist, in English, "English (हिंदी)" or Hindi. */
+export function buildWhatsAppHandoverMessage(
+  draft: WhatsAppHandoverDraft,
+  mode: MsgLang = "en",
+): string {
+  const tr = messageTranslator(mode);
   const header = [
-    labelled("Client", draft.clientName),
-    labelled("Mobile", draft.mobileNo),
-    labelled("Event", draft.eventType),
-    labelled("Date", draft.eventDate),
-    labelled("Time", draft.eventTime),
-    labelled("Guests", draft.guests),
-    labelled("Menu", draft.menuPackage),
+    labelled("Client", draft.clientName, tr),
+    labelled("Mobile", draft.mobileNo, tr),
+    labelled("Event", tr(draft.eventType), tr),
+    labelled("Date", draft.eventDate, tr),
+    labelled("Time", tr(draft.eventTime), tr),
+    labelled("Guests", draft.guests, tr),
+    labelled("Menu", tr(draft.menuPackage), tr),
   ].filter((line): line is string => Boolean(line));
 
   const blocks = [
-    ["*Event Details*", ...header].join("\n"),
-    section("Menu", menuLines(draft.menu)),
-    section("Decoration", draft.decoration),
-    section("Payment", paymentLines(draft.payments)),
-    section("Staff", staffLines(draft.staff)),
-    section("Order Products", orderLines(draft.orders)),
-    section("Instructions", draft.instruction),
-    section("Remarks", draft.remarks),
+    [`*${tr("Event Details")}*`, ...header].join("\n"),
+    section("Menu", menuLines(draft.menu, tr), tr),
+    section("Decoration", draft.decoration, tr),
+    section("Payment", paymentLines(draft.payments, tr), tr),
+    section("Staff", staffLines(draft.staff, tr), tr),
+    section("Order Products", orderLines(draft.orders, tr), tr),
+    section("Instructions", draft.instruction, tr),
+    section("Remarks", draft.remarks, tr),
   ].filter((block): block is string => Boolean(block));
 
   return blocks.join("\n\n");

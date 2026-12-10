@@ -20,11 +20,11 @@ export const CRM_ENQUIRY_SOURCES = [
 
 export const MOBILE_PATTERN = /^\+?[0-9]{7,15}$/;
 
-export function formatDate(value: string | null | undefined): string {
+export function formatDate(value: string | null | undefined, hindi = false): string {
   if (!value) return "—";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
-  return date.toLocaleDateString(undefined, { dateStyle: "medium" });
+  return date.toLocaleDateString(hindi ? "hi-IN" : undefined, { dateStyle: "medium" });
 }
 
 export function toLocalDateKey(date: Date): string {

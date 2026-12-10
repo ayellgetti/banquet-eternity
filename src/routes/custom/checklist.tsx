@@ -19,10 +19,9 @@ import { copyToClipboard } from "@/lib/banquet/clipboard";
 import { formatDate } from "@/lib/banquet/common";
 import { BANQUET_EVENT_TYPES } from "@/lib/banquet/enquiry";
 import {
-  PROCUREMENT_CATEGORIES,
   procurementDisplayName,
   procurementItemById,
-  procurementItemsByCategory,
+  procurementSearchGroups,
 } from "@/lib/banquet/procurement";
 import {
   BANQUET_CHECKLIST_CATEGORIES,
@@ -42,6 +41,8 @@ import {
   type ChecklistCategory,
   type WhatsAppHandoverDraft,
 } from "@/lib/banquet/checklist";
+import { MessageLangPicker } from "@/components/banquet/message-lang-picker";
+import { searchText, translate, useI18n, type MsgLang } from "@/lib/banquet/i18n";
 
 export const Route = createFileRoute("/custom/checklist")({
   head: () => ({
@@ -125,6 +126,26 @@ Example:
 • Guest of honour arrival
 • Any client-specific instruction`;
 
+const DECORATION_PLACEHOLDER_HI = `सजावट की ज़रूरतें लिखें...
+उदाहरण:
+• स्टेज बैकड्रॉप
+• वेलकम बोर्ड
+• फूलों की सजावट
+• टेबल सेंटरपीस
+• एंट्रेंस सजावट
+• बैलून सजावट
+• LED / नेम बोर्ड
+• लाइटिंग
+• फोटो बूथ
+• ग्राहक की कोई खास ज़रूरत`;
+
+const INSTRUCTION_PLACEHOLDER_HI = `निर्देश लिखें...
+उदाहरण:
+• जैन / खास भोजन
+• केक काटने का समय
+• मुख्य अतिथि के आने का समय
+• ग्राहक का कोई खास निर्देश`;
+
 const inputClass =
   "h-10 rounded-lg border-stone-200 bg-stone-50 px-3 py-1 text-sm text-stone-800 placeholder:text-stone-400 focus-visible:ring-amber-400 print:hidden";
 const rowInputClass =
@@ -173,17 +194,6 @@ function emptyOrderRow(): OrderRow {
   return { id: `order-${nextRowId}`, category: "", itemId: "", quantity: "", remarks: "" };
 }
 
-/** Products to search; all categories. The same product may be ordered many times. */
-function orderItemGroups(): SearchableGroup[] {
-  return PROCUREMENT_CATEGORIES.map((name) => ({
-    name,
-    options: procurementItemsByCategory(name).map((entry) => ({
-      value: entry.id,
-      label: `${procurementDisplayName(entry)} · ${entry.unit}`,
-    })),
-  }));
-}
-
 function rowHasContent(row: ItemRow): boolean {
   return Boolean(row.categorySlug || row.item || row.requirement);
 }
@@ -221,12 +231,14 @@ function rowsForPackage(packageSlug: string, existing: readonly ItemRow[]): Item
 function itemSearchGroups(
   category: ChecklistCategory,
   usedItems: ReadonlySet<string>,
+  lang: MsgLang,
 ): SearchableGroup[] {
   return checklistItemGroups(category).map((group) => ({
-    name: group.name,
+    name: translate(group.name, lang),
     options: group.items.map((item) => ({
       value: item,
-      label: item,
+      label: translate(item, lang),
+      search: searchText(item),
       disabled: usedItems.has(item),
     })),
   }));
@@ -304,6 +316,7 @@ function NotesSection({
 }
 
 function BanquetChecklist() {
+  const { t, lang, msgLang } = useI18n();
   const [eventInfo, setEventInfo] = useState<EventInfo>(EMPTY_EVENT);
   const [rows, setRows] = useState<ItemRow[]>(initialRows);
   const [staff, setStaff] = useState<Record<string, StaffRow>>(emptyStaff);
@@ -394,12 +407,12 @@ function BanquetChecklist() {
 
   const rowsInCategory = (slug: string) => rows.filter((row) => row.categorySlug === slug);
 
-  const handoverDraft = (): WhatsAppHandoverDraft => ({
+  const handoverDraft = (mode: MsgLang): WhatsAppHandoverDraft => ({
     clientName: eventInfo.clientName,
     mobileNo: eventInfo.mobileNo,
     eventType: eventInfo.eventType,
     menuPackage: menuPackageBySlug(eventInfo.menuPackage)?.name ?? "",
-    eventDate: eventInfo.eventDate ? formatDate(eventInfo.eventDate) : "",
+    eventDate: eventInfo.eventDate ? formatDate(eventInfo.eventDate, mode === "hi") : "",
     eventTime: eventTimeBySlug(eventInfo.eventTime)?.name ?? "",
     guests: eventInfo.guests,
     menu: rows.map((row) => ({
@@ -423,7 +436,7 @@ function BanquetChecklist() {
       const entry = procurementItemById(row.itemId);
       return {
         category: row.category,
-        item: entry ? procurementDisplayName(entry) : "",
+        item: entry ? procurementDisplayName(entry, mode) : "",
         quantity: row.quantity,
         unit: entry?.unit ?? "",
         remarks: row.remarks,
@@ -434,17 +447,17 @@ function BanquetChecklist() {
   });
 
   const openWhatsAppMessage = () => {
-    setWhatsAppDraft(buildWhatsAppHandoverMessage(handoverDraft()));
+    setWhatsAppDraft(buildWhatsAppHandoverMessage(handoverDraft(msgLang), msgLang));
     setWhatsAppOpen(true);
   };
 
   const copyWhatsAppMessage = async () => {
     const ok = await copyToClipboard(whatsAppDraft);
     if (!ok) {
-      toast.error("Unable to copy message");
+      toast.error(t("Unable to copy message"));
       return;
     }
-    toast.success("Message copied");
+    toast.success(t("Message copied"));
   };
 
   const sendWhatsAppMessage = () => {
@@ -456,15 +469,15 @@ function BanquetChecklist() {
   };
 
   const confirmReset = () => {
-    toast("Reset the complete checklist?", {
+    toast(t("Reset the complete checklist?"), {
       action: {
-        label: "Reset",
+        label: t("Reset"),
         onClick: () => {
           resetState();
-          toast.success("Checklist reset");
+          toast.success(t("Checklist reset"));
         },
       },
-      cancel: { label: "Cancel", onClick: () => undefined },
+      cancel: { label: t("Cancel"), onClick: () => undefined },
     });
   };
 
@@ -472,73 +485,73 @@ function BanquetChecklist() {
     <AppShell title="Event Checklist" className="banquet-checklist">
       <div className="mx-auto w-full max-w-5xl rounded-2xl border border-amber-100 bg-white p-4 shadow-[0_16px_48px_-24px_rgba(120,90,40,0.35)] sm:p-6 print:max-w-none print:rounded-none print:border-black print:p-0 print:shadow-none max-sm:rounded-none max-sm:border-0 max-sm:pb-0 max-sm:shadow-none">
         <h1 className="font-display text-xl font-semibold tracking-tight text-amber-700 sm:text-2xl">
-          Event Day Manager – Final Handover Checklist
+          {t("Event Day Manager – Final Handover Checklist")}
         </h1>
         <p className="mt-1 text-xs text-stone-500">
-          Final checklist to be handed over to the Event Day Manager
+          {t("Final checklist to be handed over to the Event Day Manager")}
         </p>
 
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 print:grid-cols-3">
-          <Field id="client-name" label="Client Name">
+          <Field id="client-name" label={t("Client Name")}>
             <Input
               id="client-name"
               value={eventInfo.clientName}
               onChange={(event) => setEvent("clientName", event.target.value)}
-              placeholder="Client name"
+              placeholder={t("Client name")}
               className={inputClass}
             />
             <PrintValue value={eventInfo.clientName} className={printFieldClass} />
           </Field>
-          <Field id="mobile-no" label="Mobile No.">
+          <Field id="mobile-no" label={t("Mobile No.")}>
             <Input
               id="mobile-no"
               type="tel"
               value={eventInfo.mobileNo}
               onChange={(event) => setEvent("mobileNo", event.target.value)}
-              placeholder="Mobile no."
+              placeholder={t("Mobile no.")}
               className={inputClass}
             />
             <PrintValue value={eventInfo.mobileNo} className={printFieldClass} />
           </Field>
-          <Field id="menu-package" label="Menu">
+          <Field id="menu-package" label={t("Menu")}>
             <NativeSelect
               id="menu-package"
               value={eventInfo.menuPackage}
               onChange={selectMenuPackage}
               className={inputClass}
             >
-              <option value="">Select menu...</option>
+              <option value="">{t("Select menu...")}</option>
               {BANQUET_MENU_PACKAGES.map((option) => (
                 <option key={option.slug} value={option.slug}>
-                  {option.name}
+                  {t(option.name)}
                 </option>
               ))}
             </NativeSelect>
             <PrintValue
-              value={menuPackageBySlug(eventInfo.menuPackage)?.name ?? ""}
+              value={t(menuPackageBySlug(eventInfo.menuPackage)?.name ?? "")}
               className={printFieldClass}
             />
           </Field>
         </div>
 
         <div className="mt-3 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-4 print:grid-cols-4">
-          <Field id="event-type" label="Event Type" className="min-w-0">
+          <Field id="event-type" label={t("Event Type")} className="min-w-0">
             <NativeSelect
               id="event-type"
               value={eventInfo.eventType}
               onChange={(value) => setEvent("eventType", value)}
               className={`${inputClass} min-w-0`}
             >
-              <option value="">Select event...</option>
+              <option value="">{t("Select event...")}</option>
               {BANQUET_EVENT_TYPES.map((type) => (
                 <option key={type} value={type}>
-                  {type}
+                  {t(type)}
                 </option>
               ))}
             </NativeSelect>
             <PrintValue value={eventInfo.eventType} className={printFieldClass} />
           </Field>
-          <Field id="event-date" label="Event Date" className="min-w-0">
+          <Field id="event-date" label={t("Event Date")} className="min-w-0">
             <Input
               id="event-date"
               type="date"
@@ -551,33 +564,33 @@ function BanquetChecklist() {
               className={printFieldClass}
             />
           </Field>
-          <Field id="event-time" label="Event Time" className="min-w-0">
+          <Field id="event-time" label={t("Event Time")} className="min-w-0">
             <NativeSelect
               id="event-time"
               value={eventInfo.eventTime}
               onChange={(value) => setEvent("eventTime", value)}
               className={`${inputClass} min-w-0`}
             >
-              <option value="">Select time...</option>
+              <option value="">{t("Select time...")}</option>
               {BANQUET_EVENT_TIMES.map((slot) => (
                 <option key={slot.slug} value={slot.slug}>
-                  {slot.name}
+                  {t(slot.name)}
                 </option>
               ))}
             </NativeSelect>
             <PrintValue
-              value={eventTimeBySlug(eventInfo.eventTime)?.name ?? ""}
+              value={t(eventTimeBySlug(eventInfo.eventTime)?.name ?? "")}
               className={printFieldClass}
             />
           </Field>
-          <Field id="expected-guests" label="No. of Guests" className="min-w-0">
+          <Field id="expected-guests" label={t("No. of Guests")} className="min-w-0">
             <Input
               id="expected-guests"
               type="number"
               min={1}
               value={eventInfo.guests}
               onChange={(event) => setEvent("guests", event.target.value)}
-              placeholder="Guests"
+              placeholder={t("Guests")}
               className={inputClass}
             />
             <PrintValue value={eventInfo.guests} className={printFieldClass} />
@@ -589,7 +602,7 @@ function BanquetChecklist() {
           className="mt-4 rounded-lg border border-amber-100 bg-stone-50/70 p-3 print:border-black print:bg-white print:shadow-none"
         >
           <h2 id="menu-heading" className="font-display text-sm font-semibold text-amber-800">
-            Menu Selection
+            {t("Menu Selection")}
           </h2>
           <div>
             <div className="mt-2 overflow-x-auto print:overflow-visible">
@@ -597,16 +610,16 @@ function BanquetChecklist() {
                 <thead>
                   <tr>
                     <th scope="col" className={headCellClass}>
-                      Category
+                      {t("Category")}
                     </th>
                     <th scope="col" className={headCellClass}>
-                      Item
+                      {t("Item")}
                     </th>
                     <th scope="col" className={headCellClass}>
-                      Things Required
+                      {t("Things Required")}
                     </th>
                     <th scope="col" className={`${headCellClass} w-12 print:hidden`}>
-                      <span className="sr-only">Actions</span>
+                      <span className="sr-only">{t("Actions")}</span>
                     </th>
                   </tr>
                 </thead>
@@ -622,7 +635,7 @@ function BanquetChecklist() {
                     );
                     return (
                       <tr key={row.id}>
-                        <td className={cellClass} data-label="Category">
+                        <td className={cellClass} data-label={t("Category")}>
                           <NativeSelect
                             id={`row-${index + 1}-category`}
                             value={row.categorySlug}
@@ -630,16 +643,16 @@ function BanquetChecklist() {
                             className={selectClass}
                             aria-label={`Row ${index + 1} category`}
                           >
-                            <option value="">Select category...</option>
+                            <option value="">{t("Select category...")}</option>
                             {BANQUET_CHECKLIST_CATEGORIES.map((option) => (
                               <option key={option.slug} value={option.slug}>
-                                {option.name}
+                                {t(option.name)}
                               </option>
                             ))}
                           </NativeSelect>
-                          <PrintValue value={category?.name ?? ""} />
+                          <PrintValue value={t(category?.name ?? "")} />
                         </td>
-                        <td className={cellClass} data-label="Item">
+                        <td className={cellClass} data-label={t("Item")}>
                           <SearchableSelect
                             id={`row-${index + 1}-item`}
                             value={row.item}
@@ -647,20 +660,22 @@ function BanquetChecklist() {
                             className={selectClass}
                             aria-label={`Row ${index + 1} item`}
                             disabled={!category}
-                            placeholder={category ? "Search item..." : "Select category first"}
-                            emptyLabel="No matching item"
-                            groups={category ? itemSearchGroups(category, usedItems) : []}
+                            placeholder={
+                              category ? t("Search item...") : t("Select category first")
+                            }
+                            emptyLabel={t("No matching item")}
+                            groups={category ? itemSearchGroups(category, usedItems, lang) : []}
                           />
                           <PrintValue value={row.item} />
                         </td>
-                        <td className={cellClass} data-label="Things Required">
+                        <td className={cellClass} data-label={t("Things Required")}>
                           <Input
                             id={`row-${index + 1}-req`}
                             value={row.requirement}
                             onChange={(event) =>
                               updateRow(row.id, { requirement: event.target.value })
                             }
-                            placeholder="Things required"
+                            placeholder={t("Things required")}
                             aria-label={`Row ${index + 1} things required`}
                             className={rowInputClass}
                           />
@@ -673,7 +688,7 @@ function BanquetChecklist() {
                               variant="ghost"
                               size="sm"
                               className="h-8 w-8 text-base text-red-700 hover:text-red-800 max-sm:h-10 max-sm:w-10 max-sm:text-xl"
-                              aria-label="Remove item"
+                              aria-label={t("Remove item")}
                               onClick={() => removeItem(row.id)}
                             >
                               ×
@@ -695,7 +710,7 @@ function BanquetChecklist() {
                 className="h-8 rounded-full border-stone-200 px-3 text-xs bg-white shadow-md max-sm:h-11 max-sm:w-full max-sm:text-sm"
                 onClick={addItem}
               >
-                + Add item
+                {t("+ Add item")}
               </Button>
             </div>
           </div>
@@ -704,19 +719,21 @@ function BanquetChecklist() {
         <div className="mt-3 grid items-stretch gap-3 md:grid-cols-2 print:grid-cols-2">
           <NotesSection
             id="decoration"
-            title="Decoration"
+            title={t("Decoration")}
             value={decoration}
             onChange={setDecoration}
-            placeholder={DECORATION_PLACEHOLDER}
-            hint="Enter all decoration requirements, materials, quantities and special instructions."
+            placeholder={lang === "hi" ? DECORATION_PLACEHOLDER_HI : DECORATION_PLACEHOLDER}
+            hint={t(
+              "Enter all decoration requirements, materials, quantities and special instructions.",
+            )}
           />
           <NotesSection
             id="instruction"
-            title="Instruction"
+            title={t("Instruction")}
             value={instruction}
             onChange={setInstruction}
-            placeholder={INSTRUCTION_PLACEHOLDER}
-            hint="Enter event-day instructions for the manager and kitchen."
+            placeholder={lang === "hi" ? INSTRUCTION_PLACEHOLDER_HI : INSTRUCTION_PLACEHOLDER}
+            hint={t("Enter event-day instructions for the manager and kitchen.")}
           />
         </div>
 
@@ -725,7 +742,7 @@ function BanquetChecklist() {
           className="mt-3 rounded-lg border border-amber-100 bg-stone-50/70 p-3 print:border-black print:bg-white print:shadow-none"
         >
           <h2 id="payment-heading" className="font-display text-sm font-semibold text-amber-800">
-            Payment
+            {t("Payment")}
           </h2>
           <div>
             <div className="mt-2 overflow-x-auto print:overflow-visible">
@@ -733,26 +750,26 @@ function BanquetChecklist() {
                 <thead>
                   <tr>
                     <th scope="col" className={headCellClass}>
-                      Particular
+                      {t("Particular")}
                     </th>
                     <th scope="col" className={`${headCellClass} w-28`}>
-                      Amount
+                      {t("Amount")}
                     </th>
                     <th scope="col" className={`${headCellClass} w-36`}>
-                      Mode
+                      {t("Mode")}
                     </th>
                     <th scope="col" className={headCellClass}>
-                      Remarks
+                      {t("Remarks")}
                     </th>
                     <th scope="col" className={`${headCellClass} w-12 print:hidden`}>
-                      <span className="sr-only">Actions</span>
+                      <span className="sr-only">{t("Actions")}</span>
                     </th>
                   </tr>
                 </thead>
                 <tbody>
                   {payments.map((row, index) => (
                     <tr key={row.id}>
-                      <td className={cellClass} data-label="Particular">
+                      <td className={cellClass} data-label={t("Particular")}>
                         <NativeSelect
                           id={`pay-${index + 1}-particular`}
                           value={row.particular}
@@ -760,10 +777,10 @@ function BanquetChecklist() {
                           className={selectClass}
                           aria-label={`Payment row ${index + 1} particular`}
                         >
-                          <option value="">Select particular...</option>
+                          <option value="">{t("Select particular...")}</option>
                           {BANQUET_PAYMENT_PARTICULARS.map((option) => (
                             <option key={option.slug} value={option.slug}>
-                              {option.name}
+                              {t(option.name)}
                             </option>
                           ))}
                         </NativeSelect>
@@ -771,7 +788,7 @@ function BanquetChecklist() {
                           value={paymentOptionName(BANQUET_PAYMENT_PARTICULARS, row.particular)}
                         />
                       </td>
-                      <td className={cellClass} data-label="Amount" data-half>
+                      <td className={cellClass} data-label={t("Amount")} data-half>
                         <Input
                           id={`pay-${index + 1}-amount`}
                           type="number"
@@ -780,13 +797,13 @@ function BanquetChecklist() {
                           onChange={(event) =>
                             updatePayment(row.id, { amount: event.target.value })
                           }
-                          placeholder="Amount"
+                          placeholder={t("Amount")}
                           aria-label={`Payment row ${index + 1} amount`}
                           className={`${rowInputClass} text-right`}
                         />
                         <PrintValue value={row.amount} className="text-right" />
                       </td>
-                      <td className={cellClass} data-label="Mode" data-half>
+                      <td className={cellClass} data-label={t("Mode")} data-half>
                         <NativeSelect
                           id={`pay-${index + 1}-mode`}
                           value={row.mode}
@@ -794,23 +811,23 @@ function BanquetChecklist() {
                           className={selectClass}
                           aria-label={`Payment row ${index + 1} mode`}
                         >
-                          <option value="">Select mode...</option>
+                          <option value="">{t("Select mode...")}</option>
                           {BANQUET_PAYMENT_MODES.map((option) => (
                             <option key={option.slug} value={option.slug}>
-                              {option.name}
+                              {t(option.name)}
                             </option>
                           ))}
                         </NativeSelect>
                         <PrintValue value={paymentOptionName(BANQUET_PAYMENT_MODES, row.mode)} />
                       </td>
-                      <td className={cellClass} data-label="Remarks">
+                      <td className={cellClass} data-label={t("Remarks")}>
                         <Input
                           id={`pay-${index + 1}-remarks`}
                           value={row.remarks}
                           onChange={(event) =>
                             updatePayment(row.id, { remarks: event.target.value })
                           }
-                          placeholder="Remarks"
+                          placeholder={t("Remarks")}
                           aria-label={`Payment row ${index + 1} remarks`}
                           className={rowInputClass}
                         />
@@ -823,7 +840,7 @@ function BanquetChecklist() {
                             variant="ghost"
                             size="sm"
                             className="h-8 w-8 text-base text-red-700 hover:text-red-800 max-sm:h-10 max-sm:w-10 max-sm:text-xl"
-                            aria-label="Remove payment"
+                            aria-label={t("Remove payment")}
                             onClick={() => removePayment(row.id)}
                           >
                             ×
@@ -843,7 +860,7 @@ function BanquetChecklist() {
                 className="h-8 rounded-full border-stone-200 px-3 text-xs bg-white shadow-md max-sm:h-11 max-sm:w-full max-sm:text-sm"
                 onClick={addPayment}
               >
-                + Add payment
+                {t("+ Add payment")}
               </Button>
             </div>
           </div>
@@ -854,20 +871,20 @@ function BanquetChecklist() {
           className="mt-3 rounded-lg border border-amber-100 bg-stone-50/70 p-3 print:border-black print:bg-white print:shadow-none"
         >
           <h2 id="staff-heading" className="font-display text-sm font-semibold text-amber-800">
-            Staff
+            {t("Staff")}
           </h2>
           <div className="mt-2 overflow-x-auto print:overflow-visible">
             <table className="w-full min-w-[40rem] m-cards border-collapse text-sm print:min-w-0">
               <thead>
                 <tr>
                   <th scope="col" className={headCellClass}>
-                    Role
+                    {t("Role")}
                   </th>
                   <th scope="col" className={`${headCellClass} w-20 text-center`}>
-                    Qty
+                    {t("Qty")}
                   </th>
                   <th scope="col" className={headCellClass}>
-                    Names
+                    {t("Names")}
                   </th>
                 </tr>
               </thead>
@@ -876,7 +893,7 @@ function BanquetChecklist() {
                   const row = staff[role.slug] ?? { quantity: "", names: "" };
                   return (
                     <tr key={role.slug}>
-                      <td className={cellClass} data-label="Role">
+                      <td className={cellClass} data-label={t("Role")}>
                         <NativeSelect
                           id={`staff-${index + 1}-role`}
                           value={role.slug}
@@ -887,13 +904,13 @@ function BanquetChecklist() {
                         >
                           {BANQUET_STAFF_ROLES.map((option) => (
                             <option key={option.slug} value={option.slug}>
-                              {option.name}
+                              {t(option.name)}
                             </option>
                           ))}
                         </NativeSelect>
-                        <PrintValue value={role.name} />
+                        <PrintValue value={t(role.name)} />
                       </td>
-                      <td className={cellClass} data-label="Qty" data-half>
+                      <td className={cellClass} data-label={t("Qty")} data-half>
                         <Input
                           id={`${role.slug}-quantity`}
                           type="number"
@@ -902,21 +919,21 @@ function BanquetChecklist() {
                           onChange={(event) =>
                             setStaffField(role.slug, { quantity: event.target.value })
                           }
-                          placeholder="Qty"
-                          aria-label={`${role.name} quantity`}
+                          placeholder={t("Qty")}
+                          aria-label={`${t(role.name)} ${t("Qty")}`}
                           className={`${rowInputClass} text-center`}
                         />
                         <PrintValue value={row.quantity} className="text-center" />
                       </td>
-                      <td className={cellClass} data-label="Names" data-half>
+                      <td className={cellClass} data-label={t("Names")} data-half>
                         <Input
                           id={`${role.slug}-names`}
                           value={row.names}
                           onChange={(event) =>
                             setStaffField(role.slug, { names: event.target.value })
                           }
-                          placeholder="Assigned names"
-                          aria-label={`${role.name} names`}
+                          placeholder={t("Assigned names")}
+                          aria-label={`${t(role.name)} ${t("Names")}`}
                           className={rowInputClass}
                         />
                         <PrintValue value={row.names} />
@@ -934,7 +951,7 @@ function BanquetChecklist() {
           className="mt-3 rounded-lg border border-amber-100 bg-stone-50/70 p-3 print:border-black print:bg-white print:shadow-none"
         >
           <h2 id="order-heading" className="font-display text-sm font-semibold text-amber-800">
-            Order Products
+            {t("Order Products")}
           </h2>
           <div>
             <div className="mt-2 overflow-x-auto print:overflow-visible">
@@ -942,22 +959,22 @@ function BanquetChecklist() {
                 <thead>
                   <tr>
                     <th scope="col" className={headCellClass}>
-                      Category
+                      {t("Category")}
                     </th>
                     <th scope="col" className={headCellClass}>
-                      Product
+                      {t("Product")}
                     </th>
                     <th scope="col" className={`${headCellClass} w-28`}>
-                      Qty
+                      {t("Qty")}
                     </th>
                     <th scope="col" className={`${headCellClass} w-16`}>
-                      Unit
+                      {t("Unit")}
                     </th>
                     <th scope="col" className={headCellClass}>
-                      Remarks
+                      {t("Remarks")}
                     </th>
                     <th scope="col" className={`${headCellClass} w-12 print:hidden`}>
-                      <span className="sr-only">Actions</span>
+                      <span className="sr-only">{t("Actions")}</span>
                     </th>
                   </tr>
                 </thead>
@@ -966,16 +983,16 @@ function BanquetChecklist() {
                     const entry = procurementItemById(row.itemId);
                     return (
                       <tr key={row.id}>
-                        <td className={cellClass} data-label="Category">
+                        <td className={cellClass} data-label={t("Category")}>
                           <span
                             id={`order-${index + 1}-category`}
                             aria-label={`Order row ${index + 1} category`}
                             className="block text-xs text-stone-600"
                           >
-                            {entry?.category ?? "Auto-filled"}
+                            {entry ? t(entry.category) : t("Auto-filled")}
                           </span>
                         </td>
-                        <td className={cellClass} data-label="Product">
+                        <td className={cellClass} data-label={t("Product")}>
                           <SearchableSelect
                             id={`order-${index + 1}-item`}
                             value={row.itemId}
@@ -987,13 +1004,13 @@ function BanquetChecklist() {
                             }
                             className={selectClass}
                             aria-label={`Order row ${index + 1} product`}
-                            placeholder="Search product..."
-                            emptyLabel="No matching product"
-                            groups={orderItemGroups()}
+                            placeholder={t("Search product...")}
+                            emptyLabel={t("No matching product")}
+                            groups={procurementSearchGroups(lang)}
                           />
-                          <PrintValue value={entry ? procurementDisplayName(entry) : ""} />
+                          <PrintValue value={entry ? procurementDisplayName(entry, lang) : ""} />
                         </td>
-                        <td className={cellClass} data-label="Qty" data-half>
+                        <td className={cellClass} data-label={t("Qty")} data-half>
                           <Input
                             id={`order-${index + 1}-quantity`}
                             type="number"
@@ -1002,7 +1019,7 @@ function BanquetChecklist() {
                             onChange={(event) =>
                               updateOrder(row.id, { quantity: event.target.value })
                             }
-                            placeholder="Qty"
+                            placeholder={t("Qty")}
                             aria-label={`Order row ${index + 1} quantity`}
                             className={`${rowInputClass} text-right`}
                           />
@@ -1010,19 +1027,19 @@ function BanquetChecklist() {
                         </td>
                         <td
                           className={`${cellClass} text-xs text-stone-600`}
-                          data-label="Unit"
+                          data-label={t("Unit")}
                           data-half
                         >
                           {entry?.unit ?? ""}
                         </td>
-                        <td className={cellClass} data-label="Remarks">
+                        <td className={cellClass} data-label={t("Remarks")}>
                           <Input
                             id={`order-${index + 1}-remarks`}
                             value={row.remarks}
                             onChange={(event) =>
                               updateOrder(row.id, { remarks: event.target.value })
                             }
-                            placeholder="Brand, delivery time..."
+                            placeholder={t("Brand, delivery time...")}
                             aria-label={`Order row ${index + 1} remarks`}
                             className={rowInputClass}
                           />
@@ -1035,7 +1052,7 @@ function BanquetChecklist() {
                               variant="ghost"
                               size="sm"
                               className="h-8 w-8 text-base text-red-700 hover:text-red-800 max-sm:h-10 max-sm:w-10 max-sm:text-xl"
-                              aria-label="Remove order"
+                              aria-label={t("Remove order")}
                               onClick={() => removeOrder(row.id)}
                             >
                               ×
@@ -1056,19 +1073,19 @@ function BanquetChecklist() {
                 className="h-8 rounded-full border-stone-200 px-3 text-xs bg-white shadow-md max-sm:h-11 max-sm:w-full max-sm:text-sm"
                 onClick={addOrder}
               >
-                + Add product
+                {t("+ Add product")}
               </Button>
             </div>
           </div>
         </section>
 
         <div className="mt-3 grid gap-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-          <Field id="manager-remarks" label="Manager remarks">
+          <Field id="manager-remarks" label={t("Manager remarks")}>
             <Textarea
               id="manager-remarks"
               value={remarks}
               onChange={(event) => setRemarks(event.target.value)}
-              placeholder="Special instructions, pending items, client requirements..."
+              placeholder={t("Special instructions, pending items, client requirements...")}
               className="min-h-[72px] rounded-xl border-stone-200 bg-stone-50 px-3 py-2 text-sm text-stone-800 print:hidden"
             />
             <PrintValue
@@ -1076,12 +1093,12 @@ function BanquetChecklist() {
               className="min-h-[3rem] rounded border border-stone-400 px-2 py-1"
             />
           </Field>
-          <Field id="manager-signature" label="Manager signature">
+          <Field id="manager-signature" label={t("Manager signature")}>
             <Input
               id="manager-signature"
               value={signature}
               onChange={(event) => setSignature(event.target.value)}
-              placeholder="Signature"
+              placeholder={t("Signature")}
               className={inputClass}
             />
             <PrintValue value={signature} className="min-h-[2.5rem] border-b border-stone-400" />
@@ -1095,7 +1112,7 @@ function BanquetChecklist() {
             className="h-9 rounded-full border-stone-200 px-5 text-sm"
             onClick={confirmReset}
           >
-            Reset
+            {t("Reset")}
           </Button>
           <Button
             type="button"
@@ -1103,14 +1120,15 @@ function BanquetChecklist() {
             className="h-9 rounded-full border-stone-200 px-5 text-sm"
             onClick={openWhatsAppMessage}
           >
-            WhatsApp
+            {t("WhatsApp")}
           </Button>
           <Button
             type="button"
             className="h-9 rounded-full bg-amber-400 px-6 text-sm font-semibold text-stone-900 hover:bg-amber-500"
             onClick={() => window.print()}
           >
-            Print<span className="max-sm:hidden"> checklist</span>
+            {t("Print")}
+            <span className="max-sm:hidden">{t(" checklist")}</span>
           </Button>
         </ActionBar>
       </div>
@@ -1118,16 +1136,23 @@ function BanquetChecklist() {
       <Dialog open={whatsAppOpen} onOpenChange={setWhatsAppOpen}>
         <DialogContent className="p-4 sm:max-w-lg sm:p-6">
           <DialogHeader>
-            <DialogTitle>WhatsApp message</DialogTitle>
+            <DialogTitle>{t("WhatsApp message")}</DialogTitle>
             <DialogDescription>
-              Short handover text from this checklist. Edit if needed, then copy or open WhatsApp.
+              {t(
+                "Short handover text from this checklist. Edit if needed, then copy or open WhatsApp.",
+              )}
             </DialogDescription>
           </DialogHeader>
+          <MessageLangPicker
+            onChange={(mode) =>
+              setWhatsAppDraft(buildWhatsAppHandoverMessage(handoverDraft(mode), mode))
+            }
+          />
           <Textarea
             value={whatsAppDraft}
             onChange={(event) => setWhatsAppDraft(event.target.value)}
             rows={12}
-            aria-label="WhatsApp message"
+            aria-label={t("WhatsApp message")}
             className="min-h-[11rem] rounded-xl border-stone-200 font-mono text-sm sm:min-h-[16rem]"
           />
           <DialogFooter className="gap-2">
@@ -1137,7 +1162,7 @@ function BanquetChecklist() {
               className="h-9 w-full rounded-full sm:w-auto"
               onClick={() => void copyWhatsAppMessage()}
             >
-              Copy
+              {t("Copy")}
             </Button>
             <Button
               type="button"
@@ -1147,14 +1172,14 @@ function BanquetChecklist() {
                 window.open(whatsAppHandoverUrl("", whatsAppDraft), "_blank", "noopener,noreferrer")
               }
             >
-              Forward to anyone
+              {t("Forward to anyone")}
             </Button>
             <Button
               type="button"
               className="h-9 w-full rounded-full bg-amber-400 font-semibold text-stone-900 hover:bg-amber-500 sm:w-auto"
               onClick={sendWhatsAppMessage}
             >
-              Open WhatsApp
+              {t("Open WhatsApp")}
             </Button>
           </DialogFooter>
         </DialogContent>

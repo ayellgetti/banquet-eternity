@@ -39,6 +39,8 @@ import {
 } from "@/lib/banquet/common";
 import { submitPublicEnquiry } from "@/lib/banquet/api";
 import type { CrmEventSlot } from "@/lib/banquet/common";
+import { MessageLangPicker } from "@/components/banquet/message-lang-picker";
+import { useI18n, type MsgLang } from "@/lib/banquet/i18n";
 
 export const Route = createFileRoute("/custom/enquiry")({
   head: () => ({
@@ -193,6 +195,7 @@ const inputClass =
 const selectClass = "h-11 rounded-full border-stone-200 bg-stone-50 px-4 text-stone-800";
 
 function BanquetEnquiry() {
+  const { t, lang, msgLang } = useI18n();
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [busy, setBusy] = useState(false);
@@ -202,40 +205,42 @@ function BanquetEnquiry() {
   const guests = Number(form.guestCount);
   const lowGuests = form.guestCount !== "" && guests > 0 && guests < MENU_MIN_GUESTS;
 
-  const readable = {
-    eventDate: form.eventDate ? formatDate(form.eventDate) : "",
-    timeSlot: form.timeSlot ? (EVENT_SLOT_LABELS[form.timeSlot as CrmEventSlot] ?? "") : "",
+  const buildMessage = (mode: MsgLang) => {
+    const readable = {
+      eventDate: form.eventDate ? formatDate(form.eventDate, mode === "hi") : "",
+      timeSlot: form.timeSlot ? (EVENT_SLOT_LABELS[form.timeSlot as CrmEventSlot] ?? "") : "",
+    };
+    return buildWhatsAppEnquiryMessage(
+      [
+        ["Name", form.name],
+        ["Mobile", form.mobile],
+        ["Event", form.eventType],
+        ["Date", readable.eventDate],
+        ["Time", readable.timeSlot],
+        ["Guests", form.guestCount],
+        ["Venue", form.venue],
+        ["Source", form.source],
+        ["Budget", form.budget],
+        ["Menu", form.menu],
+        ["Decoration", form.decoration],
+        ["Notes", form.notes],
+      ],
+      form.venue,
+      mode,
+    );
   };
 
   const openWhatsApp = () => {
-    setWhatsAppDraft(
-      buildWhatsAppEnquiryMessage(
-        [
-          ["Name", form.name],
-          ["Mobile", form.mobile],
-          ["Event", form.eventType],
-          ["Date", readable.eventDate],
-          ["Time", readable.timeSlot],
-          ["Guests", form.guestCount],
-          ["Venue", form.venue],
-          ["Source", form.source],
-          ["Budget", form.budget],
-          ["Menu", form.menu],
-          ["Decoration", form.decoration],
-          ["Notes", form.notes],
-        ],
-        form.venue,
-      ),
-    );
+    setWhatsAppDraft(buildMessage(msgLang));
     setWhatsAppOpen(true);
   };
 
   const copyWhatsApp = async () => {
     if (!(await copyToClipboard(whatsAppDraft))) {
-      toast.error("Unable to copy message");
+      toast.error(t("Unable to copy message"));
       return;
     }
-    toast.success("Message copied");
+    toast.success(t("Message copied"));
   };
 
   const set = (key: keyof FormState, value: string) => {
@@ -245,17 +250,17 @@ function BanquetEnquiry() {
 
   const validate = (): boolean => {
     const next: Partial<Record<keyof FormState, string>> = {};
-    if (!form.name.trim()) next.name = "Customer name is required";
-    if (!MOBILE_PATTERN.test(form.mobile.trim())) next.mobile = "Enter a valid phone number";
-    if (!form.eventType) next.eventType = "Select an event type";
-    if (!form.eventDate) next.eventDate = "Event date is required";
+    if (!form.name.trim()) next.name = t("Customer name is required");
+    if (!MOBILE_PATTERN.test(form.mobile.trim())) next.mobile = t("Enter a valid phone number");
+    if (!form.eventType) next.eventType = t("Select an event type");
+    if (!form.eventDate) next.eventDate = t("Event date is required");
     else if (form.eventDate < toLocalDateKey(new Date())) {
-      next.eventDate = "Event date must be today or in the future";
+      next.eventDate = t("Event date must be today or in the future");
     }
-    if (!form.timeSlot) next.timeSlot = "Select a time slot";
+    if (!form.timeSlot) next.timeSlot = t("Select a time slot");
     const guests = Number(form.guestCount);
-    if (!Number.isInteger(guests) || guests < 1) next.guestCount = "Enter the number of guests";
-    if (!form.source) next.source = "Tell us how you found us";
+    if (!Number.isInteger(guests) || guests < 1) next.guestCount = t("Enter the number of guests");
+    if (!form.source) next.source = t("Tell us how you found us");
     setErrors(next);
     return Object.keys(next).length === 0;
   };
@@ -280,7 +285,7 @@ function BanquetEnquiry() {
         decoration: form.decoration || undefined,
         notes: form.notes.trim() || undefined,
       });
-      toast.success("Enquiry submitted. Our team will contact you shortly.");
+      toast.success(t("Enquiry submitted. Our team will contact you shortly."));
       setForm(EMPTY_FORM);
     } catch (error) {
       const message = error instanceof ApiError ? error.message : "Could not submit the enquiry";
@@ -294,25 +299,26 @@ function BanquetEnquiry() {
     <AppShell title="Enquiry">
       <div className="mx-auto w-full max-w-5xl rounded-[2rem] border border-amber-100 bg-white p-4 shadow-[0_16px_48px_-24px_rgba(120,90,40,0.35)] sm:p-6 md:p-10 max-sm:rounded-none max-sm:border-0 max-sm:pb-0 max-sm:shadow-none">
         <h1 className="font-display text-2xl font-semibold tracking-tight text-amber-700 sm:text-3xl">
-          Quick Event Enquiry<span className="text-amber-600">*</span>
+          {t("Quick Event Enquiry")}
+          <span className="text-amber-600">*</span>
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-stone-500">
-          Fill in customer and event details, then choose a menu package and time slot.
+          {t("Fill in customer and event details, then choose a menu package and time slot.")}
         </p>
 
         <form onSubmit={onSubmit} className="mt-8 space-y-6" noValidate>
           <div className="grid gap-5 sm:grid-cols-2">
-            <Field id="customer-name" label="Customer name" required error={errors.name}>
+            <Field id="customer-name" label={t("Customer name")} required error={errors.name}>
               <Input
                 id="customer-name"
                 value={form.name}
                 onChange={(e) => set("name", e.target.value)}
-                placeholder="Full name"
+                placeholder={t("Full name")}
                 className={inputClass}
                 autoComplete="name"
               />
             </Field>
-            <Field id="phone-number" label="Phone number" required error={errors.mobile}>
+            <Field id="phone-number" label={t("Phone number")} required error={errors.mobile}>
               <Input
                 id="phone-number"
                 value={form.mobile}
@@ -325,42 +331,42 @@ function BanquetEnquiry() {
             </Field>
           </div>
 
-          <Field id="venue" label="Venue">
+          <Field id="venue" label={t("Venue")}>
             <OptionCards
               id="venue"
-              label="Venue"
+              label={t("Venue")}
               value={form.venue}
               onChange={(value) => set("venue", value)}
               options={BANQUET_VENUES.map((venue) => ({
                 value: venue.value,
                 badge: "📍",
-                title: venue.name,
+                title: t(venue.name),
                 items: [
-                  venue.airConditioned ? "❄️ AC hall" : "🌳 Non-AC (open lawn)",
-                  `🪑 ${venue.seated} seated`,
-                  `👥 Up to ${venue.maxGuests} guests`,
+                  venue.airConditioned ? t("❄️ AC hall") : t("🌳 Non-AC (open lawn)"),
+                  `🪑 ${venue.seated} ${t("seated")}`,
+                  `👥 ${t("Up to")} ${venue.maxGuests} ${t("guests")}`,
                 ],
               }))}
             />
           </Field>
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            <Field id="event-type" label="Event type" required error={errors.eventType}>
+            <Field id="event-type" label={t("Event type")} required error={errors.eventType}>
               <NativeSelect
                 id="event-type"
                 value={form.eventType}
                 onChange={(value) => set("eventType", value)}
                 className={selectClass}
               >
-                <option value="">Select event</option>
+                <option value="">{t("Select event")}</option>
                 {BANQUET_EVENT_TYPES.map((type) => (
                   <option key={type} value={type}>
-                    {type}
+                    {t(type)}
                   </option>
                 ))}
               </NativeSelect>
             </Field>
-            <Field id="event-date" label="Event date" required error={errors.eventDate}>
+            <Field id="event-date" label={t("Event date")} required error={errors.eventDate}>
               <Input
                 id="event-date"
                 type="date"
@@ -370,22 +376,27 @@ function BanquetEnquiry() {
                 className={inputClass}
               />
             </Field>
-            <Field id="time-slot" label="Time slot" required error={errors.timeSlot}>
+            <Field id="time-slot" label={t("Time slot")} required error={errors.timeSlot}>
               <NativeSelect
                 id="time-slot"
                 value={form.timeSlot}
                 onChange={(value) => set("timeSlot", value)}
                 className={selectClass}
               >
-                <option value="">Select time slot</option>
+                <option value="">{t("Select time slot")}</option>
                 {BANQUET_TIME_SLOTS.map((slot) => (
                   <option key={slot} value={slot}>
-                    {EVENT_SLOT_LABELS[slot]}
+                    {t(EVENT_SLOT_LABELS[slot])}
                   </option>
                 ))}
               </NativeSelect>
             </Field>
-            <Field id="guest-count" label="Number of guests" required error={errors.guestCount}>
+            <Field
+              id="guest-count"
+              label={t("Number of guests")}
+              required
+              error={errors.guestCount}
+            >
               <Input
                 id="guest-count"
                 type="number"
@@ -398,18 +409,18 @@ function BanquetEnquiry() {
             </Field>
           </div>
 
-          <Field id="menu" label="Menu">
+          <Field id="menu" label={t("Menu")}>
             <OptionCards
               id="menu"
-              label="Menu package"
+              label={t("Menu package")}
               value={form.menu}
               onChange={(value) => set("menu", value)}
               options={BANQUET_MENUS.map((menu) => ({
                 value: menu.value,
                 badge: menu.badge,
-                title: menu.name,
-                aside: `${menu.price}/plate`,
-                items: menu.items,
+                title: t(menu.name),
+                aside: `${menu.price}${t("/plate")}`,
+                items: menu.items.map((item) => t(item)),
               }))}
             />
             <p
@@ -418,64 +429,66 @@ function BanquetEnquiry() {
                 lowGuests ? "font-medium text-amber-700" : "text-stone-500",
               )}
             >
-              Minimum {MENU_MIN_GUESTS} pax required. For fewer guests, the price may vary.
+              {lang === "hi"
+                ? `कम से कम ${MENU_MIN_GUESTS} मेहमान ज़रूरी हैं। कम मेहमानों के लिए कीमत अलग हो सकती है।`
+                : `Minimum ${MENU_MIN_GUESTS} pax required. For fewer guests, the price may vary.`}
             </p>
           </Field>
 
           <div className="grid gap-5 sm:grid-cols-3">
-            <Field id="source" label="How did they find us?" required error={errors.source}>
+            <Field id="source" label={t("How did they find us?")} required error={errors.source}>
               <NativeSelect
                 id="source"
                 value={form.source}
                 onChange={(value) => set("source", value)}
                 className={selectClass}
               >
-                <option value="">Select source</option>
+                <option value="">{t("Select source")}</option>
                 {BANQUET_SOURCES.map((source) => (
                   <option key={source} value={source}>
-                    {source}
+                    {t(source)}
                   </option>
                 ))}
               </NativeSelect>
             </Field>
-            <Field id="decoration" label="Decoration">
+            <Field id="decoration" label={t("Decoration")}>
               <NativeSelect
                 id="decoration"
                 value={form.decoration}
                 onChange={(value) => set("decoration", value)}
                 className={selectClass}
               >
-                <option value="">Select decoration option</option>
+                <option value="">{t("Select decoration option")}</option>
                 {BANQUET_DECORATIONS.map((decoration) => (
                   <option key={decoration} value={decoration}>
-                    {decoration}
+                    {t(decoration)}
                   </option>
                 ))}
               </NativeSelect>
             </Field>
-            <Field id="budget" label="Approximate budget">
+            <Field id="budget" label={t("Approximate budget")}>
               <NativeSelect
                 id="budget"
                 value={form.budget}
                 onChange={(value) => set("budget", value)}
                 className={selectClass}
               >
-                <option value="">Select budget range</option>
+                <option value="">{t("Select budget range")}</option>
                 {BANQUET_BUDGETS.map((budget) => (
                   <option key={budget} value={budget}>
-                    {budget}
+                    {t(budget)}
                   </option>
                 ))}
               </NativeSelect>
             </Field>
           </div>
 
-          <Field id="notes" label="Notes">
+          <Field id="notes" label={t("Notes")}>
             <Textarea
               id="notes"
               value={form.notes}
               onChange={(e) => set("notes", e.target.value)}
-              placeholder="Any extra details for the banquet team"
+              placeholder={t("Any extra details for the banquet team")}
               className="min-h-[96px] rounded-2xl border-stone-200 bg-stone-50 px-4 text-stone-800"
             />
           </Field>
@@ -487,7 +500,7 @@ function BanquetEnquiry() {
               className="h-11 rounded-full border-stone-200 px-5"
               onClick={openWhatsApp}
             >
-              WhatsApp
+              {t("WhatsApp")}
             </Button>
             <Button
               type="submit"
@@ -495,7 +508,7 @@ function BanquetEnquiry() {
               className="h-11 rounded-full bg-amber-400 px-8 font-semibold text-stone-900 hover:bg-amber-500"
             >
               {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-              Submit enquiry
+              {t("Submit enquiry")}
             </Button>
           </ActionBar>
         </form>
@@ -503,14 +516,17 @@ function BanquetEnquiry() {
       <Dialog open={whatsAppOpen} onOpenChange={setWhatsAppOpen}>
         <DialogContent className="p-4 sm:max-w-lg sm:p-6">
           <DialogHeader>
-            <DialogTitle>WhatsApp message</DialogTitle>
-            <DialogDescription>Edit if needed, then copy or open WhatsApp.</DialogDescription>
+            <DialogTitle>{t("WhatsApp message")}</DialogTitle>
+            <DialogDescription>
+              {t("Edit if needed, then copy or open WhatsApp.")}
+            </DialogDescription>
           </DialogHeader>
+          <MessageLangPicker onChange={(mode) => setWhatsAppDraft(buildMessage(mode))} />
           <Textarea
             value={whatsAppDraft}
             onChange={(event) => setWhatsAppDraft(event.target.value)}
             rows={12}
-            aria-label="WhatsApp message"
+            aria-label={t("WhatsApp message")}
             className="min-h-[11rem] rounded-xl border-stone-200 font-mono text-sm sm:min-h-[16rem]"
           />
           <DialogFooter className="gap-2">
@@ -520,7 +536,7 @@ function BanquetEnquiry() {
               className="h-9 w-full rounded-full sm:w-auto"
               onClick={() => void copyWhatsApp()}
             >
-              Copy
+              {t("Copy")}
             </Button>
             <Button
               type="button"
@@ -530,7 +546,7 @@ function BanquetEnquiry() {
                 window.open(whatsAppHandoverUrl("", whatsAppDraft), "_blank", "noopener,noreferrer")
               }
             >
-              Forward to anyone
+              {t("Forward to anyone")}
             </Button>
             <Button
               type="button"
@@ -543,7 +559,7 @@ function BanquetEnquiry() {
                 )
               }
             >
-              Open WhatsApp
+              {t("Open WhatsApp")}
             </Button>
           </DialogFooter>
         </DialogContent>

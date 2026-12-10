@@ -10,6 +10,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { ChevronDown } from "lucide-react";
+import { useI18n } from "@/lib/banquet/i18n";
 import { cn } from "@/lib/utils";
 
 export function NativeSelect({
@@ -57,6 +58,8 @@ export function NativeSelect({
 export type SearchableOption = {
   value: string;
   label: string;
+  /** Extra text the filter also matches, e.g. the same name in the other language. */
+  search?: string;
   disabled?: boolean;
 };
 
@@ -73,7 +76,7 @@ export function SearchableSelect({
   onChange,
   groups,
   placeholder,
-  emptyLabel = "No matching items",
+  emptyLabel,
   className,
   "aria-label": ariaLabel,
   disabled,
@@ -88,6 +91,7 @@ export function SearchableSelect({
   "aria-label"?: string;
   disabled?: boolean;
 }) {
+  const { t } = useI18n();
   const fallbackId = useId();
   const listId = `${id ?? fallbackId}-listbox`;
   const [open, setOpen] = useState(false);
@@ -110,7 +114,8 @@ export function SearchableSelect({
     const rows: { group: string; option: SearchableOption }[] = [];
     for (const group of groups) {
       for (const option of group.options) {
-        if (needle && !option.label.toLowerCase().includes(needle)) continue;
+        if (needle && !`${option.label} ${option.search ?? ""}`.toLowerCase().includes(needle))
+          continue;
         rows.push({ group: group.name, option });
       }
     }
@@ -243,7 +248,7 @@ export function SearchableSelect({
       {value && !disabled ? (
         <button
           type="button"
-          aria-label={ariaLabel ? `Clear ${ariaLabel}` : "Clear selection"}
+          aria-label={ariaLabel ? `${t("Clear")} ${ariaLabel}` : t("Clear selection")}
           onClick={() => {
             onChange("");
             closeList();
@@ -275,7 +280,7 @@ export function SearchableSelect({
             >
               {matches.length === 0 ? (
                 <li role="presentation" className="px-3 py-2 text-muted-foreground">
-                  {emptyLabel}
+                  {emptyLabel ?? t("No matching items")}
                 </li>
               ) : (
                 matches.map((match, index) => {

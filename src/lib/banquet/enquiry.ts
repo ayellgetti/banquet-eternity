@@ -1,3 +1,4 @@
+import { messageTranslator, type MsgLang } from "./i18n";
 import { CRM_ENQUIRY_SOURCES, CRM_EVENT_SLOTS, type CrmEventSlot } from "./common";
 
 export const BANQUET_EVENT_TYPES = [
@@ -160,27 +161,37 @@ export type PublicEnquiryInput = PublicBanquetEnquiryInput;
 export function buildWhatsAppEnquiryMessage(
   fields: readonly (readonly [string, string])[],
   venue: string,
+  mode: MsgLang = "en",
 ): string {
+  const tr = messageTranslator(mode);
   const lines = fields
     .filter(([, value]) => value.trim())
-    .map(([label, value]) => `${label}: ${value.trim()}`);
-  return ["*Event Enquiry — Eternity Banquet*", lines.join("\n"), enquiryPackageIncludes(venue)]
+    .map(([label, value]) => `${tr(label)}: ${tr(value.trim())}`);
+  return [
+    `*${tr("Event Enquiry — Eternity Banquet")}*`,
+    lines.join("\n"),
+    enquiryPackageIncludes(venue, mode),
+  ]
     .filter(Boolean)
     .join("\n\n");
 }
 
 /** Package inclusions, shared by the enquiry WhatsApp message and Ready Messages; the open lawn is not air-conditioned. */
-export function enquiryPackageIncludes(venue: string): string {
+export function enquiryPackageIncludes(venue: string, mode: MsgLang = "en"): string {
+  const tr = messageTranslator(mode);
   const lawn = BANQUET_VENUES.find((option) => option.value === venue)?.airConditioned === false;
-  return `━━━━━━━━━━━━━━
-🎁 Package Includes
-━━━━━━━━━━━━━━
-${lawn ? "✅ Lawn (Rent & Electricity Included)" : "✅ AC Banquet Hall (Hall Rent & Electricity Included)"}
-✅ Basic Stage Decoration, Lighting & Premium Sofa
-✅ NO Mic, NO Music & Sound System
-✅ Seating Arrangement
-✅ 2 Changing Rooms
-✅ 2 Complimentary Parking Spaces
-✅ Dedicated Elevator Access
-✅ Separate Dining Hall (100 Guests Capacity)`;
+  const heading = `━━━━━━━━━━━━━━\n🎁 ${tr("Package Includes")}\n━━━━━━━━━━━━━━`;
+  const included = [
+    lawn
+      ? "Lawn (Rent & Electricity Included)"
+      : "AC Banquet Hall (Hall Rent & Electricity Included)",
+    "Basic Stage Decoration, Lighting & Premium Sofa",
+    "NO Mic, NO Music & Sound System",
+    "Seating Arrangement",
+    "2 Changing Rooms",
+    "2 Complimentary Parking Spaces",
+    "Dedicated Elevator Access",
+    "Separate Dining Hall (100 Guests Capacity)",
+  ];
+  return [heading, ...included.map((line) => `✅ ${tr(line)}`)].join("\n");
 }

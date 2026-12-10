@@ -1,3 +1,4 @@
+import { searchText, splitBilingual, translate, type MsgLang } from "./i18n";
 import { PROCUREMENT_DISPLAY_NAMES } from "./procurement-names";
 
 export type ProcurementItem = {
@@ -9,8 +10,6 @@ export type ProcurementItem = {
 
 export const PROCUREMENT_CATEGORIES = [
   "Dairy Products",
-  "Vegetables",
-  "Fruits",
   "Grains & Cereals",
   "Pulses & Legumes",
   "Masala & Seasonings",
@@ -25,10 +24,24 @@ export const PROCUREMENT_CATEGORIES = [
   "Gas & Fuel",
   "Beverages",
   "Event Consumables",
+  "Vegetables",
+  "Fruits",
 ] as const;
 
 /** Food ingredients (the "raw material" categories); the rest are supplies and equipment. */
-export const RAW_MATERIAL_CATEGORIES: readonly string[] = PROCUREMENT_CATEGORIES.slice(0, 9);
+export const RAW_MATERIAL_CATEGORIES: readonly string[] = PROCUREMENT_CATEGORIES.filter(
+  (name) =>
+    ![
+      "Cooking Utensils",
+      "Serving Materials",
+      "Packaging Materials",
+      "Cleaning & Hygiene",
+      "Waste Management",
+      "Gas & Fuel",
+      "Beverages",
+      "Event Consumables",
+    ].includes(name),
+);
 
 type Row = readonly [name: string, unit: string];
 
@@ -378,6 +391,24 @@ export const procurementItemsByCategory = (name: string): ProcurementItem[] =>
 export const procurementItemById = (id: string): ProcurementItem | undefined =>
   PROCUREMENT_ITEMS.find((entry) => entry.id === id);
 
-/** English / Hinglish (हिंदी) label; falls back to the plain name. */
-export const procurementDisplayName = (entry: ProcurementItem): string =>
-  PROCUREMENT_DISPLAY_NAMES[entry.name] ?? entry.name;
+/**
+ * Product name in the wanted language. "both" keeps the stored English / Hinglish (हिंदी) text;
+ * "en" is the plain name; "hi" is the Devanagari part.
+ */
+export const procurementDisplayName = (entry: ProcurementItem, mode: MsgLang = "both"): string => {
+  const display = PROCUREMENT_DISPLAY_NAMES[entry.name] ?? entry.name;
+  if (mode === "both") return display;
+  if (mode === "en") return entry.name;
+  return splitBilingual(display)?.hi ?? entry.name;
+};
+
+/** Every category with its products as search options; the filter matches English and Hindi. */
+export const procurementSearchGroups = (mode: MsgLang) =>
+  PROCUREMENT_CATEGORIES.map((name) => ({
+    name: translate(name, mode),
+    options: procurementItemsByCategory(name).map((entry) => ({
+      value: entry.id,
+      label: `${procurementDisplayName(entry, mode)} · ${translate(entry.unit, mode)}`,
+      search: searchText(procurementDisplayName(entry)),
+    })),
+  }));

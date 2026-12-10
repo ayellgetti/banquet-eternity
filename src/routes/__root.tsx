@@ -17,6 +17,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Toaster } from "@/components/ui/sonner";
+import { I18nProvider } from "@/lib/banquet/i18n";
 
 function NotFoundComponent() {
   return (
@@ -132,8 +133,10 @@ function RootComponent() {
   if (STANDALONE_PATH.test(pathname)) {
     return (
       <QueryClientProvider client={queryClient}>
-        <Outlet />
-        <Toaster />
+        <I18nProvider>
+          <Outlet />
+          <Toaster />
+        </I18nProvider>
       </QueryClientProvider>
     );
   }

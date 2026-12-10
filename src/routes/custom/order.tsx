@@ -14,17 +14,18 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { SearchableSelect, type SearchableGroup } from "@/components/banquet/selects";
+import { SearchableSelect } from "@/components/banquet/selects";
 import { copyToClipboard } from "@/lib/banquet/clipboard";
 import { formatDate } from "@/lib/banquet/common";
+import { MessageLangPicker } from "@/components/banquet/message-lang-picker";
 import { buildWhatsAppOrderMessage } from "@/lib/banquet/order";
 import { whatsAppHandoverUrl } from "@/lib/banquet/checklist";
 import {
-  PROCUREMENT_CATEGORIES,
   procurementDisplayName,
   procurementItemById,
-  procurementItemsByCategory,
+  procurementSearchGroups,
 } from "@/lib/banquet/procurement";
+import { useI18n, type MsgLang } from "@/lib/banquet/i18n";
 
 export const Route = createFileRoute("/custom/order")({
   head: () => ({
@@ -59,17 +60,6 @@ function emptyRow(): OrderRow {
   };
 }
 
-/** Search across all categories; a product can be added any number of times. */
-function productGroups(): SearchableGroup[] {
-  return PROCUREMENT_CATEGORIES.map((name) => ({
-    name,
-    options: procurementItemsByCategory(name).map((entry) => ({
-      value: entry.id,
-      label: `${procurementDisplayName(entry)} · ${entry.unit}`,
-    })),
-  }));
-}
-
 /** Quantity x price per unit, rounded to paise; 0 when either is missing. */
 function rowTotal(row: Pick<OrderRow, "quantity" | "price">): number {
   const qty = Number(row.quantity);
@@ -95,6 +85,7 @@ function PrintValue({ value, className = "" }: { value: string; className?: stri
 }
 
 function BanquetOrder() {
+  const { t, lang, msgLang } = useI18n();
   const [title, setTitle] = useState("");
   const [mobileNo, setMobileNo] = useState("");
   const [eventDate, setEventDate] = useState("");
@@ -112,36 +103,39 @@ function BanquetOrder() {
   const removeRow = (id: string) =>
     setRows((current) => (current.length <= 1 ? current : current.filter((row) => row.id !== id)));
 
-  const buildMessage = () =>
-    buildWhatsAppOrderMessage({
-      title,
-      mobileNo,
-      eventDate: eventDate ? formatDate(eventDate) : "",
-      deliverTo,
-      notes,
-      lines: rows.map((row) => {
-        const entry = procurementItemById(row.itemId);
-        return {
-          item: entry ? procurementDisplayName(entry) : "",
-          quantity: row.quantity,
-          unit: entry?.unit ?? "",
-          remarks: row.remarks,
-        };
-      }),
-    });
+  const buildMessage = (mode: MsgLang) =>
+    buildWhatsAppOrderMessage(
+      {
+        title,
+        mobileNo,
+        eventDate: eventDate ? formatDate(eventDate, mode === "hi") : "",
+        deliverTo,
+        notes,
+        lines: rows.map((row) => {
+          const entry = procurementItemById(row.itemId);
+          return {
+            item: entry ? procurementDisplayName(entry, mode) : "",
+            quantity: row.quantity,
+            unit: entry?.unit ?? "",
+            remarks: row.remarks,
+          };
+        }),
+      },
+      mode,
+    );
 
   const copyMessage = async () => {
     if (!(await copyToClipboard(whatsAppDraft))) {
-      toast.error("Unable to copy message");
+      toast.error(t("Unable to copy message"));
       return;
     }
-    toast.success("Message copied");
+    toast.success(t("Message copied"));
   };
 
   const confirmReset = () => {
-    toast("Reset the order?", {
+    toast(t("Reset the order?"), {
       action: {
-        label: "Reset",
+        label: t("Reset"),
         onClick: () => {
           setTitle("");
           setMobileNo("");
@@ -149,10 +143,10 @@ function BanquetOrder() {
           setDeliverTo("");
           setNotes("");
           setRows([emptyRow()]);
-          toast.success("Order reset");
+          toast.success(t("Order reset"));
         },
       },
-      cancel: { label: "Cancel", onClick: () => undefined },
+      cancel: { label: t("Cancel"), onClick: () => undefined },
     });
   };
 
@@ -160,29 +154,29 @@ function BanquetOrder() {
     <AppShell title="Product Order" className="banquet-checklist">
       <div className="mx-auto w-full max-w-4xl rounded-2xl border border-amber-100 bg-white p-4 shadow-[0_16px_48px_-24px_rgba(120,90,40,0.35)] sm:p-6 print:max-w-none print:rounded-none print:border-black print:p-0 print:shadow-none max-sm:rounded-none max-sm:border-0 max-sm:pb-0 max-sm:shadow-none">
         <h1 className="font-display text-xl font-semibold tracking-tight text-amber-700 sm:text-2xl">
-          Banquet Order
+          {t("Banquet Order")}
         </h1>
         <p className="mt-1 text-xs text-stone-500">
-          Products to order — print it or send on WhatsApp
+          {t("Products to order — print it or send on WhatsApp")}
         </p>
 
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 print:grid-cols-4">
           <div>
             <Label htmlFor="order-title" className="text-xs font-medium text-stone-700">
-              Order for
+              {t("Order for")}
             </Label>
             <Input
               id="order-title"
               value={title}
               onChange={(event) => setTitle(event.target.value)}
-              placeholder="Client / event"
+              placeholder={t("Client / event")}
               className={`mt-1.5 ${inputClass}`}
             />
             <PrintValue value={title} className="border-b border-stone-400 pb-0.5" />
           </div>
           <div>
             <Label htmlFor="order-mobile" className="text-xs font-medium text-stone-700">
-              Mobile No.
+              {t("Mobile No.")}
             </Label>
             <Input
               id="order-mobile"
@@ -191,14 +185,14 @@ function BanquetOrder() {
               autoComplete="tel"
               value={mobileNo}
               onChange={(event) => setMobileNo(event.target.value)}
-              placeholder="Mobile no."
+              placeholder={t("Mobile no.")}
               className={`mt-1.5 ${inputClass}`}
             />
             <PrintValue value={mobileNo} className="border-b border-stone-400 pb-0.5" />
           </div>
           <div>
             <Label htmlFor="order-date" className="text-xs font-medium text-stone-700">
-              Required on
+              {t("Required on")}
             </Label>
             <Input
               id="order-date"
@@ -214,13 +208,13 @@ function BanquetOrder() {
           </div>
           <div>
             <Label htmlFor="order-deliver" className="text-xs font-medium text-stone-700">
-              Deliver to
+              {t("Deliver to")}
             </Label>
             <Input
               id="order-deliver"
               value={deliverTo}
               onChange={(event) => setDeliverTo(event.target.value)}
-              placeholder="Venue / address"
+              placeholder={t("Venue / address")}
               className={`mt-1.5 ${inputClass}`}
             />
             <PrintValue value={deliverTo} className="border-b border-stone-400 pb-0.5" />
@@ -229,7 +223,7 @@ function BanquetOrder() {
 
         <section aria-labelledby="order-products-heading" className="mt-4">
           <h2 id="order-products-heading" className="sr-only">
-            Products
+            {t("Products")}
           </h2>
           <div>
             <div className="overflow-x-auto print:overflow-visible">
@@ -240,28 +234,28 @@ function BanquetOrder() {
                       #
                     </th>
                     <th scope="col" className={headCellClass}>
-                      Category
+                      {t("Category")}
                     </th>
                     <th scope="col" className={headCellClass}>
-                      Product
+                      {t("Product")}
                     </th>
                     <th scope="col" className={`${headCellClass} w-24`}>
-                      Qty
+                      {t("Qty")}
                     </th>
                     <th scope="col" className={`${headCellClass} w-16`}>
-                      Unit
+                      {t("Unit")}
                     </th>
                     <th scope="col" className={`${headCellClass} w-28 text-right`}>
-                      Price / unit (₹)
+                      {t("Price / unit (₹)")}
                     </th>
                     <th scope="col" className={`${headCellClass} w-24 text-right`}>
-                      Total (₹)
+                      {t("Total (₹)")}
                     </th>
                     <th scope="col" className={headCellClass}>
-                      Remarks
+                      {t("Remarks")}
                     </th>
                     <th scope="col" className={`${headCellClass} w-12 print:hidden`}>
-                      <span className="sr-only">Actions</span>
+                      <span className="sr-only">{t("Actions")}</span>
                     </th>
                   </tr>
                 </thead>
@@ -273,16 +267,16 @@ function BanquetOrder() {
                         <td className={`${cellClass} m-cards-hide text-xs text-stone-600`}>
                           {index + 1}
                         </td>
-                        <td className={cellClass} data-label="Category">
+                        <td className={cellClass} data-label={t("Category")}>
                           <span
                             id={`order-${index + 1}-category`}
                             aria-label={`Order row ${index + 1} category`}
                             className="block text-xs text-stone-600"
                           >
-                            {entry?.category ?? "Auto-filled"}
+                            {entry ? t(entry.category) : t("Auto-filled")}
                           </span>
                         </td>
-                        <td className={cellClass} data-label="Product">
+                        <td className={cellClass} data-label={t("Product")}>
                           <SearchableSelect
                             id={`order-${index + 1}-item`}
                             value={row.itemId}
@@ -294,13 +288,13 @@ function BanquetOrder() {
                             }
                             className={selectClass}
                             aria-label={`Order row ${index + 1} product`}
-                            placeholder="Search product..."
-                            emptyLabel="No matching product"
-                            groups={productGroups()}
+                            placeholder={t("Search product...")}
+                            emptyLabel={t("No matching product")}
+                            groups={procurementSearchGroups(lang)}
                           />
-                          <PrintValue value={entry ? procurementDisplayName(entry) : ""} />
+                          <PrintValue value={entry ? procurementDisplayName(entry, lang) : ""} />
                         </td>
-                        <td className={cellClass} data-label="Qty" data-half>
+                        <td className={cellClass} data-label={t("Qty")} data-half>
                           <Input
                             type="number"
                             min={0}
@@ -308,7 +302,7 @@ function BanquetOrder() {
                             onChange={(event) =>
                               updateRow(row.id, { quantity: event.target.value })
                             }
-                            placeholder="Qty"
+                            placeholder={t("Qty")}
                             aria-label={`Order row ${index + 1} quantity`}
                             className={`${rowInputClass} text-right`}
                           />
@@ -316,18 +310,18 @@ function BanquetOrder() {
                         </td>
                         <td
                           className={`${cellClass} text-xs text-stone-600`}
-                          data-label="Unit"
+                          data-label={t("Unit")}
                           data-half
                         >
-                          {entry?.unit ?? ""}
+                          {entry ? t(entry.unit) : ""}
                         </td>
-                        <td className={cellClass} data-label="Price / unit (₹)" data-half>
+                        <td className={cellClass} data-label={t("Price / unit (₹)")} data-half>
                           <Input
                             type="number"
                             min={0}
                             value={row.price}
                             onChange={(event) => updateRow(row.id, { price: event.target.value })}
-                            placeholder="Price"
+                            placeholder={t("Price")}
                             aria-label={`Order row ${index + 1} price per unit`}
                             className={`${rowInputClass} text-right`}
                           />
@@ -335,16 +329,16 @@ function BanquetOrder() {
                         </td>
                         <td
                           className={`${cellClass} text-right text-xs text-stone-800`}
-                          data-label="Total (₹)"
+                          data-label={t("Total (₹)")}
                           data-half
                         >
                           {rowTotal(row) || ""}
                         </td>
-                        <td className={cellClass} data-label="Remarks">
+                        <td className={cellClass} data-label={t("Remarks")}>
                           <Input
                             value={row.remarks}
                             onChange={(event) => updateRow(row.id, { remarks: event.target.value })}
-                            placeholder="Brand, delivery time..."
+                            placeholder={t("Brand, delivery time...")}
                             aria-label={`Order row ${index + 1} remarks`}
                             className={rowInputClass}
                           />
@@ -357,7 +351,7 @@ function BanquetOrder() {
                               variant="ghost"
                               size="sm"
                               className="h-8 w-8 text-base text-red-700 hover:text-red-800 max-sm:h-10 max-sm:w-10 max-sm:text-xl"
-                              aria-label="Remove order"
+                              aria-label={t("Remove order")}
                               onClick={() => removeRow(row.id)}
                             >
                               ×
@@ -372,7 +366,7 @@ function BanquetOrder() {
             </div>
             {grandTotal > 0 ? (
               <p className="mt-2 text-right text-sm font-semibold text-stone-800">
-                Total: ₹{Math.round(grandTotal * 100) / 100}
+                {t("Total")}: ₹{Math.round(grandTotal * 100) / 100}
               </p>
             ) : null}
             <div className={STICKY_ADD_CLASS}>
@@ -383,7 +377,7 @@ function BanquetOrder() {
                 className="h-8 rounded-full border-stone-200 px-3 text-xs bg-white shadow-md max-sm:h-11 max-sm:w-full max-sm:text-sm"
                 onClick={addRow}
               >
-                + Add product
+                {t("+ Add product")}
               </Button>
             </div>
           </div>
@@ -391,13 +385,13 @@ function BanquetOrder() {
 
         <div className="mt-3">
           <Label htmlFor="order-notes" className="text-xs font-medium text-stone-700">
-            Note
+            {t("Note")}
           </Label>
           <Textarea
             id="order-notes"
             value={notes}
             onChange={(event) => setNotes(event.target.value)}
-            placeholder="Any instruction for the supplier..."
+            placeholder={t("Any instruction for the supplier...")}
             className="mt-1.5 min-h-[72px] rounded-xl border-stone-200 bg-stone-50 px-3 py-2 text-sm print:hidden"
           />
           <PrintValue
@@ -413,25 +407,26 @@ function BanquetOrder() {
             className="h-9 rounded-full border-stone-200 px-5 text-sm"
             onClick={confirmReset}
           >
-            Reset
+            {t("Reset")}
           </Button>
           <Button
             type="button"
             variant="outline"
             className="h-9 rounded-full border-stone-200 px-5 text-sm"
             onClick={() => {
-              setWhatsAppDraft(buildMessage());
+              setWhatsAppDraft(buildMessage(msgLang));
               setWhatsAppOpen(true);
             }}
           >
-            WhatsApp
+            {t("WhatsApp")}
           </Button>
           <Button
             type="button"
             className="h-9 rounded-full bg-amber-400 px-6 text-sm font-semibold text-stone-900 hover:bg-amber-500"
             onClick={() => window.print()}
           >
-            Print<span className="max-sm:hidden"> order</span>
+            {t("Print")}
+            <span className="max-sm:hidden">{t(" order")}</span>
           </Button>
         </ActionBar>
       </div>
@@ -439,14 +434,17 @@ function BanquetOrder() {
       <Dialog open={whatsAppOpen} onOpenChange={setWhatsAppOpen}>
         <DialogContent className="p-4 sm:max-w-lg sm:p-6">
           <DialogHeader>
-            <DialogTitle>WhatsApp message</DialogTitle>
-            <DialogDescription>Edit if needed, then copy or open WhatsApp.</DialogDescription>
+            <DialogTitle>{t("WhatsApp message")}</DialogTitle>
+            <DialogDescription>
+              {t("Edit if needed, then copy or open WhatsApp.")}
+            </DialogDescription>
           </DialogHeader>
+          <MessageLangPicker onChange={(mode) => setWhatsAppDraft(buildMessage(mode))} />
           <Textarea
             value={whatsAppDraft}
             onChange={(event) => setWhatsAppDraft(event.target.value)}
             rows={12}
-            aria-label="WhatsApp message"
+            aria-label={t("WhatsApp message")}
             className="min-h-[11rem] rounded-xl border-stone-200 font-mono text-sm sm:min-h-[16rem]"
           />
           <DialogFooter className="gap-2">
@@ -456,7 +454,7 @@ function BanquetOrder() {
               className="h-9 w-full rounded-full sm:w-auto"
               onClick={() => void copyMessage()}
             >
-              Copy
+              {t("Copy")}
             </Button>
             <Button
               type="button"
@@ -466,7 +464,7 @@ function BanquetOrder() {
                 window.open(whatsAppHandoverUrl("", whatsAppDraft), "_blank", "noopener,noreferrer")
               }
             >
-              Forward to anyone
+              {t("Forward to anyone")}
             </Button>
             <Button
               type="button"
@@ -479,7 +477,7 @@ function BanquetOrder() {
                 )
               }
             >
-              Open WhatsApp
+              {t("Open WhatsApp")}
             </Button>
           </DialogFooter>
         </DialogContent>

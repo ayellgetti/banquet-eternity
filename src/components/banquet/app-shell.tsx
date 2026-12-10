@@ -10,6 +10,7 @@ import {
   Phone,
   ShoppingCart,
 } from "lucide-react";
+import { useI18n } from "@/lib/banquet/i18n";
 import { cn } from "@/lib/utils";
 
 export const STAFF_TOOLS = [
@@ -76,6 +77,7 @@ export function AppShell({
   className?: string;
   children: ReactNode;
 }) {
+  const { t, lang, setLang } = useI18n();
   return (
     <div
       className={cn(
@@ -88,7 +90,7 @@ export function AppShell({
           {showBack ? (
             <Link
               to="/custom/index"
-              aria-label="Back to menu"
+              aria-label={t("Back to menu")}
               className="grid h-11 w-11 place-items-center rounded-full text-amber-700 hover:bg-amber-50"
             >
               <ChevronLeft className="h-6 w-6" />
@@ -97,8 +99,28 @@ export function AppShell({
             <span className="w-3" />
           )}
           <span className="truncate font-display text-lg font-semibold text-amber-700">
-            {title}
+            {t(title)}
           </span>
+          <div
+            role="group"
+            aria-label={t("Language")}
+            className="ml-auto inline-flex overflow-hidden rounded-full border border-amber-200 text-xs font-semibold"
+          >
+            {(["en", "hi"] as const).map((code) => (
+              <button
+                key={code}
+                type="button"
+                aria-pressed={lang === code}
+                onClick={() => setLang(code)}
+                className={cn(
+                  "h-8 px-3",
+                  lang === code ? "bg-amber-400 text-stone-900" : "bg-white text-stone-600",
+                )}
+              >
+                {code === "en" ? "English" : "हिंदी"}
+              </button>
+            ))}
+          </div>
         </div>
       </header>
 
@@ -107,7 +129,7 @@ export function AppShell({
       </main>
 
       <nav
-        aria-label="Staff tools"
+        aria-label={t("Staff tools")}
         className="fixed inset-x-0 bottom-0 z-30 border-t border-amber-100 bg-white pb-[env(safe-area-inset-bottom)] md:hidden print:hidden"
       >
         <ul
@@ -122,7 +144,7 @@ export function AppShell({
                 activeProps={{ className: "text-amber-700", "aria-current": "page" }}
               >
                 <Icon className="h-5 w-5" />
-                {label}
+                {t(label)}
               </Link>
             </li>
           ))}

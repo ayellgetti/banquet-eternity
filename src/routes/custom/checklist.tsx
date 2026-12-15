@@ -322,6 +322,7 @@ function BanquetChecklist() {
   const [staff, setStaff] = useState<Record<string, StaffRow>>(emptyStaff);
   const [decoration, setDecoration] = useState("");
   const [payments, setPayments] = useState<PaymentRow[]>(initialPayments);
+  const [totalAmount, setTotalAmount] = useState("");
   const [orders, setOrders] = useState<OrderRow[]>(() => [emptyOrderRow()]);
   const [instruction, setInstruction] = useState("");
   const [remarks, setRemarks] = useState("");
@@ -360,6 +361,9 @@ function BanquetChecklist() {
   const removeItem = (id: string) => {
     setRows((current) => (current.length <= 1 ? current : current.filter((row) => row.id !== id)));
   };
+
+  const paidAmount = payments.reduce((sum, row) => sum + (Number(row.amount) || 0), 0);
+  const balanceDue = (Number(totalAmount) || 0) - paidAmount;
 
   const updatePayment = (id: string, patch: Partial<Omit<PaymentRow, "id">>) => {
     setPayments((current) => current.map((row) => (row.id === id ? { ...row, ...patch } : row)));
@@ -421,6 +425,7 @@ function BanquetChecklist() {
       requirement: row.requirement,
     })),
     decoration,
+    totalAmount,
     payments: payments.map((row) => ({
       particular: paymentOptionName(BANQUET_PAYMENT_PARTICULARS, row.particular),
       amount: row.amount,
@@ -862,6 +867,29 @@ function BanquetChecklist() {
               >
                 {t("+ Add payment")}
               </Button>
+            </div>
+            <div className="mt-3 grid gap-1 text-sm sm:max-w-xs sm:ml-auto">
+              <label className="flex items-center justify-between gap-3">
+                <span className="font-medium">{t("Total Amount")}</span>
+                <Input
+                  id="total-amount"
+                  type="number"
+                  min={0}
+                  value={totalAmount}
+                  onChange={(event) => setTotalAmount(event.target.value)}
+                  placeholder={t("Total Amount")}
+                  className={`${rowInputClass} w-32 text-right`}
+                />
+                <span className="hidden print:inline">₹{totalAmount || 0}</span>
+              </label>
+              <div className="flex justify-between">
+                <span>{t("Paid")}</span>
+                <span>₹{paidAmount}</span>
+              </div>
+              <div className="flex justify-between font-semibold text-amber-800 print:text-black">
+                <span>{t("Balance Due")}</span>
+                <span>₹{balanceDue}</span>
+              </div>
             </div>
           </div>
         </section>

@@ -69,17 +69,23 @@ export type PaymentOption = {
 };
 
 export const BANQUET_PAYMENT_PARTICULARS: readonly PaymentOption[] = [
-  { slug: "total", name: "Total bill" },
-  { slug: "advance", name: "Advance received" },
-  { slug: "extra", name: "Extra charges" },
-  { slug: "balance", name: "Balance due" },
+  { slug: "total", name: "Total Bill" },
+  { slug: "advance", name: "Advance Received" },
+  { slug: "part-1", name: "Part Payment #1" },
+  { slug: "part-2", name: "Part Payment #2" },
+  { slug: "part-3", name: "Part Payment #3" },
+  { slug: "full-final", name: "Full and Final" },
+  { slug: "decoration", name: "Decoration" },
+  { slug: "hall-rent", name: "Hall Rent" },
+  { slug: "extra", name: "Extra Charges" },
+  { slug: "balance", name: "Balance Due" },
 ] as const;
 
 export const BANQUET_PAYMENT_MODES: readonly PaymentOption[] = [
   { slug: "cash", name: "Cash" },
   { slug: "upi", name: "UPI" },
   { slug: "card", name: "Card" },
-  { slug: "bank-transfer", name: "Bank transfer" },
+  { slug: "bank-transfer", name: "Bank Transfer" },
   { slug: "cheque", name: "Cheque" },
 ] as const;
 
@@ -127,6 +133,7 @@ export type WhatsAppHandoverDraft = {
   guests: string;
   menu: readonly WhatsAppMenuLine[];
   decoration: string;
+  totalAmount: string;
   payments: readonly WhatsAppPaymentLine[];
   staff: readonly WhatsAppStaffLine[];
   orders: readonly WhatsAppOrderLine[];
@@ -176,7 +183,11 @@ function menuLines(menu: readonly WhatsAppMenuLine[], tr: Tr): string[] {
   });
 }
 
-function paymentLines(payments: readonly WhatsAppPaymentLine[], tr: Tr): string[] {
+function paymentLines(
+  payments: readonly WhatsAppPaymentLine[],
+  totalAmount: string,
+  tr: Tr,
+): string[] {
   const lines: string[] = [];
   for (const row of payments) {
     const particular = tr(trimmed(row.particular) || "Payment");
@@ -187,6 +198,15 @@ function paymentLines(payments: readonly WhatsAppPaymentLine[], tr: Tr): string[
     const bits = [amount, mode ? `(${mode})` : ""].filter(Boolean).join(" ");
     const suffix = remarks ? ` — ${remarks}` : "";
     lines.push(`• ${particular}${bits ? `: ${bits}` : ""}${suffix}`);
+  }
+  const total = Number(totalAmount) || 0;
+  if (total) {
+    const paid = payments.reduce((sum, row) => sum + (Number(row.amount) || 0), 0);
+    lines.push(
+      `${tr("Total Amount")}: ₹${total}`,
+      `${tr("Paid")}: ₹${paid}`,
+      `*${tr("Balance Due")}: ₹${total - paid}*`,
+    );
   }
   return lines;
 }
@@ -246,7 +266,7 @@ export function buildWhatsAppHandoverMessage(
     [`*${tr("Event Details")}*`, ...header].join("\n"),
     section("Menu", menuLines(draft.menu, tr), tr),
     section("Decoration", draft.decoration, tr),
-    section("Payment", paymentLines(draft.payments, tr), tr),
+    section("Payment", paymentLines(draft.payments, draft.totalAmount, tr), tr),
     section("Staff", staffLines(draft.staff, tr), tr),
     section("Order Products", orderLines(draft.orders, tr), tr),
     section("Instructions", draft.instruction, tr),

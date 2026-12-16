@@ -1,5 +1,6 @@
 import { enquiryPackageIncludes } from "./enquiry";
 import type { MsgLang } from "./i18n";
+import { INSTAGRAM_URL, SITE_URL } from "@/lib/site";
 
 const SEPARATOR = "\n\n━━━━━━━━━━━━━━\n\n";
 
@@ -376,6 +377,180 @@ https://drive.google.com/drive/folders/1y2loiDxlNM4ai38pDwFGyy52XPCEr4E6?usp=sha
 • 15 दिन या उससे ज़्यादा पहले: जमा राशि का 50% वापस
 • 7 से 14 दिन पहले: जमा राशि का 25% वापस
 • 7 दिन से कम: शून्य (कोई राशि वापस नहीं)`,
+    ),
+  },
+  {
+    id: "details-shared",
+    title: "Details Shared (Call / WhatsApp)",
+    text: inLanguages(
+      `Hello Sir/Madam,
+Thank you for sharing your requirements with us.
+I'm sharing some photos of our venue, along with our event packages and pricing options.
+If you need any customization (menu, decoration, budget), I'd be glad to help you design something perfect for your event.
+Looking forward to hosting your celebration 🎉`,
+      `नमस्ते सर/मैडम,
+अपनी ज़रूरतें बताने के लिए धन्यवाद।
+मैं आपको हमारे हॉल की कुछ फ़ोटो, इवेंट पैकेज और कीमतें भेज रहा हूँ।
+अगर आपको कोई बदलाव चाहिए (मेन्यू, सजावट, बजट), तो मैं आपके कार्यक्रम के लिए सही प्लान बनाने में मदद करूँगा।
+आपके जश्न की मेज़बानी का इंतज़ार रहेगा 🎉`,
+    ),
+  },
+  {
+    id: "after-visit",
+    title: "After Venue Visit",
+    text: inLanguages(
+      `Hello Sir/Madam,
+Thank you for visiting our banquet and sharing your requirements with us.
+It was great meeting you! I'm sharing some photos of our venue, along with our event packages and pricing options.
+If you need any customization (menu, decoration, budget), I'd be glad to help.
+Looking forward to hosting your celebration 🎉`,
+      `नमस्ते सर/मैडम,
+हमारे बैंक्वेट में आने और अपनी ज़रूरतें बताने के लिए धन्यवाद।
+आपसे मिलकर अच्छा लगा! मैं आपको हॉल की कुछ फ़ोटो, इवेंट पैकेज और कीमतें भेज रहा हूँ।
+अगर आपको कोई बदलाव चाहिए (मेन्यू, सजावट, बजट), तो मदद करके खुशी होगी।
+आपके जश्न की मेज़बानी का इंतज़ार रहेगा 🎉`,
+    ),
+  },
+  {
+    id: "follow-up",
+    title: "Follow-Up",
+    text: inLanguages(
+      `Hello Sir/Madam,
+Just following up regarding your banquet inquiry. Have you made any decision about your event venue?
+We are happy to answer any questions about packages, menu, decoration, pricing or date availability.
+Thank you.`,
+      `नमस्ते सर/मैडम,
+आपकी बैंक्वेट पूछताछ के बारे में याद दिला रहे हैं। क्या आपने कार्यक्रम की जगह के बारे में कुछ तय किया?
+पैकेज, मेन्यू, सजावट, कीमत या तारीख के बारे में कोई भी सवाल हो तो बताइए।
+धन्यवाद।`,
+    ),
+  },
+  {
+    id: "venue-visit",
+    title: "Invite for Venue Visit",
+    text: inLanguages(
+      `Hello Sir/Madam,
+We would love to welcome you for a venue visit. Seeing the banquet in person can help you better understand the space and facilities.
+Please let us know a convenient time for your visit.`,
+      `नमस्ते सर/मैडम,
+हम आपको हॉल देखने के लिए आमंत्रित करना चाहते हैं। खुद आकर देखने से जगह और सुविधाएँ बेहतर समझ आएँगी।
+कृपया अपनी सुविधा का समय बताइए।`,
+    ),
+  },
+  {
+    id: "date-available",
+    title: "Date Available",
+    text: inLanguages(
+      `Hello Sir/Madam,
+Your preferred event date is currently available. If you wish to proceed, we recommend confirming the booking at the earliest to secure the date.`,
+      `नमस्ते सर/मैडम,
+आपकी पसंद की तारीख अभी उपलब्ध है। अगर आप आगे बढ़ना चाहें, तो तारीख पक्की करने के लिए जल्द बुकिंग कन्फ़र्म करें।`,
+    ),
+  },
+  {
+    id: "negotiate",
+    title: "Price Discussion",
+    text: inLanguages(
+      `Please don't worry about the 💰 price, Sir/Madam. We can discuss and 🤝 negotiate it.`,
+      `सर/मैडम, 💰 कीमत की चिंता न करें। हम बात करके 🤝 तय कर सकते हैं।`,
+    ),
+  },
+  {
+    id: "menu-selection",
+    title: "Menu Selection",
+    text: inLanguages(
+      `🎉 Let's create your perfect event menu!
+
+Please see all our dishes here:
+${SITE_URL}/menu-catalog
+
+✨ Mix and match items according to your taste and budget.
+✨ Fully customizable menu.
+
+Send us your choices and we will prepare the best possible package for you.`,
+      `🎉 आइए आपके कार्यक्रम का बढ़िया मेन्यू बनाएँ!
+
+हमारे सभी व्यंजन यहाँ देखें:
+${SITE_URL}/menu-catalog
+
+✨ अपने स्वाद और बजट के हिसाब से चुनें।
+✨ मेन्यू पूरी तरह आपकी पसंद का।
+
+अपनी पसंद हमें भेजें, हम आपके लिए सबसे अच्छा पैकेज तैयार करेंगे।`,
+    ),
+  },
+  {
+    id: "booking-confirmed",
+    title: "Booking Confirmation",
+    text: inLanguages(
+      `Thank you for choosing us for your special event.
+We are pleased to confirm your booking.
+Our team will coordinate with you to ensure a memorable experience.`,
+      `अपने खास कार्यक्रम के लिए हमें चुनने का धन्यवाद।
+आपकी बुकिंग कन्फ़र्म हो गई है।
+यादगार अनुभव के लिए हमारी टीम आपसे संपर्क में रहेगी।`,
+    ),
+  },
+  {
+    id: "before-event",
+    title: "Before the Event",
+    text: inLanguages(
+      `Hello Sir/Madam,
+Your event is approaching soon. Please let us know if there are any last-minute changes regarding guest count, menu, decorations or special requirements.`,
+      `नमस्ते सर/मैडम,
+आपका कार्यक्रम नज़दीक है। मेहमानों की संख्या, मेन्यू, सजावट या किसी खास ज़रूरत में आखिरी बदलाव हो तो कृपया बताइए।`,
+    ),
+  },
+  {
+    id: "thank-you",
+    title: "Thank You & Google Review",
+    text: inLanguages(
+      `Thank you for celebrating with us.
+We hope you and your guests enjoyed the event. It was a pleasure serving you.
+
+If you enjoyed your experience, we would greatly appreciate a Google review. Your feedback helps us improve and serve our customers better.`,
+      `हमारे साथ जश्न मनाने के लिए धन्यवाद।
+आशा है आपको और आपके मेहमानों को कार्यक्रम अच्छा लगा। आपकी सेवा करके खुशी हुई।
+
+अगर अनुभव अच्छा रहा हो, तो गूगल पर रिव्यू ज़रूर दें। आपकी राय से हमें और बेहतर सेवा देने में मदद मिलती है।`,
+    ),
+  },
+  {
+    id: "referral",
+    title: "Referral",
+    text: inLanguages(
+      `Loved our service?
+Refer your friends and family for their events.
+On successful booking, you can earn ₹1,000 or 1% of the booking value (as per our referral program).`,
+      `हमारी सेवा पसंद आई?
+अपने दोस्तों और परिवार को उनके कार्यक्रम के लिए हमारे बारे में बताएँ।
+बुकिंग होने पर आप ₹1,000 या बुकिंग राशि का 1% कमा सकते हैं (रेफ़रल प्रोग्राम के अनुसार)।`,
+    ),
+  },
+  {
+    id: "instagram",
+    title: "Instagram Follow",
+    text: inLanguages(
+      `Stay connected with us for event photos, offers and updates.
+Follow us on Instagram and don't forget to tag us in your event pictures:
+${INSTAGRAM_URL}`,
+      `इवेंट की फ़ोटो, ऑफ़र और अपडेट के लिए हमसे जुड़े रहें।
+इंस्टाग्राम पर हमें फ़ॉलो करें और अपने कार्यक्रम की फ़ोटो में हमें टैग करना न भूलें:
+${INSTAGRAM_URL}`,
+    ),
+  },
+  {
+    id: "not-interested",
+    title: "No Response / Not Proceeding",
+    text: inLanguages(
+      `Hello Sir/Madam,
+Just following up regarding your banquet inquiry.
+Even if you are not planning to proceed with the booking, we would appreciate a quick update from your side.
+Thank you!`,
+      `नमस्ते सर/मैडम,
+आपकी बैंक्वेट पूछताछ के बारे में पूछ रहे हैं।
+अगर आप बुकिंग नहीं करना चाहते, तो भी एक छोटा-सा जवाब दे दें।
+धन्यवाद!`,
     ),
   },
 ];

@@ -426,6 +426,42 @@ Thank you.`,
     ),
   },
   {
+    id: "check-in",
+    title: "Gentle Check-In",
+    text: inLanguages(
+      `Hi! 😊
+
+Just checking in regarding your event.
+
+I wanted to ask—is there anything that's stopping you from moving forward?
+
+Whether it's the budget, availability, or if you need more information about our banquet, just let me know. I'll be happy to help without any pressure.`,
+      `नमस्ते! 😊
+
+आपके कार्यक्रम के बारे में पूछना था।
+
+क्या कोई बात है जो आपको आगे बढ़ने से रोक रही है?
+
+बजट हो, तारीख हो या हमारे बैंक्वेट के बारे में और जानकारी चाहिए, बेझिझक बताइए। बिना किसी दबाव के मदद करके खुशी होगी।`,
+    ),
+  },
+  {
+    id: "best-price",
+    title: "Best Price on Booking",
+    text: inLanguages(
+      `Hi Sir/Ma'am, no need to worry about the price. Once you visit and finalize the booking with the token amount, we'll make sure to give you the best possible price. 😊`,
+      `नमस्ते सर/मैडम, कीमत की चिंता न करें। आप आकर टोकन राशि के साथ बुकिंग पक्की करें, हम आपको सबसे अच्छी कीमत देंगे। 😊`,
+    ),
+  },
+  {
+    id: "interest-check",
+    title: "Still Interested?",
+    text: inLanguages(
+      `Hello Sir/Ma'am, just wanted to check if you’re interested in booking our banquet hall, or if you would like to visit us and experience a food tasting before making a decision. If you’ve decided to go with another venue or are no longer interested, that’s absolutely fine too. Kindly let me know so I can plan accordingly. 😊`,
+      `नमस्ते सर/मैडम, क्या आप हमारा बैंक्वेट हॉल बुक करना चाहते हैं, या फ़ैसला लेने से पहले आकर खाना चखना चाहेंगे? अगर आपने कोई दूसरी जगह चुन ली है या अब रुचि नहीं है, तो भी कोई बात नहीं। कृपया बता दें ताकि हम उसी हिसाब से योजना बना सकें। 😊`,
+    ),
+  },
+  {
     id: "venue-visit",
     title: "Invite for Venue Visit",
     text: inLanguages(

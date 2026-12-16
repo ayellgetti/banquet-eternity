@@ -14,6 +14,26 @@ const byEvent = (event: string) => testimonials.find((t) => t.event === event);
 /** One card per reel; a guest comment is attached only where we have one. */
 export const TESTIMONIAL_ITEMS: TestimonialItem[] = [
   {
+    event: "Birthday Celebration",
+    video: "/videos/birthday-reel-dec.mp4",
+    caption: "A birthday celebration at Eternity Banquet, Charkop",
+  },
+  {
+    event: "Baby Shower",
+    video: "/videos/baby-shower-dec.mp4",
+    caption: "A baby shower celebration at Eternity Banquet",
+  },
+  {
+    event: "Engagement Function",
+    video: "/videos/engagement-reel-dec.mp4",
+    caption: "An engagement function at Eternity Banquet, Charkop",
+  },
+  {
+    event: "Haldi",
+    video: "/videos/haldi-reel-dec.mp4",
+    caption: "A haldi ceremony at Eternity Banquet, Charkop",
+  },
+  {
     event: "Baby Shower",
     video: "/videos/baby-shower.mp4",
     quote: byEvent("Baby Shower")?.quote,

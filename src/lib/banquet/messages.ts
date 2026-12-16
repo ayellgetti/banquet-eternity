@@ -541,14 +541,22 @@ Your event is approaching soon. Please let us know if there are any last-minute 
     id: "thank-you",
     title: "Thank You & Google Review",
     text: inLanguages(
-      `Thank you for celebrating with us.
-We hope you and your guests enjoyed the event. It was a pleasure serving you.
+      `Eternity Banquet would love your feedback. Post a review to our profile.
+https://g.page/r/CSaW2vyO4US5EBM/review
 
-If you enjoyed your experience, we would greatly appreciate a Google review. Your feedback helps us improve and serve our customers better.`,
-      `हमारे साथ जश्न मनाने के लिए धन्यवाद।
-आशा है आपको और आपके मेहमानों को कार्यक्रम अच्छा लगा। आपकी सेवा करके खुशी हुई।
+It would really mean a lot to us if you could take a moment to leave us a review on Google. ⭐
 
-अगर अनुभव अच्छा रहा हो, तो गूगल पर रिव्यू ज़रूर दें। आपकी राय से हमें और बेहतर सेवा देने में मदद मिलती है।`,
+Your feedback helps us improve and also helps other families discover us when they're looking for a venue to celebrate their special occasions.
+
+Thank you for your support! 😊`,
+      `इटरनिटी बैंक्वेट को आपकी राय जानकर खुशी होगी। हमारी प्रोफ़ाइल पर रिव्यू लिखें।
+https://g.page/r/CSaW2vyO4US5EBM/review
+
+अगर आप थोड़ा समय निकालकर गूगल पर हमें रिव्यू दें, तो हमारे लिए यह बहुत मायने रखेगा। ⭐
+
+आपकी राय से हमें बेहतर होने में मदद मिलती है, और अपने खास अवसर के लिए जगह ढूँढ रहे दूसरे परिवार भी हमें जान पाते हैं।
+
+आपके सहयोग के लिए धन्यवाद! 😊`,
     ),
   },
   {

@@ -86,32 +86,33 @@ Book early before your preferred date gets reserved!
     ),
   },
   {
-    id: "package-includes",
-    title: "Package Includes",
-    text: (mode) => enquiryPackageIncludes("", mode),
-  },
-  {
     id: "catering-packages",
     title: "Catering Packages",
     text: inLanguages(
       `🍽️ CATERING PACKAGES
 
-🥉 BRONZE 🥤 1 Drink | 🥟 1 Starter | 🍛 1 Main Course | 🫓 Puri | 🍚 Rice | 🥣 Dal | 🍨 Gulab Jamun
+🥉 BRONZE
+🥤 1 Welcome drink | 🥟 1 Starter | 🍛 1 Main Course | 🫓 Puri | 🍚 Rice | 🥣 Dal | 🍨 Gulab Jamun
 
-🥈 SILVER 🥤 1 Drink | 🥟 1 Starter | 🍛 2 Main Courses | 🫓 Puri & Phulka | 🍚 Rice | 🥣 Dal | 🥨 Farsan | 🍨 Sweet / Ice Cream
+🥈 SILVER
+🥤 1 Welcome drink | 🥟 1 Starter | 🍛 2 Main Courses | 🫓 Puri & Phulka | 🍚 Rice | 🥣 Dal | 🥨 Farsan | 🍨 Sweet / Ice Cream
 
-🥇 GOLD 🥤 2 Drinks | 🥟 2 Starters | 🍛 2 Main Courses | 🫓 2 Breads | 🍚 Rice | 🥣 Dal | 🥨 Farsan | 🍨 1 Sweet + 1 Ice Cream (or 2 Sweets / 2 Ice Creams)
+🥇 GOLD
+🥤 2 Welcome drinks | 🥟 2 Starters | 🍛 2 Main Courses | 🫓 2 Breads | 🍚 Rice | 🥣 Dal | 🥨 Farsan | 🍨 1 Sweet + 1 Ice Cream (or 2 Sweets / 2 Ice Creams)
 
 👥 MINIMUM BOOKING: 100 PAX REQUIRED
 
 📞 CALL NOW: 9930413300 📍 Visit Our Banquet Today!`,
       `🍽️ केटरिंग पैकेज
 
-🥉 ब्रॉन्ज़ 🥤 1 ड्रिंक | 🥟 1 स्टार्टर | 🍛 1 मेन कोर्स | 🫓 पूरी | 🍚 चावल | 🥣 दाल | 🍨 गुलाब जामुन
+🥉 ब्रॉन्ज़
+🥤 1 वेलकम ड्रिंक | 🥟 1 स्टार्टर | 🍛 1 मेन कोर्स | 🫓 पूरी | 🍚 चावल | 🥣 दाल | 🍨 गुलाब जामुन
 
-🥈 सिल्वर 🥤 1 ड्रिंक | 🥟 1 स्टार्टर | 🍛 2 मेन कोर्स | 🫓 पूरी और फुलका | 🍚 चावल | 🥣 दाल | 🥨 फरसाण | 🍨 मिठाई / आइसक्रीम
+🥈 सिल्वर
+🥤 1 वेलकम ड्रिंक | 🥟 1 स्टार्टर | 🍛 2 मेन कोर्स | 🫓 पूरी और फुलका | 🍚 चावल | 🥣 दाल | 🥨 फरसाण | 🍨 मिठाई / आइसक्रीम
 
-🥇 गोल्ड 🥤 2 ड्रिंक | 🥟 2 स्टार्टर | 🍛 2 मेन कोर्स | 🫓 2 रोटियाँ | 🍚 चावल | 🥣 दाल | 🥨 फरसाण | 🍨 1 मिठाई + 1 आइसक्रीम (या 2 मिठाई / 2 आइसक्रीम)
+🥇 गोल्ड
+🥤 2 वेलकम ड्रिंक | 🥟 2 स्टार्टर | 🍛 2 मेन कोर्स | 🫓 2 रोटियाँ | 🍚 चावल | 🥣 दाल | 🥨 फरसाण | 🍨 1 मिठाई + 1 आइसक्रीम (या 2 मिठाई / 2 आइसक्रीम)
 
 👥 कम से कम बुकिंग: 100 मेहमान ज़रूरी
 
@@ -149,6 +150,11 @@ Book early before your preferred date gets reserved!
     ),
   },
   {
+    id: "package-includes",
+    title: "Package Includes",
+    text: (mode) => enquiryPackageIncludes("", mode),
+  },
+  {
     id: "terms-conditions",
     title: "Terms & Conditions",
     wide: true,
@@ -159,28 +165,30 @@ Book early before your preferred date gets reserved!
 
 *GENERAL RULES*
 
-1. Time rule is strictly followed. Morning: 08:00 AM – 02:00 PM | Evening: 04:00 PM – 10:00 PM | Full Day: 08:00 AM – 08:00 PM.
-2. Even one minute beyond the booked slot is charged as a full extra hour (hourly basis).
-3. Extra hour charges apply whether the AC hall or the dining area is used.
-4. No verbal communication is admissible for time, for any objection, or for any communication made earlier. Written or equivalent proof (such as a message or email) is required for any adjustment.
-5. Any damage to the property will be charged to the customer.
-6. Spitting inside the hall or anywhere in the premises is chargeable.
-7. Cleaning charges apply for Haldi or similar events where colours are used and the hall or premises is stained or damaged.
-8. No alcohol is allowed inside the hall or anywhere in the premises. It is a punishable offence and is chargeable up to ₹50,000.
-9. Postponement or change of date is not chargeable if informed at least 1 month in advance.
-10. Outside decorator and outside DJ must be informed in advance. Royalty: Decorator ₹2,000, DJ ₹1,000. The customer is responsible for any damage they cause.
-11. The full balance payment must be made before the event starts.
-12. The final guest count must be confirmed before the event. Minimum 100 pax is charged even if fewer guests attend.
-13. Guests above the confirmed count are charged at the per-person rate of the chosen package.
-14. Outside food, caterers and drinks are not allowed unless agreed in writing.
-15. Fire crackers, fireworks, open flames and smoking are not allowed inside the hall.
-16. No nails, tape or glue may be fixed on walls, curtains or ceiling without permission.
-17. Music and sound must follow the legal time limits.
-18. Eternity Banquet is not responsible for lost valuables, vehicles or belongings. Parking is at the owner's risk.
-19. Management may stop any event that breaks these rules, with no refund.
+⏰ *Timings*
+• Morning: 08:00 AM – 02:00 PM
+• Evening: 04:00 PM – 10:00 PM
+• Full Day: 08:00 AM – 08:00 PM
+Extra hour: *₹10,000*. Even 1 minute extra = 1 full hour (hall or dining).
+
+👥 *Guests & Payment:* Confirm guest count before the event (min. 100 charged). Extra guests at package rate. Full payment before start. Free date change with 1 month notice.
+
+🍽️ *Outside Vendors:* Food, caterers and drinks only with written permission. Inform us of outside decorator (*₹2,000*) or DJ (*₹1,000*) in advance.
+
+🎨 *Basic Decoration (included)*
+• Basic stage decoration, stage lights, carpet and sofa
+• Chair covers and seating arrangement
+• Dining area tables with covers
+*Available at extra charge:* centre aisle carpet for the hall, carpeting for the dining area, decorative urli and baby shower swing (jhula).
+
+🚫 *Not Allowed:* Alcohol (up to *₹50,000* charge, punishable offence), crackers, fire, smoking in hall, nails/tape/glue without permission, music past legal hours.
+
+🧹 *Your Responsibility:* Damage (incl. by your vendors), spitting and colour stains (Haldi etc.) are charged at actual cost. Valuables and parking at your own risk.
+
+✍️ Only written proof (message/email) counts for any change or claim. Breaking rules may stop the event, with no refund.
 
 💰 *PAYMENT SCHEDULE*
-• At booking: ₹11,000 (booking amount)
+• At booking: *₹11,000* (booking amount)
 • 15 days before: 50% of total
 • 7 days before: 75% of total
 
@@ -194,28 +202,30 @@ Book early before your preferred date gets reserved!
 
 *सामान्य नियम*
 
-1. समय के नियम का सख्ती से पालन किया जाता है। सुबह: 08:00 AM – 02:00 PM | शाम: 04:00 PM – 10:00 PM | पूरा दिन: 08:00 AM – 08:00 PM।
-2. बुक किए गए समय से एक मिनट भी ज़्यादा होने पर पूरे एक घंटे का अतिरिक्त शुल्क लगेगा (घंटे के हिसाब से)।
-3. अतिरिक्त घंटे का शुल्क AC हॉल या डाइनिंग एरिया, किसी का भी उपयोग करने पर लागू होता है।
-4. समय, किसी आपत्ति या पहले की गई किसी भी बातचीत के लिए मौखिक बात मान्य नहीं है। किसी भी बदलाव के लिए लिखित या समकक्ष सबूत (जैसे संदेश या ईमेल) ज़रूरी है।
-5. संपत्ति को किसी भी तरह का नुकसान होने पर उसका शुल्क ग्राहक से लिया जाएगा।
-6. हॉल के अंदर या परिसर में कहीं भी थूकने पर शुल्क लगेगा।
-7. हल्दी जैसे कार्यक्रमों में जहाँ रंगों का उपयोग होता है और हॉल या परिसर गंदा या खराब होता है, वहाँ सफ़ाई शुल्क लगेगा।
-8. हॉल के अंदर या परिसर में कहीं भी शराब की अनुमति नहीं है। यह दंडनीय अपराध है और ₹50,000 तक का शुल्क लगाया जा सकता है।
-9. कम से कम 1 महीना पहले सूचना देने पर तारीख टालने या बदलने का कोई शुल्क नहीं है।
-10. बाहर के डेकोरेटर और बाहर के DJ की पहले से सूचना देनी होगी। रॉयल्टी: डेकोरेटर ₹2,000, DJ ₹1,000। उनके द्वारा किए गए किसी भी नुकसान की ज़िम्मेदारी ग्राहक की होगी।
-11. कार्यक्रम शुरू होने से पहले पूरा बकाया भुगतान करना होगा।
-12. कार्यक्रम से पहले मेहमानों की अंतिम संख्या पक्की करनी होगी। कम मेहमान आने पर भी कम से कम 100 मेहमानों का शुल्क लगेगा।
-13. पक्की संख्या से ज़्यादा मेहमानों का शुल्क चुने गए पैकेज की प्रति व्यक्ति दर से लगेगा।
-14. लिखित सहमति के बिना बाहर का खाना, केटरर और पेय पदार्थ लाने की अनुमति नहीं है।
-15. हॉल के अंदर पटाखे, आतिशबाज़ी, खुली आग और धूम्रपान की अनुमति नहीं है।
-16. अनुमति के बिना दीवारों, पर्दों या छत पर कील, टेप या गोंद नहीं लगाया जा सकता।
-17. संगीत और साउंड कानूनी समय सीमा के अनुसार ही होना चाहिए।
-18. कीमती सामान, वाहन या किसी भी सामान के खो जाने की ज़िम्मेदारी इटरनिटी बैंक्वेट की नहीं है। पार्किंग मालिक की ज़िम्मेदारी पर है।
-19. इन नियमों को तोड़ने वाले किसी भी कार्यक्रम को प्रबंधन रोक सकता है, कोई रिफंड नहीं मिलेगा।
+⏰ *समय*
+• सुबह: 08:00 AM – 02:00 PM
+• शाम: 04:00 PM – 10:00 PM
+• पूरा दिन: 08:00 AM – 08:00 PM
+अतिरिक्त घंटा: *₹10,000*। 1 मिनट भी ज़्यादा = पूरा 1 घंटा (हॉल या डाइनिंग)।
+
+👥 *मेहमान और भुगतान:* कार्यक्रम से पहले संख्या पक्की करें (कम से कम 100 का शुल्क)। अतिरिक्त मेहमान पैकेज दर पर। पूरा भुगतान शुरू होने से पहले। 1 महीना पहले बताने पर तारीख बदलना मुफ़्त।
+
+🍽️ *बाहरी सेवाएँ:* खाना, केटरर और पेय सिर्फ़ लिखित अनुमति से। बाहर के डेकोरेटर (*₹2,000*) या DJ (*₹1,000*) की पहले से सूचना दें।
+
+🎨 *बेसिक सजावट (शामिल)*
+• बेसिक स्टेज सजावट, स्टेज लाइट, कारपेट और सोफ़ा
+• चेयर कवर और बैठने की व्यवस्था
+• डाइनिंग एरिया की टेबल और कवर
+*अतिरिक्त शुल्क पर उपलब्ध:* हॉल के बीच का गलियारा कारपेट, डाइनिंग एरिया की कारपेटिंग, सजावटी उरली और बेबी शॉवर झूला।
+
+🚫 *मना है:* शराब (*₹50,000* तक शुल्क, दंडनीय अपराध), पटाखे, आग, हॉल में धूम्रपान, बिना अनुमति कील/टेप/गोंद, कानूनी समय के बाद संगीत।
+
+🧹 *आपकी ज़िम्मेदारी:* नुकसान (आपके वेंडर से भी), थूकने और रंग के दाग (हल्दी आदि) का शुल्क वास्तविक खर्च के अनुसार लगेगा। कीमती सामान और पार्किंग आपके जोखिम पर।
+
+✍️ किसी भी बदलाव या दावे के लिए सिर्फ़ लिखित सबूत (संदेश/ईमेल) मान्य। नियम तोड़ने पर कार्यक्रम रोका जा सकता है, कोई रिफंड नहीं।
 
 💰 *भुगतान की समय-सारणी*
-• बुकिंग के समय: ₹11,000 (बुकिंग राशि)
+• बुकिंग के समय: *₹11,000* (बुकिंग राशि)
 • 15 दिन पहले: कुल का 50%
 • 7 दिन पहले: कुल का 75%
 

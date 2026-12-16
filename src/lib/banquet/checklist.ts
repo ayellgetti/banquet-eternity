@@ -77,6 +77,7 @@ export const BANQUET_PAYMENT_PARTICULARS: readonly PaymentOption[] = [
   { slug: "full-final", name: "Full and Final" },
   { slug: "decoration", name: "Decoration" },
   { slug: "hall-rent", name: "Hall Rent" },
+  { slug: "dj", name: "DJ" },
   { slug: "extra", name: "Extra Charges" },
   { slug: "balance", name: "Balance Due" },
 ] as const;
@@ -98,6 +99,34 @@ export type WhatsAppMenuLine = {
   item: string;
   requirement: string;
 };
+
+export type Settlement = {
+  totalAmount: string;
+  discountValue: string;
+  discountType: "amount" | "percent";
+  adjustment: string;
+  extraPlates: string;
+  /** Per-plate price of the extra plates. */
+  extraRate: string;
+};
+
+/** Balance = total + extra plates - discount - adjustment (final settlement) - payments received. */
+export function paymentSummary(s: Settlement, payments: readonly { amount: string }[]) {
+  const total = Number(s.totalAmount) || 0;
+  const extra = (Number(s.extraPlates) || 0) * (Number(s.extraRate) || 0);
+  const raw = Number(s.discountValue) || 0;
+  const discount = s.discountType === "percent" ? Math.round((total + extra) * raw) / 100 : raw;
+  const adjustment = Number(s.adjustment) || 0;
+  const paid = payments.reduce((sum, row) => sum + (Number(row.amount) || 0), 0);
+  return {
+    total,
+    extra,
+    discount,
+    adjustment,
+    paid,
+    balance: total + extra - discount - adjustment - paid,
+  };
+}
 
 export type WhatsAppPaymentLine = {
   particular: string;
@@ -133,7 +162,7 @@ export type WhatsAppHandoverDraft = {
   guests: string;
   menu: readonly WhatsAppMenuLine[];
   decoration: string;
-  totalAmount: string;
+  settlement: Settlement;
   payments: readonly WhatsAppPaymentLine[];
   staff: readonly WhatsAppStaffLine[];
   orders: readonly WhatsAppOrderLine[];
@@ -185,7 +214,7 @@ function menuLines(menu: readonly WhatsAppMenuLine[], tr: Tr): string[] {
 
 function paymentLines(
   payments: readonly WhatsAppPaymentLine[],
-  totalAmount: string,
+  settlement: Settlement,
   tr: Tr,
 ): string[] {
   const lines: string[] = [];
@@ -199,14 +228,17 @@ function paymentLines(
     const suffix = remarks ? ` — ${remarks}` : "";
     lines.push(`• ${particular}${bits ? `: ${bits}` : ""}${suffix}`);
   }
-  const total = Number(totalAmount) || 0;
-  if (total) {
-    const paid = payments.reduce((sum, row) => sum + (Number(row.amount) || 0), 0);
-    lines.push(
-      `${tr("Total Amount")}: ₹${total}`,
-      `${tr("Paid")}: ₹${paid}`,
-      `*${tr("Balance Due")}: ₹${total - paid}*`,
-    );
+  const sum = paymentSummary(settlement, payments);
+  if (sum.total || sum.extra) {
+    lines.push(`${tr("Total Amount")}: ₹${sum.total}`);
+    if (sum.extra) {
+      lines.push(
+        `${tr("Extra Plates")}: ${settlement.extraPlates} × ₹${settlement.extraRate} = ₹${sum.extra}`,
+      );
+    }
+    if (sum.discount) lines.push(`${tr("Discount")}: ₹${sum.discount}`);
+    if (sum.adjustment) lines.push(`${tr("Adjustment")}: ₹${sum.adjustment}`);
+    lines.push(`${tr("Paid")}: ₹${sum.paid}`, `*${tr("Balance Due")}: ₹${sum.balance}*`);
   }
   return lines;
 }
@@ -266,7 +298,7 @@ export function buildWhatsAppHandoverMessage(
     [`*${tr("Event Details")}*`, ...header].join("\n"),
     section("Menu", menuLines(draft.menu, tr), tr),
     section("Decoration", draft.decoration, tr),
-    section("Payment", paymentLines(draft.payments, draft.totalAmount, tr), tr),
+    section("Payment", paymentLines(draft.payments, draft.settlement, tr), tr),
     section("Staff", staffLines(draft.staff, tr), tr),
     section("Order Products", orderLines(draft.orders, tr), tr),
     section("Instructions", draft.instruction, tr),
@@ -413,6 +445,22 @@ export const BANQUET_CHECKLIST_CATEGORIES: readonly ChecklistCategory[] = [
           "Paneer Gold Coin (पनीर गोल्ड कॉइन)",
         ],
       },
+      {
+        name: "Non-Veg Starter",
+        items: [
+          "Chilly Chicken (चिली चिकन)",
+          "Chicken 65 (चिकन 65)",
+          "Ginger Chicken (जिंजर चिकन)",
+          "Garlic Chicken (गार्लिक चिकन)",
+          "Chicken Manchuria (चिकन मंचूरियन)",
+          "Chicken Lollypop (चिकन लॉलीपॉप)",
+          "Chicken 555 (चिकन 555)",
+          "Pepper Chicken (पेपर चिकन)",
+          "Cashew Chicken (काजू चिकन)",
+          "Chicken Pakodi (चिकन पकोड़ी)",
+          "Chicken Joint Fry (2) (चिकन जॉइंट फ्राई)",
+        ],
+      },
     ],
   },
   {
@@ -487,6 +535,18 @@ export const BANQUET_CHECKLIST_CATEGORIES: readonly ChecklistCategory[] = [
           "Hara Kanda Sabzi (हरा कांदा सब्ज़ी)",
         ],
       },
+      {
+        name: "Non-Veg Main Course",
+        items: [
+          "Chicken Fry (चिकन फ्राई)",
+          "Chicken Curry (चिकन करी)",
+          "Chicken Kheema Curry (चिकन कीमा करी)",
+          "Chicken Moghalai (चिकन मुगलई)",
+          "Chicken Liver Fry (चिकन लिवर फ्राई)",
+          "Boneless Chicken Curry (बोनलेस चिकन करी)",
+          "Boneless Chicken Fry (बोनलेस चिकन फ्राई)",
+        ],
+      },
     ],
   },
   {
@@ -545,6 +605,7 @@ export const BANQUET_CHECKLIST_CATEGORIES: readonly ChecklistCategory[] = [
       "Peas Pulav (पीज़ पुलाव)",
       "Tava Pulav (तवा पुलाव)",
       "Veg Biryani (वेज बिरयानी)",
+      "Chicken Biryani (चिकन बिरयानी)",
       "Gujarati Khichdi (गुजराती खिचड़ी)",
     ],
   },

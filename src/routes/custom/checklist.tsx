@@ -14,6 +14,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { PLATE_PACKAGES } from "@/lib/pricing";
 import { NativeSelect, SearchableSelect, type SearchableGroup } from "@/components/banquet/selects";
 import { copyToClipboard } from "@/lib/banquet/clipboard";
 import { formatDate } from "@/lib/banquet/common";
@@ -37,8 +38,10 @@ import {
   packageRowCount,
   packagedCategories,
   paymentOptionName,
+  paymentSummary,
   whatsAppHandoverUrl,
   type ChecklistCategory,
+  type Settlement,
   type WhatsAppHandoverDraft,
 } from "@/lib/banquet/checklist";
 import { MessageLangPicker } from "@/components/banquet/message-lang-picker";
@@ -322,7 +325,14 @@ function BanquetChecklist() {
   const [staff, setStaff] = useState<Record<string, StaffRow>>(emptyStaff);
   const [decoration, setDecoration] = useState("");
   const [payments, setPayments] = useState<PaymentRow[]>(initialPayments);
-  const [totalAmount, setTotalAmount] = useState("");
+  const [settlement, setSettlement] = useState<Settlement>({
+    totalAmount: "",
+    discountValue: "",
+    discountType: "amount",
+    adjustment: "",
+    extraPlates: "",
+    extraRate: "",
+  });
   const [orders, setOrders] = useState<OrderRow[]>(() => [emptyOrderRow()]);
   const [instruction, setInstruction] = useState("");
   const [remarks, setRemarks] = useState("");
@@ -362,8 +372,13 @@ function BanquetChecklist() {
     setRows((current) => (current.length <= 1 ? current : current.filter((row) => row.id !== id)));
   };
 
-  const paidAmount = payments.reduce((sum, row) => sum + (Number(row.amount) || 0), 0);
-  const balanceDue = (Number(totalAmount) || 0) - paidAmount;
+  const packageRate =
+    PLATE_PACKAGES.find((p) => p.name === menuPackageBySlug(eventInfo.menuPackage)?.name)
+      ?.basePrice ?? 0;
+  // Extra plates are priced at the chosen menu package unless a rate is typed.
+  const effective = { ...settlement, extraRate: settlement.extraRate || String(packageRate || "") };
+  const summary = paymentSummary(effective, payments);
+  const setSettle = (patch: Partial<Settlement>) => setSettlement((s) => ({ ...s, ...patch }));
 
   const updatePayment = (id: string, patch: Partial<Omit<PaymentRow, "id">>) => {
     setPayments((current) => current.map((row) => (row.id === id ? { ...row, ...patch } : row)));
@@ -425,7 +440,7 @@ function BanquetChecklist() {
       requirement: row.requirement,
     })),
     decoration,
-    totalAmount,
+    settlement: effective,
     payments: payments.map((row) => ({
       particular: paymentOptionName(BANQUET_PAYMENT_PARTICULARS, row.particular),
       amount: row.amount,
@@ -868,27 +883,107 @@ function BanquetChecklist() {
                 {t("+ Add payment")}
               </Button>
             </div>
-            <div className="mt-3 grid gap-1 text-sm sm:max-w-xs sm:ml-auto">
+            <div className="mt-3 grid gap-1 text-sm sm:max-w-sm sm:ml-auto">
+              <div className="flex items-center justify-between gap-3">
+                <span className="font-medium">{t("Extra Plates")}</span>
+                <span className="flex gap-1 print:hidden">
+                  <Input
+                    id="extra-plates"
+                    type="number"
+                    min={0}
+                    value={settlement.extraPlates}
+                    onChange={(event) => setSettle({ extraPlates: event.target.value })}
+                    placeholder={t("Extra Plates")}
+                    aria-label={t("Extra Plates")}
+                    className={`${rowInputClass} w-20 text-right`}
+                  />
+                  <Input
+                    id="extra-rate"
+                    type="number"
+                    min={0}
+                    value={settlement.extraRate}
+                    onChange={(event) => setSettle({ extraRate: event.target.value })}
+                    placeholder={packageRate ? String(packageRate) : t("Rate per plate")}
+                    aria-label={t("Rate per plate")}
+                    className={`${rowInputClass} w-20 text-right`}
+                  />
+                </span>
+                <span className="hidden print:inline">
+                  {effective.extraPlates || 0} × ₹{effective.extraRate || 0} = ₹{summary.extra}
+                </span>
+              </div>
+              {Number(settlement.extraPlates) > 0 ? (
+                <div className="flex justify-between text-xs text-stone-600 print:text-black">
+                  <span>{t("Total plates")}</span>
+                  <span>{(Number(eventInfo.guests) || 0) + Number(settlement.extraPlates)}</span>
+                </div>
+              ) : null}
               <label className="flex items-center justify-between gap-3">
                 <span className="font-medium">{t("Total Amount")}</span>
                 <Input
                   id="total-amount"
                   type="number"
                   min={0}
-                  value={totalAmount}
-                  onChange={(event) => setTotalAmount(event.target.value)}
+                  value={settlement.totalAmount}
+                  onChange={(event) => setSettle({ totalAmount: event.target.value })}
                   placeholder={t("Total Amount")}
                   className={`${rowInputClass} w-32 text-right`}
                 />
-                <span className="hidden print:inline">₹{totalAmount || 0}</span>
+                <span className="hidden print:inline">₹{summary.total}</span>
+              </label>
+              <div className="flex items-center justify-between gap-3">
+                <span className="font-medium">{t("Discount")}</span>
+                <span className="flex gap-1 print:hidden">
+                  <Input
+                    id="discount-value"
+                    type="number"
+                    min={0}
+                    value={settlement.discountValue}
+                    onChange={(event) => setSettle({ discountValue: event.target.value })}
+                    placeholder={t("Discount")}
+                    aria-label={t("Discount")}
+                    className={`${rowInputClass} w-20 text-right`}
+                  />
+                  <NativeSelect
+                    id="discount-type"
+                    value={settlement.discountType}
+                    onChange={(value) =>
+                      setSettle({ discountType: value as Settlement["discountType"] })
+                    }
+                    className={`${selectClass} w-16`}
+                    aria-label={t("Discount type")}
+                  >
+                    <option value="amount">₹</option>
+                    <option value="percent">%</option>
+                  </NativeSelect>
+                </span>
+                <span className="hidden print:inline">
+                  {settlement.discountType === "percent" && settlement.discountValue
+                    ? `${settlement.discountValue}% = `
+                    : ""}
+                  ₹{summary.discount}
+                </span>
+              </div>
+              <label className="flex items-center justify-between gap-3">
+                <span className="font-medium">{t("Adjustment")}</span>
+                <Input
+                  id="adjustment"
+                  type="number"
+                  min={0}
+                  value={settlement.adjustment}
+                  onChange={(event) => setSettle({ adjustment: event.target.value })}
+                  placeholder={t("Final settlement")}
+                  className={`${rowInputClass} w-32 text-right`}
+                />
+                <span className="hidden print:inline">₹{summary.adjustment}</span>
               </label>
               <div className="flex justify-between">
                 <span>{t("Paid")}</span>
-                <span>₹{paidAmount}</span>
+                <span>₹{summary.paid}</span>
               </div>
               <div className="flex justify-between font-semibold text-amber-800 print:text-black">
                 <span>{t("Balance Due")}</span>
-                <span>₹{balanceDue}</span>
+                <span>₹{summary.balance}</span>
               </div>
             </div>
           </div>

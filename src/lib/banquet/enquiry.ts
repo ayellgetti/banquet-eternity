@@ -91,7 +91,7 @@ export const BANQUET_MENUS: readonly BanquetMenuOption[] = [
     badge: "🥉",
     price: "₹700",
     items: [
-      "🥤1 Drink",
+      "🥤1 Welcome drink",
       "🥟1 Starter",
       "🍛1 Main Course",
       "🫓Puri",
@@ -106,7 +106,7 @@ export const BANQUET_MENUS: readonly BanquetMenuOption[] = [
     badge: "🥈",
     price: "₹850",
     items: [
-      "🥤1 Drink",
+      "🥤1 Welcome drink",
       "🥟1 Starter",
       "🍛2 Main Course",
       "🫓Puri & Phulka",
@@ -122,7 +122,7 @@ export const BANQUET_MENUS: readonly BanquetMenuOption[] = [
     badge: "🥇",
     price: "₹1000",
     items: [
-      "🥤2 Drinks",
+      "🥤2 Welcome drinks",
       "🥟2 Starters",
       "🍛2 Main Course",
       "🫓2 Breads",

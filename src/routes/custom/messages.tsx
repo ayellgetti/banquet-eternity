@@ -119,6 +119,8 @@ function ReadyMessages() {
               className={cn(
                 "rounded-2xl border border-amber-200 bg-amber-50/60 p-4",
                 message.wide && "md:col-span-2",
+                // keeps it under Optional Decorations in the two-column layout
+                message.id === "package-includes" && "md:col-start-2",
               )}
             >
               <div className="flex items-center justify-between gap-3">

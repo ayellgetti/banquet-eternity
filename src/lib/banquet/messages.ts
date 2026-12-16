@@ -516,6 +516,94 @@ ${SITE_URL}/menu-catalog
     ),
   },
   {
+    id: "event-details",
+    title: "Event Details",
+    text: inLanguages(
+      `*Event Details*
+Client:
+Mobile No:
+Event:
+Date:
+Time:
+Guests:
+Menu:
+Additional Hour Charges:
+----
+*Breakfast:*
+Any Two (Items): (Poha / Upma / Idli-Wada / Dosa)
+Hot Beverage: Tea / Coffee
+----
+*Lunch:*
+🥤 Drink:
+🍛 Main Course:
+🫓 Indian Bread:
+🍚 Rice:
+🥣 Dal:
+🍨 Sweet:
+----
+*Snack (Complimentary)*
+Two Items: Biscuit / 🥟 Starter
+Hot Beverage: Tea / Coffee
+----
+*Dinner:*
+Any Three (Items): Fast Food Menu (Pav Bhaji / Tawa Pulao / Dosa / Pasta / Pizza / Chinese)
+----
+Hall Rent:
+----
+*Decoration:*
+----
+*Payment*
+Advance received:
+----
+*Additional*
+DJ:
+Urli:
+----
+Total:`,
+      `*कार्यक्रम का विवरण*
+ग्राहक:
+मोबाइल नंबर:
+कार्यक्रम:
+तारीख:
+समय:
+मेहमान:
+मेन्यू:
+अतिरिक्त घंटे का शुल्क:
+----
+*नाश्ता:*
+कोई दो (आइटम): (पोहा / उपमा / इडली-वड़ा / डोसा)
+गरम पेय: चाय / कॉफ़ी
+----
+*दोपहर का भोजन:*
+🥤 ड्रिंक:
+🍛 मेन कोर्स:
+🫓 रोटी / पूरी:
+🍚 चावल:
+🥣 दाल:
+🍨 मिठाई:
+----
+*स्नैक (मुफ़्त)*
+दो आइटम: बिस्किट / 🥟 स्टार्टर
+गरम पेय: चाय / कॉफ़ी
+----
+*रात का भोजन:*
+कोई तीन (आइटम): फ़ास्ट फ़ूड मेन्यू (पाव भाजी / तवा पुलाव / डोसा / पास्ता / पिज़्ज़ा / चाइनीज़)
+----
+हॉल का किराया:
+----
+*सजावट:*
+----
+*भुगतान*
+एडवांस मिला:
+----
+*अतिरिक्त*
+डीजे:
+उर्ली:
+----
+कुल:`,
+    ),
+  },
+  {
     id: "booking-confirmed",
     title: "Booking Confirmation",
     text: inLanguages(

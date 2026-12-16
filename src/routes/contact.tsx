@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
 import { canonicalLinks, shareImageMeta } from "@/lib/site";
 import { Section } from "@/components/Section";
 import { Phone, Clock, Instagram, MapPin } from "lucide-react";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { toast } from "sonner";
+import { ENQUIRY_WHATSAPP, openWhatsApp } from "@/lib/whatsapp";
 import { SOCIAL_LINKS } from "@/components/SiteFooter";
 import { VenuesSection } from "@/components/VenueLocations";
 import { HERITAGE_YEARS_BORIVALI } from "@/lib/maps";
@@ -39,7 +39,6 @@ export const Route = createFileRoute("/contact")({
 });
 
 function Contact() {
-  const [submitting, setSubmitting] = useState(false);
   return (
     <>
       <Section
@@ -187,12 +186,27 @@ function Contact() {
               className="bg-card p-6 md:p-8 rounded-2xl shadow-[var(--shadow-soft)] border border-border h-fit"
               onSubmit={(e) => {
                 e.preventDefault();
-                setSubmitting(true);
-                setTimeout(() => {
-                  (e.target as HTMLFormElement).reset();
-                  setSubmitting(false);
-                  toast.success("Message sent!", { description: "We'll get back to you shortly." });
-                }, 600);
+                const form = e.currentTarget;
+                const data = new FormData(form);
+                const get = (k: string) => String(data.get(k) ?? "").trim() || "-";
+                const text = [
+                  "*New message — Eternity Banquet*",
+                  `Name: ${get("name")}`,
+                  `Phone: ${get("phone")}`,
+                  `Email: ${get("email")}`,
+                  `Subject: ${get("subject")}`,
+                  `Message: ${get("message")}`,
+                ].join("\n");
+                if (!openWhatsApp(text)) {
+                  toast.error("Couldn't open WhatsApp", {
+                    description: `Please allow pop-ups, or call us on +${ENQUIRY_WHATSAPP.slice(2)}.`,
+                  });
+                  return;
+                }
+                form.reset();
+                toast.success("Almost done!", {
+                  description: "Press Send in WhatsApp to deliver your message.",
+                });
               }}
             >
               <h3 className="text-xl font-semibold text-primary mb-1">Send us a message</h3>
@@ -229,12 +243,8 @@ function Contact() {
                 />
               </div>
               <div className="mt-6 flex justify-end">
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="btn-hero disabled:opacity-60"
-                >
-                  {submitting ? "Sending..." : "Send Message"}
+                <button type="submit" className="btn-hero">
+                  Send Message
                 </button>
               </div>
             </form>

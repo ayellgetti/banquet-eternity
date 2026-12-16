@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Copy, FileText, Link2 } from "lucide-react";
+import { Copy, FileText, Images, Link2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { AppShell } from "@/components/banquet/app-shell";
@@ -20,25 +20,55 @@ export const Route = createFileRoute("/custom/messages")({
   component: ReadyMessages,
 });
 
-const MENU_PDF_PATH = "/Eternity-Menu.pdf";
-const MENU_PDF_NAME = "Eternity Banquet Menu.pdf";
+const MENU_PDFS = [
+  {
+    id: "menu-pdf",
+    title: "Menu PDF",
+    hint: "Tap to view · 2 pages",
+    path: "/Eternity-Menu.pdf",
+    name: "Eternity Banquet Menu",
+  },
+  {
+    id: "nonveg-menu-pdf",
+    title: "Non-Veg Menu PDF",
+    hint: "Tap to view · 1 page",
+    path: "/Eternity-NonVeg-Menu.pdf",
+    name: "Eternity Banquet Non-Veg Menu",
+  },
+] as const;
 
-/** Sends the PDF file itself through the phone's share sheet (pick WhatsApp); falls back to a link. */
-async function shareMenuPdf() {
-  const url = new URL(MENU_PDF_PATH, window.location.origin).href;
+type MenuPdf = (typeof MENU_PDFS)[number];
+
+const MENU_LINKS = [
+  { title: "Menu Catalog", url: "/menu-catalog" },
+  { title: "Menu Packages", url: "/packages" },
+] as const;
+
+const HALL_PHOTOS = ["/hall/eternity-hall-stage.jpg", "/hall/eternity-hall-seating.jpg"];
+const GALLERY_PATH = "/gallery";
+
+/** Sends the files themselves through the phone's share sheet (pick WhatsApp); falls back to a link. */
+async function shareFiles(paths: readonly string[], title: string, linkPath: string) {
   try {
-    const blob = await (await fetch(MENU_PDF_PATH)).blob();
-    const file = new File([blob], MENU_PDF_NAME, { type: "application/pdf" });
-    if (navigator.canShare?.({ files: [file] })) {
-      await navigator.share({ files: [file], title: "Eternity Banquet Menu" });
+    const files = await Promise.all(
+      paths.map(async (path) => {
+        const response = await fetch(path);
+        if (!response.ok) throw new Error(`Missing file: ${path}`);
+        const blob = await response.blob();
+        return new File([blob], path.split("/").pop()!, { type: blob.type });
+      }),
+    );
+    if (navigator.canShare?.({ files })) {
+      await navigator.share({ files, title });
       return;
     }
   } catch (error) {
     if ((error as Error).name === "AbortError") return; // user closed the share sheet
   }
   // Desktop browsers cannot attach files to WhatsApp: send the link instead.
+  const url = new URL(linkPath, window.location.origin).href;
   window.open(
-    `https://wa.me/?text=${encodeURIComponent(`Eternity Banquet Menu: ${url}`)}`,
+    `https://wa.me/?text=${encodeURIComponent(`${title}: ${url}`)}`,
     "_blank",
     "noopener,noreferrer",
   );
@@ -51,9 +81,9 @@ function ReadyMessages() {
     else toast.error(t("Unable to copy message"));
   };
 
-  const copyMenuLink = async () => {
-    const url = new URL(MENU_PDF_PATH, window.location.origin).href;
-    if (await copyToClipboard(url)) toast.success(t("Menu link copied"));
+  const copyLink = async (path: string, done: string) => {
+    const url = new URL(path, window.location.origin).href;
+    if (await copyToClipboard(url)) toast.success(t(done));
     else toast.error(t("Unable to copy link"));
   };
 
@@ -70,24 +100,86 @@ function ReadyMessages() {
           </div>
         </div>
 
+        {MENU_PDFS.map((pdf) => (
+          <section
+            key={pdf.id}
+            aria-labelledby={`${pdf.id}-title`}
+            className="flex flex-col gap-3 rounded-2xl border border-amber-200 bg-amber-50/60 p-4 sm:flex-row sm:items-center"
+          >
+            <a
+              href={pdf.path}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-w-0 flex-1 items-center gap-3"
+            >
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-amber-700">
+                <FileText className="h-5 w-5" />
+              </span>
+              <span className="min-w-0">
+                <span id={`${pdf.id}-title`} className="block font-semibold text-amber-800">
+                  {t(pdf.title)}
+                </span>
+                <span className="block text-sm text-stone-500">{t(pdf.hint)}</span>
+              </span>
+            </a>
+            <div className="flex gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                className="h-11 flex-1 rounded-full border-amber-200 px-4 sm:flex-none"
+                onClick={() => void copyLink(pdf.path, "Menu link copied")}
+              >
+                <Link2 className="h-4 w-4" />
+                {t("Copy link")}
+              </Button>
+              <Button
+                type="button"
+                className="h-11 flex-1 rounded-full bg-amber-400 px-4 font-semibold text-stone-900 hover:bg-amber-500 sm:flex-none"
+                onClick={() => void shareFiles([pdf.path], pdf.name, pdf.path)}
+              >
+                <FileText className="h-4 w-4" />
+                {t("Send PDF")}
+              </Button>
+            </div>
+          </section>
+        ))}
+
+        {MENU_LINKS.map((link) => (
+          <section
+            key={link.url}
+            aria-label={t(link.title)}
+            className="flex items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50/60 p-4"
+          >
+            <a
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-h-11 min-w-0 flex-1 items-center font-semibold text-amber-800 underline"
+            >
+              {t(link.title)}
+            </a>
+            <Button
+              type="button"
+              variant="outline"
+              className="h-11 shrink-0 rounded-full border-amber-200 px-4"
+              onClick={() => void copyLink(link.url, "Menu link copied")}
+            >
+              <Link2 className="h-4 w-4" />
+              {t("Copy link")}
+            </Button>
+          </section>
+        ))}
+
         <section
-          aria-labelledby="menu-pdf-title"
+          aria-labelledby="hall-photos-title"
           className="flex flex-col gap-3 rounded-2xl border border-amber-200 bg-amber-50/60 p-4 sm:flex-row sm:items-center"
         >
-          <a
-            href={MENU_PDF_PATH}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex min-w-0 flex-1 items-center gap-3"
-          >
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-amber-700">
-              <FileText className="h-5 w-5" />
-            </span>
-            <span className="min-w-0">
-              <span id="menu-pdf-title" className="block font-semibold text-amber-800">
-                {t("Menu PDF")}
-              </span>
-              <span className="block text-sm text-stone-500">{t("Tap to view · 2 pages")}</span>
+          <a href={GALLERY_PATH} target="_blank" className="flex min-w-0 flex-1 items-center gap-3">
+            {HALL_PHOTOS.map((photo) => (
+              <img key={photo} src={photo} alt="" className="h-11 w-16 rounded-xl object-cover" />
+            ))}
+            <span id="hall-photos-title" className="block font-semibold text-amber-800">
+              {t("Hall Photos")}
             </span>
           </a>
           <div className="flex gap-2">
@@ -95,7 +187,7 @@ function ReadyMessages() {
               type="button"
               variant="outline"
               className="h-11 flex-1 rounded-full border-amber-200 px-4 sm:flex-none"
-              onClick={() => void copyMenuLink()}
+              onClick={() => void copyLink(GALLERY_PATH, "Gallery link copied")}
             >
               <Link2 className="h-4 w-4" />
               {t("Copy link")}
@@ -103,10 +195,12 @@ function ReadyMessages() {
             <Button
               type="button"
               className="h-11 flex-1 rounded-full bg-amber-400 px-4 font-semibold text-stone-900 hover:bg-amber-500 sm:flex-none"
-              onClick={() => void shareMenuPdf()}
+              onClick={() =>
+                void shareFiles(HALL_PHOTOS, "Eternity Banquet Hall Photos", GALLERY_PATH)
+              }
             >
-              <FileText className="h-4 w-4" />
-              {t("Send PDF")}
+              <Images className="h-4 w-4" />
+              {t("Send photos")}
             </Button>
           </div>
         </section>

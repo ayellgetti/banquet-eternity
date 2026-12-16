@@ -119,7 +119,7 @@ function Home() {
             {
               icon: Utensils,
               t: "In-house Catering",
-              d: "Multi-cuisine menus crafted by experienced chefs — vegetarian, Jain & live counters.",
+              d: "Multi-cuisine menus crafted by experienced chefs — vegetarian, Jain & live counters. Catering and parcel available on order.",
             },
             {
               icon: Music,

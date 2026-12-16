@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as TestimonialsRouteImport } from './routes/testimonials'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as PackagesRouteImport } from './routes/packages'
+import { Route as MenuCatalogRouteImport } from './routes/menu-catalog'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as EnquiryRouteImport } from './routes/enquiry'
@@ -43,6 +44,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const PackagesRoute = PackagesRouteImport.update({
   id: '/packages',
   path: '/packages',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MenuCatalogRoute = MenuCatalogRouteImport.update({
+  id: '/menu-catalog',
+  path: '/menu-catalog',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GalleryRoute = GalleryRouteImport.update({
@@ -141,6 +147,7 @@ export interface FileRoutesByFullPath {
   '/enquiry': typeof EnquiryRoute
   '/events': typeof EventsRoute
   '/gallery': typeof GalleryRoute
+  '/menu-catalog': typeof MenuCatalogRoute
   '/packages': typeof PackagesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/testimonials': typeof TestimonialsRoute
@@ -163,6 +170,7 @@ export interface FileRoutesByTo {
   '/enquiry': typeof EnquiryRoute
   '/events': typeof EventsRoute
   '/gallery': typeof GalleryRoute
+  '/menu-catalog': typeof MenuCatalogRoute
   '/packages': typeof PackagesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/testimonials': typeof TestimonialsRoute
@@ -186,6 +194,7 @@ export interface FileRoutesById {
   '/enquiry': typeof EnquiryRoute
   '/events': typeof EventsRoute
   '/gallery': typeof GalleryRoute
+  '/menu-catalog': typeof MenuCatalogRoute
   '/packages': typeof PackagesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/testimonials': typeof TestimonialsRoute
@@ -210,6 +219,7 @@ export interface FileRouteTypes {
     | '/enquiry'
     | '/events'
     | '/gallery'
+    | '/menu-catalog'
     | '/packages'
     | '/sitemap.xml'
     | '/testimonials'
@@ -232,6 +242,7 @@ export interface FileRouteTypes {
     | '/enquiry'
     | '/events'
     | '/gallery'
+    | '/menu-catalog'
     | '/packages'
     | '/sitemap.xml'
     | '/testimonials'
@@ -254,6 +265,7 @@ export interface FileRouteTypes {
     | '/enquiry'
     | '/events'
     | '/gallery'
+    | '/menu-catalog'
     | '/packages'
     | '/sitemap.xml'
     | '/testimonials'
@@ -277,6 +289,7 @@ export interface RootRouteChildren {
   EnquiryRoute: typeof EnquiryRoute
   EventsRoute: typeof EventsRoute
   GalleryRoute: typeof GalleryRoute
+  MenuCatalogRoute: typeof MenuCatalogRoute
   PackagesRoute: typeof PackagesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TestimonialsRoute: typeof TestimonialsRoute
@@ -311,6 +324,13 @@ declare module '@tanstack/react-router' {
       path: '/packages'
       fullPath: '/packages'
       preLoaderRoute: typeof PackagesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/menu-catalog': {
+      id: '/menu-catalog'
+      path: '/menu-catalog'
+      fullPath: '/menu-catalog'
+      preLoaderRoute: typeof MenuCatalogRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gallery': {
@@ -445,6 +465,7 @@ const rootRouteChildren: RootRouteChildren = {
   EnquiryRoute: EnquiryRoute,
   EventsRoute: EventsRoute,
   GalleryRoute: GalleryRoute,
+  MenuCatalogRoute: MenuCatalogRoute,
   PackagesRoute: PackagesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TestimonialsRoute: TestimonialsRoute,

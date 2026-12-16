@@ -9,8 +9,6 @@ import {
   COMMON_PLATE_ITEMS,
   DECOR_OPTIONS,
   HALL_RENT,
-  PACKAGE_OFFER,
-  LIVE_COUNTER_RULES,
   MENU_CATEGORY_ORDER,
   PACKAGE_INCLUDES,
   PLATE_PACKAGES,
@@ -81,16 +79,31 @@ function PriceTable({
 }
 
 function PackageCard({ pkg }: { pkg: (typeof PLATE_PACKAGES)[number] }) {
-  const categories = sortPackageCategories(Object.keys(pkg.limits));
+  const isCustom = pkg.basePrice === 0;
+  // Fixed packages list dish counts; the custom one lists the rate of every category.
+  const rows: [string, string | number][] = isCustom
+    ? MENU_CATEGORY_ORDER.map((cat) => [cat, formatInr(CATEGORY_EXTRA_PRICES[cat])])
+    : sortPackageCategories(Object.keys(pkg.limits)).map((cat) => [
+        cat,
+        pkg.limits[cat as keyof typeof pkg.limits] ?? 0,
+      ]);
 
   return (
     <article
       className={cn(
         "flex flex-col rounded-2xl border bg-card shadow-[var(--shadow-soft)] overflow-hidden h-full",
+        // full-width horizontal card under the three fixed packages
+        isCustom && "md:col-span-3 md:flex-row",
         pkg.highlight ? "border-accent ring-1 ring-accent/30" : "border-border",
       )}
     >
-      <div className="border-b border-border bg-secondary/30 px-5 py-5 text-center">
+      <div
+        className={cn(
+          "border-b border-border bg-secondary/30 px-5 py-5 text-center",
+          isCustom &&
+            "md:flex md:w-64 md:shrink-0 md:flex-col md:justify-center md:border-b-0 md:border-r",
+        )}
+      >
         {pkg.highlight && (
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-text mb-2">
             Most Popular
@@ -101,11 +114,6 @@ function PackageCard({ pkg }: { pkg: (typeof PLATE_PACKAGES)[number] }) {
         <p className="mt-3 font-display text-2xl font-bold text-gold-text">
           {pkg.basePrice > 0 ? (
             <>
-              {pkg.listPrice && (
-                <span className="mr-2 text-base font-medium text-muted-foreground line-through">
-                  {formatInr(pkg.listPrice)}
-                </span>
-              )}
               {formatInr(pkg.basePrice)}
               <span className="text-base font-medium text-muted-foreground">/plate</span>
             </>
@@ -113,40 +121,26 @@ function PackageCard({ pkg }: { pkg: (typeof PLATE_PACKAGES)[number] }) {
             "Custom pricing"
           )}
         </p>
-        {pkg.listPrice && (
-          <p className="mt-1 text-xs font-semibold uppercase tracking-[0.15em] text-gold-text">
-            {PACKAGE_OFFER.percent}% off
-          </p>
-        )}
         <p className="text-xs text-muted-foreground mt-2">Minimum {pkg.minPax} guests</p>
       </div>
 
       <div className="flex-1 p-5 space-y-4">
-        {categories.length > 0 ? (
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-gold-text mb-2">
-              Menu includes
-            </p>
-            <ul className="space-y-1.5">
-              {categories.map((cat) => (
-                <li
-                  key={cat}
-                  className="flex items-center justify-between gap-2 rounded-lg border border-border/80 bg-background px-3 py-2 text-sm"
-                >
-                  <span>{cat}</span>
-                  <span className="font-semibold tabular-nums text-primary">
-                    {pkg.limits[cat as keyof typeof pkg.limits]}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : (
-          <p className="text-sm text-muted-foreground leading-relaxed">
-            Pick any dishes from our full menu — each item is charged at its category rate below.
-            Hall rent, chairs and decoration are quoted separately.
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.15em] text-gold-text mb-2">
+            {isCustom ? "Rate per plate" : "Menu includes"}
           </p>
-        )}
+          <ul className={cn("grid gap-1.5", isCustom && "sm:grid-cols-2 lg:grid-cols-4")}>
+            {rows.map(([name, value]) => (
+              <li
+                key={name}
+                className="flex items-center justify-between gap-2 rounded-lg border border-border/80 bg-background px-3 py-2 text-sm"
+              >
+                <span>{name}</span>
+                <span className="font-semibold tabular-nums text-primary">{value}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         {pkg.extras?.map((extra) => (
           <p
@@ -162,11 +156,6 @@ function PackageCard({ pkg }: { pkg: (typeof PLATE_PACKAGES)[number] }) {
 }
 
 function Packages() {
-  const categoryRates = MENU_CATEGORY_ORDER.map((cat) => ({
-    name: cat,
-    price: `${formatInr(CATEGORY_EXTRA_PRICES[cat])}/plate`,
-  }));
-
   const hallSlotRows = TIME_SLOTS.map((slot) => ({
     name: slot.label,
     price: formatInr(HALL_RENT.ratePerHour * slot.hours),
@@ -182,7 +171,7 @@ function Packages() {
         subtitle="Premium per-plate packages with hall rent and chairs included. Decoration is not included and is charged separately — plus optional décor, stage upgrades and add-on services."
         center
       >
-        <div className="flex justify-center mb-8">
+        <div className="flex flex-wrap justify-center gap-3 mb-3">
           <a
             href="/Eternity-Menu.pdf"
             target="_blank"
@@ -192,6 +181,9 @@ function Packages() {
             Download full menu (PDF)
           </a>
         </div>
+        <p className="text-center font-semibold text-primary mb-8">
+          We also serve catering and parcel on order.
+        </p>
         <Alert className="max-w-4xl mx-auto text-left border-accent/35 bg-secondary/50 rounded-xl">
           <Info className="size-4 text-accent" aria-hidden />
           <AlertTitle className="font-display text-base">How our packages work</AlertTitle>
@@ -203,7 +195,6 @@ function Packages() {
               and is charged separately, along with any add-ons or dishes beyond your package
               limits.
             </p>
-            <p className="font-semibold text-foreground">{PACKAGE_OFFER.label}</p>
             <p>
               <strong className="text-foreground">Elite</strong> lets you build a custom menu at
               category rates. Hall rent and decoration are quoted separately for Elite bookings.
@@ -222,7 +213,7 @@ function Packages() {
           <h2 className="font-display text-3xl md:text-4xl font-bold text-primary text-center mb-8">
             Premium plate packages
           </h2>
-          <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-6">
+          <div className="grid md:grid-cols-3 gap-6">
             {PLATE_PACKAGES.map((pkg) => (
               <PackageCard key={pkg.id} pkg={pkg} />
             ))}
@@ -261,17 +252,6 @@ function Packages() {
           </div>
         </div>
       </section>
-
-      <Section eyebrow="Menu-only pricing" title="Elite category rates">
-        <div className="grid lg:grid-cols-2 gap-8">
-          <PriceTable
-            title="Per-plate category rates"
-            note="For Elite custom menus, or extra dishes beyond your package limit."
-            rows={categoryRates}
-          />
-          <PriceTable title="Live counter pricing" rows={LIVE_COUNTER_RULES} />
-        </div>
-      </Section>
 
       <section className="bg-secondary py-16">
         <div className="container-x space-y-8">

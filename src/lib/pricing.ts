@@ -36,10 +36,8 @@ export const MENU_CATEGORY_ORDER: MenuCategory[] = [
 export type PlatePackage = {
   id: string;
   name: string;
-  /** Price per plate after the offer discount (what the guest pays). */
+  /** Price per plate (0 = custom). */
   basePrice: number;
-  /** Original per-plate price before the offer discount. */
-  listPrice?: number;
   minPax: number;
   tagline: string;
   limits: Partial<Record<MenuCategory, number>>;
@@ -47,18 +45,11 @@ export type PlatePackage = {
   highlight?: boolean;
 };
 
-/** Current promotion, per the printed menu. */
-export const PACKAGE_OFFER = {
-  percent: 10,
-  label: "Special Offer · Flat 10% OFF on all packages",
-} as const;
-
 export const PLATE_PACKAGES: PlatePackage[] = [
   {
     id: "plate-bronze",
     name: "Bronze",
-    listPrice: 700,
-    basePrice: 630,
+    basePrice: 700,
     minPax: 100,
     tagline: "Essential wedding plate",
     limits: {
@@ -75,8 +66,7 @@ export const PLATE_PACKAGES: PlatePackage[] = [
   {
     id: "plate-silver",
     name: "Silver",
-    listPrice: 850,
-    basePrice: 765,
+    basePrice: 850,
     minPax: 100,
     tagline: "Popular choice with farsan",
     limits: {
@@ -95,8 +85,7 @@ export const PLATE_PACKAGES: PlatePackage[] = [
   {
     id: "plate-gold",
     name: "Gold",
-    listPrice: 1000,
-    basePrice: 900,
+    basePrice: 1000,
     minPax: 100,
     tagline: "Premium spread",
     limits: {

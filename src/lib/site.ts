@@ -70,7 +70,7 @@ export const venueSchema = (v: (typeof VENUES)[number]) => {
     url: `${SITE_URL}${VENUE_PATH[v.id]}`,
     image: `${SITE_URL}/decor/hero.webp`,
     telephone: PHONE,
-    priceRange: "₹630–₹1,000 per plate",
+    priceRange: "₹700–₹1,000 per plate",
     maximumAttendeeCapacity: CAPACITY_MAX[v.id],
     areaServed: [seo.area, "Mumbai"],
     hasMap: v.mapsUrl,

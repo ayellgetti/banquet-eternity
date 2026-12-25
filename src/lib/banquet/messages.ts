@@ -380,6 +380,83 @@ https://drive.google.com/drive/folders/1y2loiDxlNM4ai38pDwFGyy52XPCEr4E6?usp=sha
     ),
   },
   {
+    id: "faq",
+    title: "Frequently Asked Questions",
+    wide: true,
+    text: inLanguages(
+      `❓ *ETERNITY BANQUET – FAQs*
+
+*1. What types of events can be hosted?*
+Weddings, receptions, engagements, haldi, birthdays, anniversaries, baby showers, corporate events and other celebrations.
+
+*2. How can I check availability?*
+Send us your event date, event type and guest count here, or call 9930413300 / 9930143300.
+
+*3. How can I book?*
+Visit the venue, choose your package and pay the booking amount of ₹11,000 to confirm your date.
+Enquire online: ${SITE_URL}/enquiry
+
+*4. Do you provide catering?*
+Yes. Bronze ₹700, Silver ₹850 and Gold ₹1,000 per plate (minimum 100 guests). Catering and parcel are also available on order.
+
+*5. Can we customize the menu?*
+Yes, as per your taste and budget. See all dishes: ${SITE_URL}/menu-catalog
+
+*6. Do you provide decoration?*
+Yes. Basic stage decoration is included in the package. Theme decoration is available at extra charge.
+
+*7. Is parking available?*
+Packages include 2 parking spaces. Valet parking can be added for ₹8,000.
+
+*8. Do you have packages for different budgets?*
+Yes. Share your date, guest count and budget, and we will suggest the right package: ${SITE_URL}/packages
+
+*9. How much advance payment is required?*
+₹11,000 at booking, 50% of the total 15 days before, 75% of the total 7 days before, and full payment before the event starts.
+
+*10. Can I visit before booking?*
+Absolutely! Tell us a convenient time and we will show you the venue.
+🗺️ https://maps.app.goo.gl/HheP6zr9LLzHH3M56
+
+Still have questions? Just reply here, we are happy to help! 😊`,
+      `❓ *इटरनिटी बैंक्वेट – अक्सर पूछे जाने वाले सवाल*
+
+*1. यहाँ कौन-से कार्यक्रम हो सकते हैं?*
+शादी, रिसेप्शन, सगाई, हल्दी, जन्मदिन, सालगिरह, बेबी शॉवर, कॉर्पोरेट कार्यक्रम और अन्य उत्सव।
+
+*2. तारीख उपलब्ध है या नहीं, कैसे पता करें?*
+कार्यक्रम की तारीख, प्रकार और मेहमानों की संख्या यहाँ भेजें, या 9930413300 / 9930143300 पर कॉल करें।
+
+*3. बुकिंग कैसे करें?*
+हॉल देखें, पैकेज चुनें और ₹11,000 बुकिंग राशि देकर अपनी तारीख पक्की करें।
+ऑनलाइन पूछताछ: ${SITE_URL}/enquiry
+
+*4. क्या केटरिंग मिलती है?*
+हाँ। ब्रॉन्ज़ ₹700, सिल्वर ₹850 और गोल्ड ₹1,000 प्रति प्लेट (कम से कम 100 मेहमान)। ऑर्डर पर केटरिंग और पार्सल भी उपलब्ध।
+
+*5. क्या मेन्यू बदल सकते हैं?*
+हाँ, अपने स्वाद और बजट के हिसाब से। सभी व्यंजन देखें: ${SITE_URL}/menu-catalog
+
+*6. क्या सजावट मिलती है?*
+हाँ। बेसिक स्टेज सजावट पैकेज में शामिल है। थीम सजावट अतिरिक्त शुल्क पर उपलब्ध है।
+
+*7. क्या पार्किंग है?*
+पैकेज में 2 पार्किंग की जगह शामिल हैं। ₹8,000 में वैले पार्किंग जोड़ी जा सकती है।
+
+*8. क्या अलग-अलग बजट के पैकेज हैं?*
+हाँ। तारीख, मेहमानों की संख्या और बजट बताएँ, हम सही पैकेज सुझाएँगे: ${SITE_URL}/packages
+
+*9. एडवांस कितना देना होगा?*
+बुकिंग के समय ₹11,000, 15 दिन पहले कुल का 50%, 7 दिन पहले कुल का 75%, और पूरा भुगतान कार्यक्रम शुरू होने से पहले।
+
+*10. क्या बुकिंग से पहले हॉल देख सकते हैं?*
+बिल्कुल! अपनी सुविधा का समय बताएँ, हम आपको हॉल दिखाएँगे।
+🗺️ https://maps.app.goo.gl/HheP6zr9LLzHH3M56
+
+और कोई सवाल है? यहीं जवाब दें, हमें मदद करके खुशी होगी! 😊`,
+    ),
+  },
+  {
     id: "details-shared",
     title: "Details Shared (Call / WhatsApp)",
     text: inLanguages(

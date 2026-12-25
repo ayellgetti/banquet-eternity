@@ -104,6 +104,7 @@ export const HI: Readonly<Record<string, string>> = {
   "Catering Packages": "केटरिंग पैकेज",
   "Optional Decorations & Entertainment": "वैकल्पिक सजावट और मनोरंजन",
   "Terms & Conditions": "नियम और शर्तें",
+  "Frequently Asked Questions": "अक्सर पूछे जाने वाले सवाल",
 
   // Contacts
   "Tap to call or WhatsApp.": "कॉल या व्हाट्सऐप के लिए टैप करें।",

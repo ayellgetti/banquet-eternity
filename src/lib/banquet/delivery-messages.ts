@@ -108,40 +108,40 @@ const dishes = (names: string, lang: Lang, joiner = ", ") =>
 export const DELIVERY_PRICES: ReadonlyArray<{ name: string; prices: readonly number[] }> = [
   {
     name: "Economy Thali",
-    prices: [2399, 4399, 6499, 8499, 10599, 12699, 14799, 16899, 18999, 20999],
+    prices: [2349, 4329, 6489, 8469, 10539, 12699, 14769, 16839, 18999, 20979],
   },
   {
     name: "Silver Thali",
-    prices: [2799, 5399, 7999, 10699, 13299, 15899, 18499, 20999, 23499, 25999],
+    prices: [2799, 5319, 7929, 10629, 13239, 15849, 18459, 20979, 23499, 25929],
   },
   {
     name: "Silver Plus",
-    prices: [3299, 6599, 9799, 13099, 16299, 19499, 22699, 25899, 28999, 31999],
+    prices: [3249, 6579, 9729, 13059, 16299, 19449, 22689, 25839, 28989, 31959],
   },
   {
     name: "Gold Feast",
-    prices: [3999, 7999, 11999, 15899, 19799, 23699, 27599, 31499, 35399, 38999],
+    prices: [3969, 7929, 11979, 15849, 19719, 23679, 27549, 31419, 35379, 38979],
   },
   {
     name: "Chinese Combo",
-    prices: [2599, 4799, 7099, 9399, 11799, 13999, 16299, 18499, 20799, 22999],
+    prices: [2529, 4779, 7029, 9369, 11799, 13959, 16299, 18459, 20799, 22959],
   },
   {
     name: "Pav Bhaji Party",
-    prices: [2399, 4399, 6499, 8499, 10599, 12699, 14799, 16899, 18999, 20999],
+    prices: [2349, 4329, 6489, 8469, 10539, 12699, 14769, 16839, 18999, 20979],
   },
   {
     name: "Veg Biryani",
-    prices: [2199, 3899, 5799, 7499, 9399, 11199, 12999, 14499, 16399, 17999],
+    prices: [2169, 3879, 5769, 7479, 9369, 11169, 12969, 14499, 16389, 17919],
   },
   {
     name: "Paneer Biryani",
-    prices: [2499, 4499, 6799, 8899, 11199, 13299, 15499, 17499, 19599, 21499],
+    prices: [2439, 4419, 6759, 8829, 11169, 13239, 15489, 17469, 19539, 21429],
   },
 ];
 
 /** "Any 2 add-on starters", same steps as the packages. */
-export const STARTER_PRICES = [1399, 2799, 4199, 5599, 6999, 8399, 9799, 11199, 12599, 13999];
+export const STARTER_PRICES = [1359, 2799, 4149, 5589, 6939, 8379, 9729, 11169, 12519, 13959];
 
 const rupees = (value: number) => `₹${value.toLocaleString("en-IN")}`;
 
@@ -167,8 +167,8 @@ function promo(lang: Lang): string {
     ? `🎉 *PARTY AT HOME? WE BRING THE FEAST!*
 Pure veg party catering, delivered to your door.
 
-🍛 Veg Biryani – 10 persons ₹2,199
-🍽️ Economy Thali – 10 persons ₹2,399
+🍛 Veg Biryani – 10 persons ₹2,169
+🍽️ Economy Thali – 10 persons ₹2,349
 🥡 Plates, spoons and tissue come with it
 
 Just tell us the number of persons, date, time and address.
@@ -177,8 +177,8 @@ ${FOOTER.en}`
     : `🎉 *घर पर पार्टी? दावत हम लाएँगे!*
 शुद्ध शाकाहारी पार्टी केटरिंग, आपके दरवाज़े तक।
 
-🍛 वेज बिरयानी – 10 लोग ₹2,199
-🍽️ इकॉनमी थाली – 10 लोग ₹2,399
+🍛 वेज बिरयानी – 10 लोग ₹2,169
+🍽️ इकॉनमी थाली – 10 लोग ₹2,349
 🥡 प्लेट, चम्मच और टिश्यू साथ में
 
 बस लोगों की संख्या, तारीख, समय और पता बताइए।
@@ -194,8 +194,8 @@ function priceList(lang: Lang): string {
   );
   const starterTitle = en ? "Add any 2 starters (extra)" : "कोई 2 स्टार्टर और जोड़ें (अतिरिक्त)";
   const drinks = en
-    ? "🥤 Buttermilk ₹37 · Sweet Lassi ₹75 per person (extra)"
-    : "🥤 छाछ ₹37 · मीठी लस्सी ₹75 प्रति व्यक्ति (अतिरिक्त)";
+    ? "🥤 Buttermilk ₹36 · Sweet Lassi ₹72 per person (extra)"
+    : "🥤 छाछ ₹36 · मीठी लस्सी ₹72 प्रति व्यक्ति (अतिरिक्त)";
   const extras = `*${starterTitle}*\n${priceRows(STARTER_PRICES, lang)}\n\n${drinks}`;
   return [title, ...blocks, extras, FOOTER[lang]].join("\n\n");
 }
@@ -206,50 +206,50 @@ function packages(lang: Lang): string {
       ? `📦 *DELIVERY CATERING PACKAGES*
 Prices for 10 persons
 
-*Economy Thali – ₹2,399*
+*Economy Thali – ₹2,349*
 1 main course, 1 bread. Dal fry, basmati rice, papad, salad, achar included.
 
 *Silver Thali – ₹2,799*
 2 main courses, 1 bread, 1 dal, 1 rice, 1 raita, 1 sweet. Papad, salad, achar included.
 
-*Silver Plus – ₹3,299*
+*Silver Plus – ₹3,249*
 1 starter, 2 main courses, 1 bread, 1 dal, 1 rice, 1 raita, 1 sweet. Papad, salad, achar included.
 
-*Gold Feast – ₹3,999*
+*Gold Feast – ₹3,969*
 2 starters, 2 main courses, 1 bread, 1 dal, 1 rice, 1 raita, 1 sweet. Papad, salad, achar included.
 
-*Chinese Combo – ₹2,599*
+*Chinese Combo – ₹2,529*
 2 rice or noodles, 1 veg starter, 1 paneer starter, 1 sweet.
 
-*Pav Bhaji Party – ₹2,399*
+*Pav Bhaji Party – ₹2,349*
 Pav bhaji (3 pav), tawa pulav, gulab jamun, raita, onion, lemon.
 
-*Biryani Dawat – Veg ₹2,199 / Paneer ₹2,499*
+*Biryani Dawat – Veg ₹2,169 / Paneer ₹2,439*
 Dum biryani with raita, papad, gulab jamun and achar.
 
 Plates, spoons and tissue are included in every package.`
       : `📦 *डिलीवरी केटरिंग पैकेज*
 10 लोगों की कीमत
 
-*इकॉनमी थाली – ₹2,399*
+*इकॉनमी थाली – ₹2,349*
 1 मेन कोर्स, 1 रोटी / पूरी। दाल फ्राई, बासमती चावल, पापड़, सलाद, अचार शामिल।
 
 *सिल्वर थाली – ₹2,799*
 2 मेन कोर्स, 1 रोटी / पूरी, 1 दाल, 1 चावल, 1 रायता, 1 मिठाई। पापड़, सलाद, अचार शामिल।
 
-*सिल्वर प्लस – ₹3,299*
+*सिल्वर प्लस – ₹3,249*
 1 स्टार्टर, 2 मेन कोर्स, 1 रोटी / पूरी, 1 दाल, 1 चावल, 1 रायता, 1 मिठाई। पापड़, सलाद, अचार शामिल।
 
-*गोल्ड फ़ीस्ट – ₹3,999*
+*गोल्ड फ़ीस्ट – ₹3,969*
 2 स्टार्टर, 2 मेन कोर्स, 1 रोटी / पूरी, 1 दाल, 1 चावल, 1 रायता, 1 मिठाई। पापड़, सलाद, अचार शामिल।
 
-*चाइनीज़ कॉम्बो – ₹2,599*
+*चाइनीज़ कॉम्बो – ₹2,529*
 2 राइस या नूडल्स, 1 वेज स्टार्टर, 1 पनीर स्टार्टर, 1 मिठाई।
 
-*पाव भाजी पार्टी – ₹2,399*
+*पाव भाजी पार्टी – ₹2,349*
 पाव भाजी (3 पाव), तवा पुलाव, गुलाब जामुन, रायता, प्याज़, नींबू।
 
-*बिरयानी दावत – वेज ₹2,199 / पनीर ₹2,499*
+*बिरयानी दावत – वेज ₹2,169 / पनीर ₹2,439*
 दम बिरयानी के साथ रायता, पापड़, गुलाब जामुन और अचार।
 
 हर पैकेज में प्लेट, चम्मच और टिश्यू शामिल।`;
@@ -261,7 +261,7 @@ const SETS: ReadonlyArray<{ name: string; price: number; sets: ReadonlyArray<[st
   [
     {
       name: "Economy Thali",
-      price: 2399,
+      price: 2349,
       sets: [
         ["E1", "Paneer Butter Masala; Tawa Paratha (3 pcs)"],
         ["E2", "Veg Kolhapuri; Phulka Chapati (3 pcs)"],
@@ -288,7 +288,7 @@ const SETS: ReadonlyArray<{ name: string; price: number; sets: ReadonlyArray<[st
     },
     {
       name: "Silver Plus",
-      price: 3299,
+      price: 3249,
       sets: [
         [
           "SP1",
@@ -306,7 +306,7 @@ const SETS: ReadonlyArray<{ name: string; price: number; sets: ReadonlyArray<[st
     },
     {
       name: "Gold Feast",
-      price: 3999,
+      price: 3969,
       sets: [
         [
           "G1",
@@ -324,7 +324,7 @@ const SETS: ReadonlyArray<{ name: string; price: number; sets: ReadonlyArray<[st
     },
     {
       name: "Chinese Combo",
-      price: 2599,
+      price: 2529,
       sets: [
         [
           "C1",

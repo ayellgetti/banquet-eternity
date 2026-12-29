@@ -293,11 +293,6 @@ https://drive.google.com/drive/folders/1y2loiDxlNM4ai38pDwFGyy52XPCEr4E6?usp=sha
 • Outside food, caterers and drinks only with written permission
 • Inform us in advance of outside decorator (*₹2,000*) or DJ (*₹1,000*)
 
-🎨 *Basic Decoration (included)*
-• Basic stage decoration, stage lights and sofa
-• Chair covers and seating arrangement
-• Dining area tables with covers
-
 ✨ *Available at Extra Charge*
 • Centre aisle carpet for the hall
 • Carpeting for the dining area
@@ -347,11 +342,6 @@ https://drive.google.com/drive/folders/1y2loiDxlNM4ai38pDwFGyy52XPCEr4E6?usp=sha
 🍽️ *बाहरी सेवाएँ*
 • बाहर का खाना, केटरर और पेय सिर्फ़ लिखित अनुमति से
 • बाहर के डेकोरेटर (*₹2,000*) या DJ (*₹1,000*) की पहले से सूचना दें
-
-🎨 *बेसिक सजावट (शामिल)*
-• बेसिक स्टेज सजावट, स्टेज लाइट और सोफ़ा
-• चेयर कवर और बैठने की व्यवस्था
-• डाइनिंग एरिया की टेबल और कवर
 
 ✨ *अतिरिक्त शुल्क पर उपलब्ध*
 • हॉल के बीच का गलियारा कारपेट

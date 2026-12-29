@@ -273,102 +273,102 @@ https://drive.google.com/drive/folders/1y2loiDxlNM4ai38pDwFGyy52XPCEr4E6?usp=sha
 📜 *ETERNITY BANQUET – TERMS & CONDITIONS*
 ━━━━━━━━━━━━━━━━━━━━
 
-*GENERAL RULES*
+*GENERAL TERMS*
 
-⏰ *Timings*
+⏰ *Event Timings*
 • Morning: 08:00 AM – 02:00 PM
 • Evening: 04:00 PM – 10:00 PM
 • Full Day: 08:00 AM – 08:00 PM
-• Grace time: 30 minutes after your booked slot, at no extra cost
-• Beyond the grace time, even 1 extra minute is charged as a full hour: *₹10,000* (hall or dining area)
+• A complimentary grace period of 30 minutes applies after the booked slot
+• Beyond the grace period, any overrun, even of one minute, is billed as a full hour at *₹10,000* (hall or dining area)
 
 👥 *Guests & Payment*
-• Confirm guest count before the event
-• Minimum 100 guests are charged
-• Extra guests are charged at package rate
-• Full payment before the event starts
-• Free date change with 1 month notice
+• The guest count must be confirmed before the event
+• A minimum of 100 guests will be billed
+• Additional guests will be billed at the package rate
+• Full payment is due before the event commences
+• The event date may be changed free of charge with one month's notice
 
-🍽️ *Outside Vendors*
-• Outside food, caterers and drinks only with written permission
-• Inform us in advance of outside decorator (*₹2,000*) or DJ (*₹1,000*)
+🍽️ *External Vendors*
+• Outside food, caterers and beverages require prior written permission
+• Please notify us in advance of any external decorator (*₹2,000*) or DJ (*₹1,000*)
 
-✨ *Available at Extra Charge*
+✨ *Available at Additional Charge*
 • Centre aisle carpet for the hall
 • Carpeting for the dining area
 • Decorative urli and baby shower swing (jhula)
 
-🚫 *Not Allowed*
-• Alcohol (punishable offence, charge up to *₹50,000*)
-• Crackers, fire or smoking in the hall
-• Nails, tape or glue without permission
-• Music past legal hours
+🚫 *Prohibited*
+• Alcohol (a punishable offence; charges up to *₹50,000*)
+• Firecrackers, open flames or smoking inside the hall
+• Use of nails, tape or adhesive without permission
+• Music beyond legally permitted hours
 
-🧹 *Your Responsibility*
-• Damage (including by your vendors), spitting and colour stains (Haldi etc.) are charged at actual cost
-• Valuables and parking are at your own risk
-• Only written proof (message/email) counts for any change or claim
-• Breaking rules may stop the event, with no refund
+🧹 *Client Responsibilities*
+• Damage (including by your vendors), spitting and colour stains (Haldi etc.) will be charged at actual cost
+• Valuables and parking are at the client's own risk
+• Changes or claims are valid only with written proof (message or email)
+• Breach of these terms may result in the event being stopped, without refund
 
 💰 *PAYMENT SCHEDULE*
-• At booking: *₹11,000* (booking amount)
-• 15 days before: 50% of total
-• 7 days before: 75% of total
+• At the time of booking: *₹11,000* (booking amount)
+• 15 days before the event: 50% of the total
+• 7 days before the event: 75% of the total
 
 ❌ *CANCELLATION POLICY*
-• 15 days or more: 50% of paid amount returned
-• 7 to 14 days: 25% of paid amount returned
-• Less than 7 days: NIL (no amount returned)`,
+• 15 days or more before the event: 50% of the amount paid is refunded
+• 7 to 14 days before the event: 25% of the amount paid is refunded
+• Less than 7 days before the event: no refund`,
       `━━━━━━━━━━━━━━━━━━━━
-📜 *इटरनिटी बैंक्वेट – नियम और शर्तें*
+📜 *इटरनिटी बैंक्वेट – नियम एवं शर्तें*
 ━━━━━━━━━━━━━━━━━━━━
 
 *सामान्य नियम*
 
-⏰ *समय*
+⏰ *कार्यक्रम का समय*
 • सुबह: 08:00 AM – 02:00 PM
 • शाम: 04:00 PM – 10:00 PM
 • पूरा दिन: 08:00 AM – 08:00 PM
-• अतिरिक्त समय: बुक किए गए स्लॉट के बाद 30 मिनट, बिना किसी अतिरिक्त शुल्क के
-• इसके बाद 1 मिनट भी ज़्यादा होने पर पूरे घंटे का शुल्क *₹10,000* लगेगा (हॉल या डाइनिंग एरिया)
+• बुक किए गए स्लॉट के बाद 30 मिनट की निःशुल्क छूट अवधि मान्य है
+• छूट अवधि के बाद 1 मिनट की भी अधिकता पर पूरे घंटे का शुल्क *₹10,000* देय होगा (हॉल या डाइनिंग एरिया)
 
-👥 *मेहमान और भुगतान*
-• कार्यक्रम से पहले मेहमानों की संख्या पक्की करें
-• कम से कम 100 मेहमानों का शुल्क लगेगा
-• अतिरिक्त मेहमान पैकेज दर पर
-• पूरा भुगतान कार्यक्रम शुरू होने से पहले
-• 1 महीना पहले बताने पर तारीख बदलना मुफ़्त
+👥 *मेहमान एवं भुगतान*
+• मेहमानों की संख्या कार्यक्रम से पहले सुनिश्चित करना आवश्यक है
+• न्यूनतम 100 मेहमानों का शुल्क देय होगा
+• अतिरिक्त मेहमानों का शुल्क पैकेज दर पर देय होगा
+• पूर्ण भुगतान कार्यक्रम आरंभ होने से पहले देय है
+• 1 महीने की पूर्व सूचना पर तारीख निःशुल्क बदली जा सकती है
 
-🍽️ *बाहरी सेवाएँ*
-• बाहर का खाना, केटरर और पेय सिर्फ़ लिखित अनुमति से
-• बाहर के डेकोरेटर (*₹2,000*) या DJ (*₹1,000*) की पहले से सूचना दें
+🍽️ *बाहरी सेवा प्रदाता*
+• बाहरी भोजन, केटरर एवं पेय के लिए पूर्व लिखित अनुमति आवश्यक है
+• बाहरी डेकोरेटर (*₹2,000*) या DJ (*₹1,000*) की पूर्व सूचना दें
 
 ✨ *अतिरिक्त शुल्क पर उपलब्ध*
 • हॉल के बीच का गलियारा कारपेट
 • डाइनिंग एरिया की कारपेटिंग
-• सजावटी उरली और बेबी शॉवर झूला
+• सजावटी उरली एवं बेबी शॉवर झूला
 
-🚫 *मना है*
-• शराब (दंडनीय अपराध, *₹50,000* तक शुल्क)
-• हॉल में पटाखे, आग या धूम्रपान
-• बिना अनुमति कील, टेप या गोंद
-• कानूनी समय के बाद संगीत
+🚫 *निषिद्ध*
+• शराब (दंडनीय अपराध; *₹50,000* तक शुल्क)
+• हॉल के अंदर पटाखे, खुली आग या धूम्रपान
+• बिना अनुमति कील, टेप या गोंद का उपयोग
+• कानूनी रूप से अनुमत समय के बाद संगीत
 
-🧹 *आपकी ज़िम्मेदारी*
-• नुकसान (आपके वेंडर से भी), थूकने और रंग के दाग (हल्दी आदि) का शुल्क वास्तविक खर्च के अनुसार
-• कीमती सामान और पार्किंग आपके जोखिम पर
-• किसी भी बदलाव या दावे के लिए सिर्फ़ लिखित सबूत (संदेश/ईमेल) मान्य
-• नियम तोड़ने पर कार्यक्रम रोका जा सकता है, कोई रिफंड नहीं
+🧹 *ग्राहक की ज़िम्मेदारियाँ*
+• क्षति (आपके वेंडर द्वारा भी), थूकने एवं रंग के दाग (हल्दी आदि) का शुल्क वास्तविक लागत पर देय होगा
+• कीमती सामान एवं पार्किंग ग्राहक के अपने जोखिम पर है
+• कोई भी बदलाव या दावा केवल लिखित प्रमाण (संदेश/ईमेल) पर मान्य होगा
+• इन शर्तों के उल्लंघन पर कार्यक्रम रोका जा सकता है, बिना धनवापसी के
 
-💰 *भुगतान की समय-सारणी*
+💰 *भुगतान अनुसूची*
 • बुकिंग के समय: *₹11,000* (बुकिंग राशि)
-• 15 दिन पहले: कुल का 50%
-• 7 दिन पहले: कुल का 75%
+• कार्यक्रम से 15 दिन पहले: कुल राशि का 50%
+• कार्यक्रम से 7 दिन पहले: कुल राशि का 75%
 
-❌ *रद्द करने की नीति*
-• 15 दिन या उससे ज़्यादा पहले: जमा राशि का 50% वापस
-• 7 से 14 दिन पहले: जमा राशि का 25% वापस
-• 7 दिन से कम: शून्य (कोई राशि वापस नहीं)`,
+❌ *निरस्तीकरण नीति*
+• कार्यक्रम से 15 दिन या अधिक पहले: जमा राशि का 50% वापस
+• कार्यक्रम से 7 से 14 दिन पहले: जमा राशि का 25% वापस
+• कार्यक्रम से 7 दिन से कम पहले: कोई धनवापसी नहीं`,
     ),
   },
   {

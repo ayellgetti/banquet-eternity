@@ -1,4 +1,5 @@
 import { enquiryPackageIncludes } from "./enquiry";
+import { DELIVERY_MESSAGES } from "./delivery-messages";
 import type { MsgLang } from "./i18n";
 import { INSTAGRAM_URL, SITE_URL } from "@/lib/site";
 
@@ -181,6 +182,7 @@ Book early before your preferred date gets reserved!
 📞 अभी कॉल करें: 9930413300 📍 आज ही हमारे बैंक्वेट पधारें!`,
     ),
   },
+  ...DELIVERY_MESSAGES,
   {
     id: "optional-extras",
     title: "Optional Decorations & Entertainment",

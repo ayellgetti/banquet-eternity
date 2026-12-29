@@ -35,6 +35,34 @@ const MENU_PDFS = [
     path: "/Eternity-NonVeg-Menu.pdf",
     name: "Eternity Banquet Non-Veg Menu",
   },
+  {
+    id: "delivery-menu-pdf",
+    title: "Delivery Menu PDF",
+    hint: "Tap to view · 15 pages",
+    path: "/Eternity-Delivery-Menus.pdf",
+    name: "Eternity Banquet Delivery Menus",
+  },
+  {
+    id: "delivery-pamphlet-pdf",
+    title: "Delivery Pamphlet PDF",
+    hint: "Tap to view · 1 page",
+    path: "/Eternity-Delivery-Pamphlet.pdf",
+    name: "Eternity Banquet Delivery Pamphlet",
+  },
+  {
+    id: "delivery-trifold-pdf",
+    title: "Delivery Trifold PDF",
+    hint: "Tap to view · 3 pages",
+    path: "/Eternity-Delivery-Trifold.pdf",
+    name: "Eternity Banquet Delivery Trifold",
+  },
+  {
+    id: "delivery-ads-pdf",
+    title: "Delivery Ads PDF",
+    hint: "Tap to view · 11 pages",
+    path: "/Eternity-Delivery-Ads.pdf",
+    name: "Eternity Banquet Delivery Ads",
+  },
 ] as const;
 
 type MenuPdf = (typeof MENU_PDFS)[number];
